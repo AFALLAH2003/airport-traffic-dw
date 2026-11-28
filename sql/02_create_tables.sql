@@ -4,6 +4,7 @@
    Names and keys follow the CSV files in clean/ exactly.
    Columns of the CSVs that are NOT created here (SSIS must ignore them):
      fact_trafic_mensuel.year, .month  -> already in dim_temps through date_key
+   All text columns are Unicode (NCHAR/NVARCHAR) so SSIS reads the UTF-8 CSVs without conversion.
    Re-runnable: drops the tables first (facts, then dimensions).
    fact_trafic_annuel is NOT loaded (kept out of the cube, see DATA_MAP.md).
    ===================================================================== */
@@ -22,16 +23,16 @@ GO
 
 -- ---------------------------------------------------------------- dimensions
 CREATE TABLE dbo.dim_aeroport (
-    airport_code                    CHAR(3)        NOT NULL,
+    airport_code                    NCHAR(3)        NOT NULL,
     airport_name                    NVARCHAR(100)  NOT NULL,
     city                            NVARCHAR(60)   NULL,
     is_aggregate                    BIT            NOT NULL DEFAULT 0,   -- 1 = 'Autres' line of ONDA
-    region_code                     VARCHAR(10)    NULL,                 -- ISO, e.g. MA-09
+    region_code                     NVARCHAR(10)    NULL,                 -- ISO, e.g. MA-09
     region_name                     NVARCHAR(60)   NULL,
-    airport_type                    VARCHAR(30)    NULL,
+    airport_type                    NVARCHAR(30)    NULL,
     latitude                        DECIMAL(9,6)   NULL,
     longitude                       DECIMAL(9,6)   NULL,
-    csv_ident                       VARCHAR(20)    NULL,
+    csv_ident                       NVARCHAR(20)    NULL,
     code_is_internal                BIT            NOT NULL DEFAULT 0,   -- 1 = BSM (no IATA code)
     in_onda_reports                 BIT            NOT NULL DEFAULT 0,
     in_hcp                          BIT            NOT NULL DEFAULT 0,
@@ -48,20 +49,20 @@ CREATE TABLE dbo.dim_temps (
     quarter      TINYINT       NOT NULL,
     month_num    TINYINT       NOT NULL,
     month_name   NVARCHAR(20)  NOT NULL,
-    year_month   CHAR(7)       NOT NULL,        -- 2023-03
+    year_month   NCHAR(7)       NOT NULL,        -- 2023-03
     season       NVARCHAR(20)  NOT NULL,
     covid_phase  NVARCHAR(40)  NOT NULL,
     CONSTRAINT pk_dim_temps PRIMARY KEY CLUSTERED (date_key)
 );
 
 CREATE TABLE dbo.dim_type_trafic (
-    type_code   CHAR(3)       NOT NULL,         -- INT / NAT
+    type_code   NCHAR(3)       NOT NULL,         -- INT / NAT
     type_label  NVARCHAR(30)  NOT NULL,
     CONSTRAINT pk_dim_type_trafic PRIMARY KEY CLUSTERED (type_code)
 );
 
 CREATE TABLE dbo.dim_zone_origine (
-    zone_code   CHAR(3)       NOT NULL,         -- EUR, MAG, MOE, AFR, AMN, AMS, AUT, DOM
+    zone_code   NCHAR(3)       NOT NULL,         -- EUR, MAG, MOE, AFR, AMN, AMS, AUT, DOM
     zone_label  NVARCHAR(60)  NOT NULL,
     zone_group  NVARCHAR(30)  NOT NULL,         -- Europe / Maghreb / Moyen-Orient / Autres / Domestique
     CONSTRAINT pk_dim_zone_origine PRIMARY KEY CLUSTERED (zone_code)
@@ -71,7 +72,7 @@ GO
 -- ---------------------------------------------------------------- facts
 -- Grain: airport x month.  Empty value = unknown (NULL), never replaced by 0.
 CREATE TABLE dbo.fact_trafic_mensuel (
-    airport_code              CHAR(3)        NOT NULL,
+    airport_code              NCHAR(3)        NOT NULL,
     date_key                  INT            NOT NULL,
     passengers_total          DECIMAL(14,2)  NULL,
     passengers_international  DECIMAL(14,2)  NULL,
@@ -79,7 +80,7 @@ CREATE TABLE dbo.fact_trafic_mensuel (
     movements                 DECIMAL(12,2)  NULL,
     cargo_tonnes              DECIMAL(14,3)  NULL,
     is_estimated              BIT            NOT NULL DEFAULT 0,
-    estimation_method         VARCHAR(80)    NULL,
+    estimation_method         NVARCHAR(80)    NULL,
     src_passengers            NVARCHAR(400)  NULL,
     src_movements             NVARCHAR(400)  NULL,
     src_cargo                 NVARCHAR(400)  NULL,
@@ -94,9 +95,9 @@ CREATE TABLE dbo.fact_trafic_mensuel (
 
 -- Grain: airport x month x traffic type (only where the split exists)
 CREATE TABLE dbo.fact_trafic_par_type (
-    airport_code  CHAR(3)        NOT NULL,
+    airport_code  NCHAR(3)        NOT NULL,
     date_key      INT            NOT NULL,
-    type_code     CHAR(3)        NOT NULL,
+    type_code     NCHAR(3)        NOT NULL,
     passengers    DECIMAL(14,2)  NOT NULL,
     src_split     NVARCHAR(400)  NULL,
     CONSTRAINT pk_fact_trafic_par_type PRIMARY KEY CLUSTERED (airport_code, date_key, type_code),
@@ -110,9 +111,9 @@ CREATE TABLE dbo.fact_trafic_par_type (
 CREATE TABLE dbo.fact_passagers_zone (
     zone_fact_id              INT IDENTITY(1,1) NOT NULL,
     date_key                  INT            NOT NULL,
-    zone_code                 CHAR(3)        NOT NULL,
-    airport_code              CHAR(3)        NULL,
-    scope                     VARCHAR(10)    NOT NULL,        -- RESEAU / AEROPORT
+    zone_code                 NCHAR(3)        NOT NULL,
+    airport_code              NCHAR(3)        NULL,
+    scope                     NVARCHAR(10)    NOT NULL,        -- RESEAU / AEROPORT
     passengers_international  DECIMAL(14,2)  NOT NULL,
     src_file                  NVARCHAR(400)  NULL,
     CONSTRAINT pk_fact_passagers_zone PRIMARY KEY CLUSTERED (zone_fact_id),
