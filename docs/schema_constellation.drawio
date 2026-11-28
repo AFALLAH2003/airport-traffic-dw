@@ -1,0 +1,42 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Constellation ONDA_DW" id="onda1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1100" pageHeight="800">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="fm" value="&lt;b&gt;fact_trafic_mensuel&lt;/b&gt;&lt;hr&gt;PK,FK airport_code&lt;br&gt;PK,FK date_key&lt;br&gt;passengers_total&lt;br&gt;passengers_international&lt;br&gt;passengers_national&lt;br&gt;movements&lt;br&gt;cargo_tonnes&lt;br&gt;is_estimated, estimation_method&lt;br&gt;flag_* , src_*" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="330" y="20" width="230" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="ft" value="&lt;b&gt;fact_trafic_par_type&lt;/b&gt;&lt;hr&gt;PK,FK airport_code&lt;br&gt;PK,FK date_key&lt;br&gt;PK,FK type_code&lt;br&gt;passengers&lt;br&gt;src_split" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="330" y="300" width="230" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="fz" value="&lt;b&gt;fact_passagers_zone&lt;/b&gt;&lt;hr&gt;PK zone_fact_id&lt;br&gt;FK date_key&lt;br&gt;FK zone_code&lt;br&gt;FK airport_code (NULL = réseau)&lt;br&gt;scope (RESEAU / AEROPORT)&lt;br&gt;passengers_international&lt;br&gt;src_file" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="330" y="510" width="230" height="160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="da" value="&lt;b&gt;dim_aeroport&lt;/b&gt;&lt;hr&gt;PK airport_code&lt;br&gt;airport_name&lt;br&gt;city&lt;br&gt;region_code, region_name&lt;br&gt;airport_type&lt;br&gt;latitude, longitude&lt;br&gt;is_aggregate&lt;br&gt;code_is_internal&lt;br&gt;include_in_clustering&lt;br&gt;..." style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="30" y="230" width="210" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="dt" value="&lt;b&gt;dim_temps&lt;/b&gt;&lt;hr&gt;PK date_key (YYYYMM)&lt;br&gt;date&lt;br&gt;year, quarter&lt;br&gt;month_num, month_name&lt;br&gt;year_month&lt;br&gt;season&lt;br&gt;covid_phase" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="700" y="20" width="210" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="dy" value="&lt;b&gt;dim_type_trafic&lt;/b&gt;&lt;hr&gt;PK type_code (INT / NAT)&lt;br&gt;type_label" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="700" y="320" width="210" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="dz" value="&lt;b&gt;dim_zone_origine&lt;/b&gt;&lt;hr&gt;PK zone_code&lt;br&gt;zone_label&lt;br&gt;zone_group" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="700" y="540" width="210" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=ERmandOne;startArrow=ERmany;html=1;" edge="1" parent="1" source="fm" target="da"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=ERmandOne;startArrow=ERmany;html=1;" edge="1" parent="1" source="fm" target="dt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=ERmandOne;startArrow=ERmany;html=1;" edge="1" parent="1" source="ft" target="da"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=ERmandOne;startArrow=ERmany;html=1;" edge="1" parent="1" source="ft" target="dt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=ERmandOne;startArrow=ERmany;html=1;" edge="1" parent="1" source="ft" target="dy"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=ERzeroToOne;startArrow=ERmany;html=1;" edge="1" parent="1" source="fz" target="da"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=ERmandOne;startArrow=ERmany;html=1;" edge="1" parent="1" source="fz" target="dt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=ERmandOne;startArrow=ERmany;html=1;" edge="1" parent="1" source="fz" target="dz"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
