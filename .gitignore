@@ -24,3 +24,23 @@ obj/
 hcp_raw/
 onda_excel/
 onda_pdf/
+
+# local environment (never push)
+.venv/
+_cache/
+_sqldata/
+env.ps1
+__pycache__/
+*.pyc
+.vs/
+bin/
+obj/
+*.mdf
+*.ldf
+*.user
+
+ssrs/**/bin/
+ssrs/**/obj/
+.vs/
+*.rdl.data
+*.user
