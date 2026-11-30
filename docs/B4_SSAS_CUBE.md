@@ -47,7 +47,7 @@ MDX queries run in SSMS on the deployed cube, 2026-11-30.
 | Fret Tonnes, all rows | 590,714.158 | 590,714.158 | OK |
 | Passagers Par Type | 171,506,713 | 171,506,713 | OK |
 | Passagers Zone Reseau | 152,946,768 | 152,946,768 | OK |
-| Passagers Zone Aeroport | 21,790,274 | not captured | TO CHECK |
+| Passagers Zone Aeroport | 21,790,274 | 21,790,274 | OK
 | Observed passengers 2019 / 2021 | 25,075,677 / 4,002,984 | 25,075,677 / 4,002,984 | OK |
 | Observed passengers 2022 / 2023 / 2024 / 2025 | 20,599,033 / 26,956,340 / 32,652,602 / 36,353,756 | same | OK |
 | Observed passengers 2026 | 32,909,043 | 32,909,043 | OK |
