@@ -1,4 +1,4 @@
-﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="1f36ca2b-aeed-4fba-af30-b2bd5efe73b5" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="6aa7a4ef-f175-4952-8a76-83cef776b3c9" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>Zone Origine</ID>
   <Name>Zone Origine</Name>
   <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
@@ -8,7 +8,7 @@
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
       <Value>
         <dds xmlns="">
-          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2382" scrolltop="-5265" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="7805" y="12832" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="3" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2382" scrolltop="-5265" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="7488" y="12832" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
             <font>
               <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
             </font>
@@ -19,7 +19,7 @@
           <layoutmanager>
             <ddsxmlobj />
           </layoutmanager>
-          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="dim_zone_origine" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3000" height="2302" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="dim_zone_origine" left="20" top="0" logicalid="2" controlid="1" masterid="0" hint1="0" hint2="0" width="3000" height="2302" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
             <control>
               <ddsxmlobjectstreaminitwrapper binary="000e0000b80b0000fe080000" />
             </control>
@@ -89,42 +89,42 @@
   </Annotations>
   <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
   <State>Unprocessed</State>
-  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="80ebedf9-9223-40b5-91f8-8acde6d4931e">
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="a598535d-f11d-44d7-ba62-f16a73ae9f32">
     <DataSourceViewID>ONDA-DSV</DataSourceViewID>
   </Source>
   <UnknownMember>Visible</UnknownMember>
-  <ErrorConfiguration dwd:design-time-name="8869bbc7-4db9-4a2a-b8de-c47ff86351cb">
+  <ErrorConfiguration dwd:design-time-name="62a515e9-096e-48e9-b6e4-2e8109b265bc">
     <KeyNotFound>ReportAndStop</KeyNotFound>
     <KeyDuplicate>ReportAndStop</KeyDuplicate>
     <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
   </ErrorConfiguration>
   <CurrentStorageMode>Molap</CurrentStorageMode>
   <Attributes>
-    <Attribute dwd:design-time-name="241a20b9-83d8-46b0-ba44-c8888d18e4e8">
+    <Attribute dwd:design-time-name="b0b966b3-d2be-4729-ad98-edaae9361024">
       <ID>Zone Code</ID>
       <Name>Zone</Name>
       <Usage>Key</Usage>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="820b1456-919d-4cdc-b9f8-e33d867ca576">
+        <KeyColumn dwd:design-time-name="6f9091af-5dbf-412a-ae8e-cc72ead1aeba">
           <DataType>WChar</DataType>
           <DataSize>3</DataSize>
           <NullProcessing>UnknownMember</NullProcessing>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="47d91b8e-3824-449b-88bc-f891540e758f">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="d296fa09-5cd1-4149-973d-d14cd83e3485">
             <TableID>dbo_dim_zone_origine</TableID>
             <ColumnID>zone_code</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="d9a70f1d-bd7c-4a1a-a91d-bb44eb56f1bc">
+      <NameColumn dwd:design-time-name="1a03b54a-6c27-4904-a570-004ca953478d">
         <DataType>WChar</DataType>
         <DataSize>60</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="93cf0982-1bd1-4340-bbf6-c28e38e6910b">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="292b4fa2-ed66-4eb4-89bf-4edfa4c35163">
           <TableID>dbo_dim_zone_origine</TableID>
           <ColumnID>zone_label</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="7a2bb52a-ae82-4a46-a017-ddd7761c8342">
+        <AttributeRelationship dwd:design-time-name="899bf8d1-b1f8-4c7a-983c-a9cdda4f38f0">
           <AttributeID>Zone Group</AttributeID>
           <Name>Group Zone</Name>
         </AttributeRelationship>
@@ -132,14 +132,14 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="252fdcb3-4845-43ae-ae99-3da72e87f34e">
+    <Attribute dwd:design-time-name="f258532c-45e2-4bab-b235-583a091d7fc4">
       <ID>Zone Group</ID>
-      <Name>Group Zone</Name>
+      <Name>Groupe Zone</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="08bd0d55-177e-4279-b082-952a1a009104">
+        <KeyColumn dwd:design-time-name="b04244b0-10b6-4f23-adc3-d70b49c1ded3">
           <DataType>WChar</DataType>
           <DataSize>30</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="3dc685f4-f9b0-448b-accb-e87c32f47b3e">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a47981e0-4efc-4d51-8812-79a83690c6ce">
             <TableID>dbo_dim_zone_origine</TableID>
             <ColumnID>zone_group</ColumnID>
           </Source>
@@ -151,16 +151,16 @@
     </Attribute>
   </Attributes>
   <Hierarchies>
-    <Hierarchy dwd:design-time-name="c5adaa13-6ffa-4748-a1c4-85e73bbce02a">
+    <Hierarchy dwd:design-time-name="5d7685c3-ed09-4fec-ad81-342c9aee7b81">
       <ID>Hierarchy</ID>
       <Name>Hierarchie</Name>
       <Levels>
-        <Level dwd:design-time-name="430e95fe-a0a0-479d-a578-6c28d8f38fe8">
+        <Level dwd:design-time-name="68904120-ca72-4873-941a-660163bbec7a">
           <ID>Group Zone</ID>
           <Name>Group Zone</Name>
           <SourceAttributeID>Zone Group</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="071c6417-f718-40fe-95e4-9c9edfa3ed6b">
+        <Level dwd:design-time-name="dcc96161-dc0f-4d77-bb45-cae1527576ab">
           <ID>Zone</ID>
           <Name>Zone</Name>
           <SourceAttributeID>Zone Code</SourceAttributeID>
