@@ -1,0 +1,681 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="6d9a697e-03d9-4255-9ca1-24efcb725d4b" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>ONDA-DSV</ID>
+  <Name>ONDA-DSV</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+      <Value></Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout>
+              <dds>
+                <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="21" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-478" scrolltop="-4230" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="75" x="21458" y="14155" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+                  <font>
+                    <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
+                  </font>
+                  <mouseicon>
+                    <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+                  </mouseicon>
+                </diagram>
+                <layoutmanager>
+                  <ddsxmlobj />
+                </layoutmanager>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="dim_type_trafic" left="513" top="10263" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3000" height="1879" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000057070000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_dim_type_trafic" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="dim_zone_origine" left="-50" top="-1095" logicalid="2" controlid="2" masterid="0" hint1="0" hint2="0" width="3000" height="2302" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000b80b0000fe080000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_dim_zone_origine" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="fact_trafic_par_type" left="266" top="4255" logicalid="3" controlid="3" masterid="0" hint1="0" hint2="0" width="3000" height="3149" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000b80b00004d0c0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_fact_trafic_par_type" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="366" top="7104" logicalid="4" controlid="4" masterid="0" hint1="0" hint2="0" width="947" height="3659" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[fk_ftt_type]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="3" sourceattachpoint="0" destattachpoint="1" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="913" y="10263" />
+                    <point x="913" y="9863" />
+                    <point x="666" y="9863" />
+                    <point x="666" y="7404" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimAeroport" left="6101" top="6975" logicalid="5" controlid="5" masterid="0" hint1="0" hint2="0" width="3175" height="3211" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000670c00008b0c0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="DimAeroport" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimTemps" left="4824" top="-3486" logicalid="6" controlid="6" masterid="0" hint1="0" hint2="0" width="3175" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000670c000088130000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="DimTemps" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimStatut" left="11222" top="-1901" logicalid="7" controlid="7" masterid="0" hint1="0" hint2="0" width="3069" height="1940" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000fd0b000094070000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="DimStatut" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="FaitTrafic" left="15925" top="8083" logicalid="8" controlid="8" masterid="0" hint1="0" hint2="0" width="4797" height="4904" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000bd12000028130000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="FaitTrafic" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="FaitZoneReseau" left="22905" top="-330" logicalid="9" controlid="9" masterid="0" hint1="0" hint2="0" width="4797" height="2787" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000bd120000e30a0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="FaitZoneReseau" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="FaitZoneAeroport" left="18843" top="-4211" logicalid="10" controlid="10" masterid="0" hint1="0" hint2="0" width="4797" height="3211" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000e0000bd1200008b0c0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="FaitZoneAeroport" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="8976" top="7081" logicalid="11" controlid="11" masterid="0" hint1="0" hint2="0" width="7249" height="5954" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FaitTrafic-DimAeroport]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="8" sourceattachpoint="11" destattachpoint="34" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="9276" y="7480" />
+                    <point x="11649" y="7480" />
+                    <point x="11649" y="12735" />
+                    <point x="15925" y="12735" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="12907" top="-460" logicalid="12" controlid="12" masterid="0" hint1="0" hint2="0" width="3516" height="8843" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FaitTrafic-DimStatut]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="7" destid="8" sourceattachpoint="7" destattachpoint="0" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="13306" y="39" />
+                    <point x="13306" y="551" />
+                    <point x="16123" y="551" />
+                    <point x="16123" y="8083" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="2966" top="4979" logicalid="13" controlid="13" masterid="0" hint1="0" hint2="0" width="3435" height="2901" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[fact_trafic_par_type-DimAeroport]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="3" sourceattachpoint="10" destattachpoint="13" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="6101" y="7480" />
+                    <point x="5125" y="7480" />
+                    <point x="5125" y="5279" />
+                    <point x="3266" y="5279" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="2966" top="1015" logicalid="14" controlid="14" masterid="0" hint1="0" hint2="0" width="2745" height="4014" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[fact_trafic_par_type-DimTemps]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="6" destid="3" sourceattachpoint="1" destattachpoint="11" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="5311" y="1514" />
+                    <point x="5311" y="4729" />
+                    <point x="3266" y="4729" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="7699" top="-1385" logicalid="15" controlid="15" masterid="0" hint1="0" hint2="0" width="15506" height="1648" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FaitZoneReseau-DimTemps]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="6" destid="9" sourceattachpoint="19" destattachpoint="18" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="7999" y="-986" />
+                    <point x="14041" y="-986" />
+                    <point x="14041" y="-37" />
+                    <point x="22905" y="-37" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="2650" top="-343" logicalid="16" controlid="16" masterid="0" hint1="0" hint2="0" width="20555" height="1156" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FaitZoneReseau-dim_zone_origine]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="9" sourceattachpoint="13" destattachpoint="20" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="2950" y="56" />
+                    <point x="10704" y="56" />
+                    <point x="10704" y="513" />
+                    <point x="22905" y="513" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="7699" top="-3585" logicalid="17" controlid="17" masterid="0" hint1="0" hint2="0" width="11444" height="1829" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FaitZoneAeroport-DimTemps]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="6" destid="10" sourceattachpoint="11" destattachpoint="24" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="7999" y="-3186" />
+                    <point x="12892" y="-3186" />
+                    <point x="12892" y="-2056" />
+                    <point x="18843" y="-2056" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="2650" top="-1806" logicalid="18" controlid="18" masterid="0" hint1="0" hint2="0" width="16493" height="1712" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FaitZoneAeroport-dim_zone_origine]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="10" sourceattachpoint="11" destattachpoint="26" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="2950" y="-494" />
+                    <point x="9555" y="-494" />
+                    <point x="9555" y="-1506" />
+                    <point x="18843" y="-1506" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="8389" top="-1300" logicalid="19" controlid="19" masterid="0" hint1="0" hint2="0" width="10952" height="8775" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FaitZoneAeroport-DimAeroport]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="10" sourceattachpoint="8" destattachpoint="1" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="8788" y="6975" />
+                    <point x="8788" y="2265" />
+                    <point x="19041" y="2265" />
+                    <point x="19041" y="-1000" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="7699" top="815" logicalid="20" controlid="20" masterid="0" hint1="0" hint2="0" width="8526" height="7820" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FaitTrafic-DimTemps]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="6" destid="8" sourceattachpoint="27" destattachpoint="18" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="7999" y="1214" />
+                    <point x="11133" y="1214" />
+                    <point x="11133" y="8335" />
+                    <point x="15925" y="8335" />
+                  </connector>
+                </ddscontrol>
+              </dds>
+</DiagramLayout>
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>-478</DiagramViewPortLeft>
+            <DiagramViewPortTop>-4230</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>75</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>ONDA DW</DataSourceID>
+  <Schema>
+    <xs:schema id="ONDA-DSV" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="ONDA-DSV" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="2d9d76b0-c01d-4688-969c-454a5156a9ef">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_dim_type_trafic" msprop:design-time-name="e31aa1a7-c8e9-4f72-91f9-a29a730ab540" msprop:FriendlyName="dim_type_trafic" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="dim_type_trafic">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="type_code" msprop:FriendlyName="type_code" msprop:DbColumnName="type_code" msprop:design-time-name="38c6954c-dd09-4487-8b95-4c8cfb7c665a">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="type_label" msprop:FriendlyName="type_label" msprop:DbColumnName="type_label" msprop:design-time-name="98dd459d-20b9-4738-ac40-a352f66f53c6">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_dim_zone_origine" msprop:design-time-name="9efa0e6d-3ed7-4409-883f-2fd5946c27af" msprop:FriendlyName="dim_zone_origine" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="dim_zone_origine">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="zone_code" msprop:FriendlyName="zone_code" msprop:DbColumnName="zone_code" msprop:design-time-name="71f9cb3d-35a9-4b0d-93db-a73c31091d9f">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="zone_label" msprop:FriendlyName="zone_label" msprop:DbColumnName="zone_label" msprop:design-time-name="d6d5427a-fcf7-4e52-86ac-7dba606ae148">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="60" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="zone_group" msprop:FriendlyName="zone_group" msprop:DbColumnName="zone_group" msprop:design-time-name="bdf295a1-d97f-4232-b4ca-d069c52fe999">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_fact_trafic_par_type" msprop:design-time-name="c0c249da-c325-4a30-af80-26b00b21d2b2" msprop:FriendlyName="fact_trafic_par_type" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="fact_trafic_par_type">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="airport_code" msprop:FriendlyName="airport_code" msprop:DbColumnName="airport_code" msprop:design-time-name="9cce4df1-3d58-4cc6-b213-1a1fb31fbe6d">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="date_key" msprop:FriendlyName="date_key" msprop:DbColumnName="date_key" msprop:design-time-name="5e0eb992-7150-4f87-a315-b409c317b751" type="xs:int" />
+                  <xs:element name="type_code" msprop:FriendlyName="type_code" msprop:DbColumnName="type_code" msprop:design-time-name="702b5958-ef98-4c9c-a8e5-503b101a8153">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="passengers" msprop:FriendlyName="passengers" msprop:DbColumnName="passengers" msprop:design-time-name="9324931e-2e9d-4632-a2a0-32ce29a41394" type="xs:decimal" />
+                  <xs:element name="src_split" msprop:FriendlyName="src_split" msprop:DbColumnName="src_split" msprop:design-time-name="401ef92e-5b43-4a74-a3f4-d79050704e33" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="400" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="DimAeroport" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="8c2418ec-c40f-4251-9955-c6805e558434" msprop:QueryDefinition="SELECT airport_code, airport_name, city, region_name,&#xD;&#xA;       ISNULL(airport_type, N'Non renseigné') AS airport_type&#xD;&#xA;FROM dbo.dim_aeroport" msprop:FriendlyName="DimAeroport" msprop:TableType="View" msprop:DbTableName="DimAeroport" msprop:Description="">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="airport_code" msprop:FriendlyName="airport_code" msprop:DbColumnName="airport_code" msprop:design-time-name="9086f61c-217e-4747-8291-1195cb22d37c">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="airport_name" msprop:FriendlyName="airport_name" msprop:DbColumnName="airport_name" msprop:design-time-name="9bd30e6b-2003-4bbd-b236-88c824295bf6" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="city" msprop:FriendlyName="city" msprop:DbColumnName="city" msprop:design-time-name="f058b9d2-96b2-48bb-ae8a-22051f175534" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="60" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="region_name" msprop:FriendlyName="region_name" msprop:DbColumnName="region_name" msprop:design-time-name="05b539c6-9664-4f51-8c6f-23e3aa8cf27f" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="60" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="airport_type" msdata:ReadOnly="true" msprop:FriendlyName="airport_type" msprop:DbColumnName="airport_type" msprop:design-time-name="812fee52-585b-4c61-baa6-cb40f3efeb13" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="DimTemps" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="eefa40bf-69be-4fa6-8bd1-10bdbc7ed8af" msprop:QueryDefinition="SELECT date_key, [year], quarter,&#xD;&#xA;       CONCAT(N'T', quarter, N' ', [year])  AS quarter_label,&#xD;&#xA;       month_num, month_name,&#xD;&#xA;       CONCAT(month_name, N' ', [year])     AS month_label,&#xD;&#xA;       season,&#xD;&#xA;       CASE WHEN month_num IN (12,1,2) THEN 1&#xD;&#xA;            WHEN month_num IN (3,4,5)  THEN 2&#xD;&#xA;            WHEN month_num IN (6,7,8)  THEN 3&#xD;&#xA;            ELSE 4 END                      AS season_order,&#xD;&#xA;       covid_phase,&#xD;&#xA;       CASE covid_phase WHEN N'Avant COVID' THEN 1&#xD;&#xA;            WHEN N'COVID (frontières fermées)' THEN 2&#xD;&#xA;            WHEN N'Reprise 2022' THEN 3&#xD;&#xA;            ELSE 4 END                      AS phase_order&#xD;&#xA;FROM dbo.dim_temps" msprop:FriendlyName="DimTemps" msprop:TableType="View" msprop:DbTableName="DimTemps" msprop:Description="">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="date_key" msprop:FriendlyName="date_key" msprop:DbColumnName="date_key" msprop:design-time-name="e7b3e056-b1de-4c9d-b57f-31843b660c4b" type="xs:int" />
+                  <xs:element name="year" msprop:FriendlyName="year" msprop:DbColumnName="year" msprop:design-time-name="8b605720-7f07-41e9-b604-65b39ea77b15" type="xs:short" minOccurs="0" />
+                  <xs:element name="quarter" msprop:FriendlyName="quarter" msprop:DbColumnName="quarter" msprop:design-time-name="52302364-1e18-47f5-9d44-01e35f5d3cd5" type="xs:unsignedByte" minOccurs="0" />
+                  <xs:element name="quarter_label" msdata:ReadOnly="true" msprop:FriendlyName="quarter_label" msprop:DbColumnName="quarter_label" msprop:design-time-name="a733e70b-e8a7-401b-95f3-293766690258" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="12" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="month_num" msprop:FriendlyName="month_num" msprop:DbColumnName="month_num" msprop:design-time-name="9e64851d-b6f1-44c1-b984-62ed7ef44d95" type="xs:unsignedByte" minOccurs="0" />
+                  <xs:element name="month_name" msprop:FriendlyName="month_name" msprop:DbColumnName="month_name" msprop:design-time-name="47ff9078-9e84-4dc3-937e-7745629f9381" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="month_label" msdata:ReadOnly="true" msprop:FriendlyName="month_label" msprop:DbColumnName="month_label" msprop:design-time-name="b9b830c6-b123-4746-aeda-6ed65fe20209" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="27" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="season" msprop:FriendlyName="season" msprop:DbColumnName="season" msprop:design-time-name="32db102f-d35c-47a1-8dd6-3d9faa0254b9" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="season_order" msdata:ReadOnly="true" msprop:FriendlyName="season_order" msprop:DbColumnName="season_order" msprop:design-time-name="5d0bfc0c-4a6e-4b09-9ce4-d4dd2706087a" type="xs:int" minOccurs="0" />
+                  <xs:element name="covid_phase" msprop:FriendlyName="covid_phase" msprop:DbColumnName="covid_phase" msprop:design-time-name="9574a7aa-1119-4f20-aecf-9b45af14c65c" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="40" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="phase_order" msdata:ReadOnly="true" msprop:FriendlyName="phase_order" msprop:DbColumnName="phase_order" msprop:design-time-name="1149b1a4-79c0-4e2f-83e6-339f41c611c0" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="DimStatut" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="8de0a8bc-ebc4-430f-b6fc-1671a63790d6" msprop:QueryDefinition="SELECT 0 AS is_estimated, N'Observé' AS statut&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT 1, N'Estimé'" msprop:FriendlyName="DimStatut" msprop:TableType="View" msprop:DbTableName="DimStatut" msprop:Description="">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="is_estimated" msdata:ReadOnly="true" msprop:FriendlyName="is_estimated" msprop:DbColumnName="is_estimated" msprop:design-time-name="8b2b12c5-1c8a-42df-98fd-dc98b89753ad" type="xs:int" />
+                  <xs:element name="statut" msdata:ReadOnly="true" msprop:FriendlyName="statut" msprop:DbColumnName="statut" msprop:design-time-name="a9ccc05c-0082-4995-81a8-1850d9948b71" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="FaitTrafic" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="17be0971-8cb8-4757-bf51-9bfd14b3869c" msprop:QueryDefinition="SELECT airport_code, date_key,&#xD;&#xA;       CAST(is_estimated AS INT) AS is_estimated,&#xD;&#xA;       passengers_total, passengers_international, passengers_national,&#xD;&#xA;       movements, cargo_tonnes,&#xD;&#xA;       CASE WHEN passengers_international IS NOT NULL&#xD;&#xA;            THEN passengers_total END AS passengers_with_split&#xD;&#xA;FROM dbo.fact_trafic_mensuel" msprop:FriendlyName="FaitTrafic" msprop:TableType="View" msprop:DbTableName="FaitTrafic" msprop:Description="">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="airport_code" msprop:FriendlyName="airport_code" msprop:DbColumnName="airport_code" msprop:design-time-name="7095e389-c076-4acb-919b-3e31c94bc3a6">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="date_key" msprop:FriendlyName="date_key" msprop:DbColumnName="date_key" msprop:design-time-name="c410be32-52c8-4f0c-85bf-3fa28ad17ae0" type="xs:int" />
+                  <xs:element name="is_estimated" msdata:ReadOnly="true" msprop:FriendlyName="is_estimated" msprop:DbColumnName="is_estimated" msprop:design-time-name="d6070f78-ac42-4253-9962-306a0496edd6" type="xs:int" minOccurs="0" />
+                  <xs:element name="passengers_total" msprop:FriendlyName="passengers_total" msprop:DbColumnName="passengers_total" msprop:design-time-name="07f5c981-0d6d-4160-b6e6-f47af984fdcc" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="passengers_international" msprop:FriendlyName="passengers_international" msprop:DbColumnName="passengers_international" msprop:design-time-name="9ac9e3a8-1adc-4aa9-9ec1-52f43a5b4e99" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="passengers_national" msprop:FriendlyName="passengers_national" msprop:DbColumnName="passengers_national" msprop:design-time-name="3572c91b-eeb0-4c6b-80ec-25fb74aaeb04" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="movements" msprop:FriendlyName="movements" msprop:DbColumnName="movements" msprop:design-time-name="be584bbc-a286-4e6f-879b-156bc88ac879" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="cargo_tonnes" msprop:FriendlyName="cargo_tonnes" msprop:DbColumnName="cargo_tonnes" msprop:design-time-name="960ccb9c-4265-40ea-9dbc-edcf2cdcbb30" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="passengers_with_split" msdata:ReadOnly="true" msprop:FriendlyName="passengers_with_split" msprop:DbColumnName="passengers_with_split" msprop:design-time-name="320c506d-bce6-4354-945a-ea6734de1761" type="xs:decimal" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="FaitZoneReseau" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="812942a2-0f6c-423a-acba-8b5d8f9a0d62" msprop:QueryDefinition="SELECT        zone_fact_id, date_key, zone_code, passengers_international&#xD;&#xA;FROM            dbo.fact_passagers_zone&#xD;&#xA;WHERE        (scope = 'RESEAU')" msprop:FriendlyName="FaitZoneReseau" msprop:TableType="View" msprop:DbTableName="FaitZoneReseau" msprop:Description="">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="zone_fact_id" msdata:ReadOnly="true" msprop:FriendlyName="zone_fact_id" msprop:DbColumnName="zone_fact_id" msprop:design-time-name="248eace2-c611-4c58-916b-3f8e09c9bb6e" type="xs:int" />
+                  <xs:element name="date_key" msprop:FriendlyName="date_key" msprop:DbColumnName="date_key" msprop:design-time-name="50394a2e-edf3-4cbf-8502-e055dff84c07" type="xs:int" minOccurs="0" />
+                  <xs:element name="zone_code" msprop:FriendlyName="zone_code" msprop:DbColumnName="zone_code" msprop:design-time-name="a11ee69e-0d08-46eb-ac61-d7157126a917" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="passengers_international" msprop:FriendlyName="passengers_international" msprop:DbColumnName="passengers_international" msprop:design-time-name="14018aef-f0f5-4390-b1c4-444a5de0ac9c" type="xs:decimal" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="FaitZoneAeroport" msprop:QueryBuilder="SpecificQueryBuilder" msprop:IsLogical="True" msprop:design-time-name="dc640277-225f-4a64-b87f-0023a0734d3d" msprop:QueryDefinition="SELECT        zone_fact_id, date_key, zone_code, airport_code, passengers_international&#xD;&#xA;FROM            dbo.fact_passagers_zone&#xD;&#xA;WHERE        (scope = 'AEROPORT')" msprop:FriendlyName="FaitZoneAeroport" msprop:TableType="View" msprop:DbTableName="FaitZoneAeroport" msprop:Description="">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="zone_fact_id" msdata:ReadOnly="true" msprop:FriendlyName="zone_fact_id" msprop:DbColumnName="zone_fact_id" msprop:design-time-name="1bed5340-e2b0-4a11-b8fd-c9439ae38b07" type="xs:int" />
+                  <xs:element name="date_key" msprop:FriendlyName="date_key" msprop:DbColumnName="date_key" msprop:design-time-name="13a7c6e8-4ccf-4f56-8c01-d501255a7ae5" type="xs:int" minOccurs="0" />
+                  <xs:element name="zone_code" msprop:FriendlyName="zone_code" msprop:DbColumnName="zone_code" msprop:design-time-name="128e1e4b-2396-45ad-93b9-5f815aaccf52" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="airport_code" msprop:FriendlyName="airport_code" msprop:DbColumnName="airport_code" msprop:design-time-name="d3fc8fe7-cb60-4db0-9d8d-5d81e8dc2c21" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="3" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="passengers_international" msprop:FriendlyName="passengers_international" msprop:DbColumnName="passengers_international" msprop:design-time-name="8fcf7684-1d49-4d46-b436-4ea0108759a3" type="xs:decimal" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_dim_type_trafic" />
+          <xs:field xpath="type_code" />
+        </xs:unique>
+        <xs:unique name="dbo_dim_zone_origine_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_dim_zone_origine" />
+          <xs:field xpath="zone_code" />
+        </xs:unique>
+        <xs:unique name="dbo_fact_trafic_par_type_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_fact_trafic_par_type" />
+          <xs:field xpath="airport_code" />
+          <xs:field xpath="date_key" />
+          <xs:field xpath="type_code" />
+        </xs:unique>
+        <xs:unique name="DimAeroport_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//DimAeroport" />
+          <xs:field xpath="airport_code" />
+        </xs:unique>
+        <xs:unique name="DimTemps_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//DimTemps" />
+          <xs:field xpath="date_key" />
+        </xs:unique>
+        <xs:unique name="DimStatut_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//DimStatut" />
+          <xs:field xpath="is_estimated" />
+        </xs:unique>
+        <xs:unique name="FaitTrafic_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//FaitTrafic" />
+          <xs:field xpath="date_key" />
+          <xs:field xpath="airport_code" />
+        </xs:unique>
+        <xs:unique name="FaitZoneReseau_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//FaitZoneReseau" />
+          <xs:field xpath="zone_fact_id" />
+        </xs:unique>
+        <xs:unique name="FaitZoneAeroport_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//FaitZoneAeroport" />
+          <xs:field xpath="zone_fact_id" />
+        </xs:unique>
+        <xs:keyref name="fk_ftt_type" refer="Constraint1">
+          <xs:selector xpath=".//dbo_fact_trafic_par_type" />
+          <xs:field xpath="type_code" />
+        </xs:keyref>
+      </xs:element>
+      <xs:annotation>
+        <xs:appinfo>
+          <msdata:Relationship name="FaitTrafic-DimAeroport" msdata:parent="DimAeroport" msdata:child="FaitTrafic" msdata:parentkey="airport_code" msdata:childkey="airport_code" msprop:Description="" msprop:IsLogical="True" />
+          <msdata:Relationship name="FaitTrafic-DimStatut" msdata:parent="DimStatut" msdata:child="FaitTrafic" msdata:parentkey="is_estimated" msdata:childkey="is_estimated" msprop:Description="" msprop:IsLogical="True" />
+          <msdata:Relationship name="fact_trafic_par_type-DimAeroport" msdata:parent="DimAeroport" msdata:child="dbo_fact_trafic_par_type" msdata:parentkey="airport_code" msdata:childkey="airport_code" msprop:Description="" msprop:IsLogical="True" />
+          <msdata:Relationship name="fact_trafic_par_type-DimTemps" msdata:parent="DimTemps" msdata:child="dbo_fact_trafic_par_type" msdata:parentkey="date_key" msdata:childkey="date_key" msprop:Description="" msprop:IsLogical="True" />
+          <msdata:Relationship name="FaitZoneReseau-DimTemps" msdata:parent="DimTemps" msdata:child="FaitZoneReseau" msdata:parentkey="date_key" msdata:childkey="date_key" msprop:Description="" msprop:IsLogical="True" />
+          <msdata:Relationship name="FaitZoneReseau-dim_zone_origine" msdata:parent="dbo_dim_zone_origine" msdata:child="FaitZoneReseau" msdata:parentkey="zone_code" msdata:childkey="zone_code" msprop:Description="" msprop:IsLogical="True" />
+          <msdata:Relationship name="FaitZoneAeroport-DimTemps" msdata:parent="DimTemps" msdata:child="FaitZoneAeroport" msdata:parentkey="date_key" msdata:childkey="date_key" msprop:Description="" msprop:IsLogical="True" />
+          <msdata:Relationship name="FaitZoneAeroport-dim_zone_origine" msdata:parent="dbo_dim_zone_origine" msdata:child="FaitZoneAeroport" msdata:parentkey="zone_code" msdata:childkey="zone_code" msprop:Description="" msprop:IsLogical="True" />
+          <msdata:Relationship name="FaitZoneAeroport-DimAeroport" msdata:parent="DimAeroport" msdata:child="FaitZoneAeroport" msdata:parentkey="airport_code" msdata:childkey="airport_code" msprop:Description="" msprop:IsLogical="True" />
+          <msdata:Relationship name="FaitTrafic-DimTemps" msdata:parent="DimTemps" msdata:child="FaitTrafic" msdata:parentkey="date_key" msdata:childkey="date_key" msprop:Description="" msprop:IsLogical="True" />
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:schema>
+    <ONDA-DSV xmlns="" />
+  </Schema>
+</DataSourceView>

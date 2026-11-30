@@ -1,0 +1,85 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="5a684a2e-4c91-45c7-80c2-6fd19e7c4013" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>ONDA_CUBE</ID>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Fait Trafic</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="fbe1e021-c8f6-4554-8102-ce9cb10ca3bb">
+          <ID>Fait Trafic</ID>
+          <Name>Fait Trafic</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="5f59eb3e-39e7-473f-af41-beb1643cbbaf">
+            <DataSourceViewID>ONDA-DSV</DataSourceViewID>
+            <TableID>FaitTrafic</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fact Trafic Par Type</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="155af7a5-1791-49cd-bc6c-1e5b03deaa38">
+          <ID>Fact Trafic Par Type</ID>
+          <Name>Fact Trafic Par Type</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="e0743c5b-514e-4191-9caf-69885bd1a290">
+            <DataSourceViewID>ONDA-DSV</DataSourceViewID>
+            <TableID>dbo_fact_trafic_par_type</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fait Zone Reseau</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="03669747-4837-4ef2-b3c8-b777c14b5b76">
+          <ID>Fait Zone Reseau</ID>
+          <Name>Fait Zone Reseau</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="366ccbd2-934a-4ad8-81cc-5f998030f537">
+            <DataSourceViewID>ONDA-DSV</DataSourceViewID>
+            <TableID>FaitZoneReseau</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fait Zone Aeroport</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="7e1da085-7315-4b06-9a3c-81c3e6429e2c">
+          <ID>Fait Zone Aeroport</ID>
+          <Name>Fait Zone Aeroport</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="2e2ab8da-e8ae-4d02-8b99-e005a8ece795">
+            <DataSourceViewID>ONDA-DSV</DataSourceViewID>
+            <TableID>FaitZoneAeroport</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>
