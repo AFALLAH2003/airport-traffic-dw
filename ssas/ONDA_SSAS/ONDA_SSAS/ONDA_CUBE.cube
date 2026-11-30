@@ -1,0 +1,913 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="9512b8fd-af57-400e-8587-4a017a36c72b" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>ONDA_CUBE</ID>
+  <Name>ONDA_CUBE</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="42" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-4763" scrolltop="18428" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="75" x="18865" y="12832" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimAeroport" left="1333" top="10753" logicalid="21" controlid="1" masterid="0" hint1="0" hint2="0" width="3000" height="3149" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b00004d0c0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="DimAeroport" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimTemps" left="10746" top="9827" logicalid="22" controlid="2" masterid="0" hint1="0" hint2="0" width="3000" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="DimTemps" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="dim_zone_origine" left="13446" top="423" logicalid="23" controlid="3" masterid="0" hint1="0" hint2="0" width="3000" height="2302" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b0000fe080000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_dim_zone_origine" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="FaitZoneReseau" left="13446" top="5125" logicalid="24" controlid="4" masterid="0" hint1="0" hint2="0" width="4313" height="2725" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000d9100000a50a0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="FaitZoneReseau" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="fact_trafic_par_type" left="10746" top="17227" logicalid="25" controlid="5" masterid="0" hint1="0" hint2="0" width="3000" height="3149" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b00004d0c0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_fact_trafic_par_type" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="FaitTrafic" left="20" top="16302" logicalid="26" controlid="6" masterid="0" hint1="0" hint2="0" width="4313" height="4842" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000d9100000ea120000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="FaitTrafic" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="FaitZoneAeroport" left="6733" top="0" logicalid="27" controlid="7" masterid="0" hint1="0" hint2="0" width="4313" height="3149" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000d91000004d0c0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="FaitZoneAeroport" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="dim_type_trafic" left="10746" top="22776" logicalid="28" controlid="8" masterid="0" hint1="0" hint2="0" width="3000" height="1879" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000057070000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_dim_type_trafic" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimStatut" left="676" top="23544" logicalid="29" controlid="9" masterid="0" hint1="0" hint2="0" width="3000" height="1879" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000057070000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="DimStatut" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="1876" top="13403" logicalid="30" controlid="10" masterid="0" hint1="0" hint2="0" width="1357" height="3199" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FaitTrafic-DimAeroport]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="6" sourceattachpoint="5" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="2833" y="13902" />
+              <point x="2833" y="15102" />
+              <point x="2176" y="15102" />
+              <point x="2176" y="16302" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="4033" top="12478" logicalid="31" controlid="11" masterid="0" hint1="0" hint2="0" width="7013" height="6623" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[fact_trafic_par_type-DimAeroport]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="5" sourceattachpoint="17" destattachpoint="14" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="4333" y="12877" />
+              <point x="7539" y="12877" />
+              <point x="7539" y="18801" />
+              <point x="10746" y="18801" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="4033" top="1274" logicalid="32" controlid="12" masterid="0" hint1="0" hint2="0" width="3000" height="10353" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FaitZoneAeroport-DimAeroport]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="7" sourceattachpoint="11" destattachpoint="18" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="4333" y="11227" />
+              <point x="5533" y="11227" />
+              <point x="5533" y="1574" />
+              <point x="6733" y="1574" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="11847" top="14328" logicalid="33" controlid="13" masterid="0" hint1="0" hint2="0" width="799" height="3199" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[fact_trafic_par_type-DimTemps]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="5" sourceattachpoint="5" destattachpoint="4" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="12246" y="14827" />
+              <point x="12246" y="17227" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="12397" top="7550" logicalid="34" controlid="14" masterid="0" hint1="0" hint2="0" width="3505" height="2777" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FaitZoneReseau-DimTemps]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="4" sourceattachpoint="6" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="12796" y="9827" />
+              <point x="12796" y="8839" />
+              <point x="15602" y="8839" />
+              <point x="15602" y="7850" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="8589" top="2849" logicalid="35" controlid="15" masterid="0" hint1="0" hint2="0" width="2957" height="7478" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FaitZoneAeroport-DimTemps]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="7" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="11146" y="9827" />
+              <point x="11146" y="6488" />
+              <point x="8889" y="6488" />
+              <point x="8889" y="3149" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="14547" top="2226" logicalid="36" controlid="16" masterid="0" hint1="0" hint2="0" width="1355" height="3199" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FaitZoneReseau-dim_zone_origine]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="4" sourceattachpoint="5" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="14946" y="2725" />
+              <point x="14946" y="3925" />
+              <point x="15602" y="3925" />
+              <point x="15602" y="5125" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="10746" top="1175" logicalid="37" controlid="17" masterid="0" hint1="0" hint2="0" width="3000" height="799" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FaitZoneAeroport-dim_zone_origine]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="7" sourceattachpoint="12" destattachpoint="19" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="13446" y="1574" />
+              <point x="11046" y="1574" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="11847" top="20076" logicalid="38" controlid="18" masterid="0" hint1="0" hint2="0" width="799" height="3200" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[fk_ftt_type]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="8" destid="5" sourceattachpoint="4" destattachpoint="5" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="12246" y="22776" />
+              <point x="12246" y="20376" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="1777" top="20844" logicalid="39" controlid="19" masterid="0" hint1="0" hint2="0" width="799" height="3200" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FaitTrafic-DimStatut]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="9" destid="6" sourceattachpoint="4" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="2176" y="23544" />
+              <point x="2176" y="21144" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="4033" top="14128" logicalid="40" controlid="20" masterid="0" hint1="0" hint2="0" width="7013" height="2695" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FaitTrafic-DimTemps]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="6" sourceattachpoint="26" destattachpoint="15" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="10746" y="14527" />
+              <point x="7540" y="14527" />
+              <point x="7540" y="16523" />
+              <point x="4333" y="16523" />
+            </connector>
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-4763</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>18428</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>75</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Dimensions>
+    <Dimension dwd:design-time-name="bbb950ac-6157-4df8-9312-b3574723c375">
+      <ID>Aeroport</ID>
+      <Name>Aeroport</Name>
+      <DimensionID>Aeroport</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="42cd5f7d-600d-456c-a676-bcbe9ff4aea1">
+          <AttributeID>Airport Code</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="26ae4b8f-6e70-4b66-94f8-ccedebe7a582">
+          <AttributeID>City</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="3b23ffa5-c405-4b7f-896e-857e9b9811b8">
+          <AttributeID>Region Name</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="b25cb9ea-0ccc-46d8-9ecf-d3d59dffba1f">
+          <AttributeID>Airport Type</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="16aa5666-abe7-4ab1-97fc-1af107d45175">
+          <HierarchyID>Hierarchy</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="d107dd52-297a-4c56-982a-dd88735b5de2">
+      <ID>Statut Donne</ID>
+      <Name>Statut Donnee</Name>
+      <DimensionID>Statut Donne</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="4d40fab5-f495-47e7-a03d-2fea495e9647">
+          <AttributeID>Is Estimated</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="5dcb2a99-f794-49e9-9310-771f4dbc540f">
+      <ID>Type Trafic</ID>
+      <Name>Type Trafic</Name>
+      <DimensionID>Type Trafic</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="65842f67-5b63-4468-98d2-06175e0afe60">
+          <AttributeID>Type Code</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="a1561df9-8279-4445-9564-db4f83f7f41a">
+      <ID>Temps</ID>
+      <Name>Temps</Name>
+      <DimensionID>Temps</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="369afba6-edaa-4619-9828-e251fbce610e">
+          <AttributeID>Date Key</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="fb4a7ce7-abb9-4b88-be93-166b98758948">
+          <AttributeID>Year</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="c8afdd7a-4ac7-4fd1-80da-50ceed51333c">
+          <AttributeID>Quarter</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="26fd655d-7b79-4d7d-bb94-283aeb1b3114">
+          <AttributeID>Month Num</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="a3202e16-4411-4e19-aab5-25e9c711a560">
+          <AttributeID>Season</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="54eaffdb-af08-4dd2-b127-ec01a5c50bdd">
+          <AttributeID>Covid Phase</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="2285e959-1e52-4749-9760-e054fa61b401">
+          <HierarchyID>Hierarchy</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="0bb36131-c6fa-43a9-9e3a-f9183a160b25">
+      <ID>Zone Origine</ID>
+      <Name>Zone Origine</Name>
+      <DimensionID>Zone Origine</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="c55fe24d-c5fd-45e2-a91c-d23e552781bc">
+          <AttributeID>Zone Code</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="471b90a8-ba5b-41cd-8500-51bab22c5d08">
+          <AttributeID>Zone Group</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="8f03331c-fc2e-46a3-be7d-ff22a8945825">
+          <HierarchyID>Hierarchy</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+  </Dimensions>
+  <MeasureGroups>
+    <MeasureGroup dwd:design-time-name="2851c38f-4260-45ec-ad9f-4994d06b7dea">
+      <ID>Fait Trafic</ID>
+      <Name>Trafic Mensuel</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="66756537-5ef1-43af-a9db-0347ee89e725">
+          <ID>Passengers Total</ID>
+          <Name>Passagers</Name>
+          <Source dwd:design-time-name="35407c2b-8e57-4ec4-8a09-db3c09fe6e3f">
+            <DataType>Double</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="43d94867-62c3-47fc-9e6e-0db1e8a84a18">
+              <TableID>FaitTrafic</TableID>
+              <ColumnID>passengers_total</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="7c156d04-ae82-4037-91e1-cf0388601d13">
+          <ID>Passengers International</ID>
+          <Name>Passagers Internationaux</Name>
+          <Source dwd:design-time-name="4174e1fb-9256-48fb-a5b9-49c28f73dd63">
+            <DataType>Double</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="46dfc73b-0c61-4a49-86f1-66c8059a21fe">
+              <TableID>FaitTrafic</TableID>
+              <ColumnID>passengers_international</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="d2039219-c2c1-4e4c-85de-a0cc45db6380">
+          <ID>Passengers National</ID>
+          <Name>Passagers Nationaux</Name>
+          <Source dwd:design-time-name="b9f1b9d6-a119-4747-abe8-8b23cd2403e1">
+            <DataType>Double</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="017aa896-3a30-487b-a59c-f698b34b83cd">
+              <TableID>FaitTrafic</TableID>
+              <ColumnID>passengers_national</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="88e2a0a8-3f3e-473b-86f0-3bf77cc91a70">
+          <ID>Movements</ID>
+          <Name>Mouvements</Name>
+          <Source dwd:design-time-name="7a0d4ae9-20a5-457f-9def-bff670e32d50">
+            <DataType>Double</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="46cfced9-0232-42c8-bb17-5e1902407dee">
+              <TableID>FaitTrafic</TableID>
+              <ColumnID>movements</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="75eb7721-eae8-487a-ad25-9220adb78994">
+          <ID>Cargo Tonnes</ID>
+          <Name>Fret Tonnes</Name>
+          <Source dwd:design-time-name="cd77efac-265e-4485-be60-f8f6b6ed1ccc">
+            <DataType>Double</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="e0b24728-ce29-4975-8a01-8e7df2ffe1df">
+              <TableID>FaitTrafic</TableID>
+              <ColumnID>cargo_tonnes</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="61cd44c6-140e-4293-a794-9e8fa244c6d9">
+          <ID>Passengers With Split</ID>
+          <Name>Passagers Avec Ventilation</Name>
+          <Source dwd:design-time-name="a67ae75e-cdbe-4db3-98bc-9bd6c592d665">
+            <DataType>Double</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="71a0f286-f6f6-4c04-be41-370d46853d7b">
+              <TableID>FaitTrafic</TableID>
+              <ColumnID>passengers_with_split</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="20b3775f-e2ec-4aab-89b9-02958e08d230">
+          <ID>Fait Trafic Count</ID>
+          <Name>Nb Lignes Mensuel</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="a61b4ec8-9a97-4765-9404-e84f29f00027">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="dea92963-8ff9-42f6-9a58-826fcb15d31b">
+              <TableID>FaitTrafic</TableID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="0c173fb3-8b5f-4f69-be34-7f6f88c2b3c1">
+          <CubeDimensionID>Aeroport</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="a4056251-f35e-4b39-96a6-e46062753562">
+              <AttributeID>Airport Code</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="b677ac38-e88d-46ad-bf71-35e2b4784798">
+                  <DataType>WChar</DataType>
+                  <DataSize>3</DataSize>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="bec46520-18db-4447-80eb-3be19c3b35cb">
+                    <TableID>FaitTrafic</TableID>
+                    <ColumnID>airport_code</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="b0ed0ad9-f440-4a50-944f-32350666ed12">
+          <CubeDimensionID>Statut Donne</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="2c8232c3-7815-434b-a6fc-81b15a47d398">
+              <AttributeID>Is Estimated</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="0b858b5e-4f10-4ea4-80d5-7cdf46d114df">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="b3684c3e-e8f3-498a-97c0-3168f303a646">
+                    <TableID>FaitTrafic</TableID>
+                    <ColumnID>is_estimated</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="335987de-4596-46c3-b669-7ebe9e87e59a">
+          <CubeDimensionID>Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="eb39894a-324a-497e-b375-86b5630b717d">
+              <AttributeID>Date Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="ab4e9c76-0981-493c-aafd-1023abe6f0ed">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="0b4f20ed-b4f2-4601-8109-f0e852817bc9">
+                    <TableID>FaitTrafic</TableID>
+                    <ColumnID>date_key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="74fd2cf6-9a7e-48c3-aee7-7aac651c67bb">
+      <ID>Fact Trafic Par Type</ID>
+      <Name>Trafic Par Type</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="9f0c2bb0-a769-4fdd-a8f7-be8f8cf63ace">
+          <ID>Passengers</ID>
+          <Name>Passagers Par Type</Name>
+          <Source dwd:design-time-name="c89568f1-22d5-4591-a308-e96360d28899">
+            <DataType>Double</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="9ffe6068-6c1e-4b1d-95df-ea5d5c7f9204">
+              <TableID>dbo_fact_trafic_par_type</TableID>
+              <ColumnID>passengers</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="2383977b-61c7-4a00-bceb-a20536fe737b">
+          <ID>Fact Trafic Par Type Count</ID>
+          <Name>Nb Lignes Type</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="c9645c6e-0744-49de-bcbf-969f99af32a7">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="c24cb3bb-e711-4515-a4ab-8997b9421f58">
+              <TableID>dbo_fact_trafic_par_type</TableID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="47ad294d-d81d-485e-9979-dfe459f37e5e">
+          <CubeDimensionID>Type Trafic</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="30945d01-8875-4cf7-8d9a-a34e88013e14">
+              <AttributeID>Type Code</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="00749d78-0410-490d-b04b-baba9445e082">
+                  <DataType>WChar</DataType>
+                  <DataSize>3</DataSize>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="5901a739-de3a-49fa-aeb8-d7deb48330bb">
+                    <TableID>dbo_fact_trafic_par_type</TableID>
+                    <ColumnID>type_code</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="f547d646-da0d-43b6-a314-23db17ede58e">
+          <CubeDimensionID>Aeroport</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="e58486d5-7145-4c88-a1bb-8b248db127a2">
+              <AttributeID>Airport Code</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="3d46607d-a6a2-4139-8765-ba4669ae354f">
+                  <DataType>WChar</DataType>
+                  <DataSize>3</DataSize>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="c7d5f2cc-cb94-488f-887f-0dc3d9c401ac">
+                    <TableID>dbo_fact_trafic_par_type</TableID>
+                    <ColumnID>airport_code</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="b29cde20-20ab-4d44-bcb3-1e5801b881f6">
+          <CubeDimensionID>Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="2811510a-15e6-441d-9c44-390cad03de89">
+              <AttributeID>Date Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="f5d0f095-846e-4a59-9a72-46d188c7e7bc">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="8db2ad40-2294-42e4-920a-44cb2b68e6d5">
+                    <TableID>dbo_fact_trafic_par_type</TableID>
+                    <ColumnID>date_key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="7da12da2-bb68-418d-9177-1cb3a45ba74f">
+      <ID>Fait Zone Reseau</ID>
+      <Name>Zone Reseau</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="c82c5234-c660-435a-81a0-5316d5811146">
+          <ID>Passengers International - Fait Zone Reseau</ID>
+          <Name>Passagers Zone Reseau</Name>
+          <Source dwd:design-time-name="1e35c0b7-0cd1-4952-bd5a-ea8af04d1ee5">
+            <DataType>Double</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="14dc1556-4bcc-4c6d-8197-ed641e2deb44">
+              <TableID>FaitZoneReseau</TableID>
+              <ColumnID>passengers_international</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="6b77fd54-3b06-4505-afd6-63457982f35d">
+          <ID>Fait Zone Reseau Count</ID>
+          <Name>Nb Lignes Zone Reseau</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="fb2594b6-e6cb-4ded-b53c-173a632f0a8e">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="2949331f-d24a-44d9-aa0b-754b0f7d132b">
+              <TableID>FaitZoneReseau</TableID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="79661882-3a74-40f7-ab8f-17d070b2f7c3">
+          <CubeDimensionID>Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="d5e31fa0-7ace-4754-b477-e3efb34bcb8c">
+              <AttributeID>Date Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="c6fb2c27-5c78-4609-8651-cb070cb5d5a7">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="06529cf2-8b06-4b49-9e6a-e07bc7420959">
+                    <TableID>FaitZoneReseau</TableID>
+                    <ColumnID>date_key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="4a4b325c-edb1-48b7-b4a2-71522f70ff07">
+          <CubeDimensionID>Zone Origine</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="4f7326d7-14c4-4c51-b4c1-5c8db9bc01d1">
+              <AttributeID>Zone Code</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="015137c0-2868-409e-8d94-bde9f974835f">
+                  <DataType>WChar</DataType>
+                  <DataSize>3</DataSize>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="d21eec89-549e-48ba-a818-ee7b734b37d6">
+                    <TableID>FaitZoneReseau</TableID>
+                    <ColumnID>zone_code</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="cc58210d-bf19-40c2-8122-1fe7afb537d8">
+      <ID>Fait Zone Aeroport</ID>
+      <Name>Zone Aeroport</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="8a86ca14-b639-4178-9187-448f2e26f468">
+          <ID>Passengers International - Fait Zone Aeroport</ID>
+          <Name>Passagers Zone Aeroport</Name>
+          <Source dwd:design-time-name="75fdfff0-c296-448d-99a5-e9b4ba409f70">
+            <DataType>Double</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="a5eeaa21-0582-43d8-acc9-2d25dec60f1c">
+              <TableID>FaitZoneAeroport</TableID>
+              <ColumnID>passengers_international</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="a989ef2d-1fda-4166-a5d0-a31c622e7620">
+          <ID>Fait Zone Aeroport Count</ID>
+          <Name>Nb Lignes Zone Aeroport</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="95b58bc9-6b77-459c-a036-1bf6822c7d95">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="8ccdba7d-d0eb-40ec-9324-3a1fda043fe3">
+              <TableID>FaitZoneAeroport</TableID>
+            </Source>
+          </Source>
+          <FormatString>#,0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6ffcda0b-8185-4da0-a4cb-03ef42144896">
+          <CubeDimensionID>Temps</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="f84c7a1c-c437-4491-96f9-2c2f1bd2b86e">
+              <AttributeID>Date Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="28395c2d-94ef-4abe-b6b3-df58a3928483">
+                  <DataType>Integer</DataType>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="18505603-1e74-4a37-bfcc-3a879177ec0a">
+                    <TableID>FaitZoneAeroport</TableID>
+                    <ColumnID>date_key</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="c554f9ef-3a0f-4c8c-a5f9-29534c21809a">
+          <CubeDimensionID>Zone Origine</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="dacedc25-411f-420e-a1d1-3a43c9cde88a">
+              <AttributeID>Zone Code</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="c2d22919-5c05-49bb-99f7-4a1ee827a768">
+                  <DataType>WChar</DataType>
+                  <DataSize>3</DataSize>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="c8bba9a9-5b55-4152-a9a5-cfea0d312ba6">
+                    <TableID>FaitZoneAeroport</TableID>
+                    <ColumnID>zone_code</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="9e4b0d06-1332-4705-925a-d399e2bfeb3a">
+          <CubeDimensionID>Aeroport</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="c76bd63e-4c32-41c5-8dc5-94061a83eb12">
+              <AttributeID>Airport Code</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="cf84edd5-c7e0-4c29-9d11-42a61619091e">
+                  <DataType>WChar</DataType>
+                  <DataSize>3</DataSize>
+                  <NullProcessing>UnknownMember</NullProcessing>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="2efa43c1-efc4-4c5c-9894-e219d6cd0978">
+                    <TableID>FaitZoneAeroport</TableID>
+                    <ColumnID>airport_code</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source dwd:design-time-name="f8bcb0ce-65d6-467e-9826-7ff88719a8e1">
+    <DataSourceViewID>ONDA-DSV</DataSourceViewID>
+  </Source>
+</Cube>
