@@ -34,7 +34,7 @@ Folders for the next tasks will be added here: `sql/` (table creation scripts), 
 pip install -r requirements.txt
 python build_clean_data.py
 ```
-
+~~~~
 ## Star schema (constellation)
 
 Three fact tables share the same dimensions, because the sources do not have the same grain (explained in `docs/DATA_MAP.md`, section 3).
@@ -63,8 +63,8 @@ Three fact tables share the same dimensions, because the sources do not have the
 | B1 Collect the data | Bilal | Done |
 | B2 Clean and harmonise, airport reference table | Bilal | Done (`build_clean_data.py`, `dim_aeroport.csv`) |
 | B3 ETL of the fact table with quality checks | Bilal | CSV files and quality reports ready, load with SSIS to do |
-| B4 SSAS cube | Bilal | To do |
-| B5 Clustering | Bilal | Input ready (`features_aeroports_kmeans.csv`) |
+| B4 SSAS cube | Bilal | Done |
+| B5 Clustering | Bilal | | B5 Clustering | Bilal | Done (`mining/b5_clustering_kmeans.py`, `docs/B5_CLUSTERING.md`) | |
 | B6 Abnormal periods | Bilal | Input ready (`ts_reseau_mensuel.csv`) |
 | A1 Star schema diagram | Oussama | To do |
 | A2 Create database and tables | Oussama | To do |
