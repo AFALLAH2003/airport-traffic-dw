@@ -75,7 +75,7 @@ Mining results stored in the warehouse: `mining_forecast_reseau`, `mining_cluste
 | A3 ETL of the dimensions | Oussama | Done (`ssis/ONDA_DW_ETL`) |
 | A4 OLAP and MDX | Oussama | Done (`ssas/a4_queries.mdx`, `sql/04_olap_queries.sql`) |
 | A5 Forecast | Oussama | Done (`mining/forecast_sarima.py`, SARIMA) |
-| A6 Dashboard | Oussama | Done: 4 reports in `ssrs/ONDA_DW_Reports/` (dashboard, airports, clusters, anomalies) |
+| A6 Dashboard | Oussama | Done: 4 reports in `ssrs/ONDA_DW_Reports/ONDA_DW_Reports/` (dashboard, airports, clusters, anomalies) |
 | C1 Read the project, install the tools | Both | Done |
 | C2 Integrate and test | Both | Done (`sql/03*_`, `sql/05*_`, `sql/08_mining_checks.sql`) |
 | C3 Report and presentation | Both | To do |
