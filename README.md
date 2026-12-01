@@ -65,7 +65,7 @@ Three fact tables share the same dimensions, because the sources do not have the
 | B3 ETL of the fact table with quality checks | Bilal | CSV files and quality reports ready, load with SSIS to do |
 | B4 SSAS cube | Bilal | Done |
 | B5 Clustering | Bilal | | B5 Clustering | Bilal | Done (`mining/b5_clustering_kmeans.py`, `docs/B5_CLUSTERING.md`) | |
-| B6 Abnormal periods | Bilal | Input ready (`ts_reseau_mensuel.csv`) |
+| B6 Abnormal periods | | B6 Abnormal periods | Bilal | Done (`mining/b6_anomalies.py`, `docs/B6_ANOMALIES.md`) ||
 | A1 Star schema diagram | Oussama | To do |
 | A2 Create database and tables | Oussama | To do |
 | A3 ETL of the dimensions | Oussama | Input ready (`dim_*.csv`) |
