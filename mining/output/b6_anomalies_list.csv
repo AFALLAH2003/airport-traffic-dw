@@ -1,0 +1,8 @@
+﻿date_key,passengers,normal_level,deviation_pct,direction,z_standard,z_robust,flag_zscore,if_score,flag_forest,detected_by
+201905,1631138.0,2134169.321,-26.377,below normal,-0.731,-7.89,True,0.681,True,BOTH methods
+202112,209931.0,1274149.636,-84.19,below normal,-5.237,-47.529,True,0.816,True,BOTH methods
+202201,126703.0,1321977.986,-89.042,below normal,-6.311,-56.974,True,0.776,True,BOTH methods
+202202,798996.0,1378216.933,-32.768,below normal,-0.997,-10.23,True,0.803,True,BOTH methods
+202203,1457049.0,1434455.881,15.252,above normal,0.581,3.658,True,0.665,True,BOTH methods
+202204,1405692.0,1653234.255,-13.233,below normal,-0.25,-3.658,True,0.548,False,Z-score only
+202601,3133378.0,3105144.305,15.374,above normal,0.584,3.685,True,0.522,False,Z-score only
