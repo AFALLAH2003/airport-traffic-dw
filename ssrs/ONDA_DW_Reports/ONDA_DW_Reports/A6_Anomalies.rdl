@@ -1,16 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
-  <am:AuthoringMetadata>
-    <am:CreatedBy>
-      <am:Name>SSDTRS</am:Name>
-      <am:Version>17.14.37827.9</am:Version>
-    </am:CreatedBy>
-    <am:UpdatedBy>
-      <am:Name>SSDTRS</am:Name>
-      <am:Version>17.14.37827.9</am:Version>
-    </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2026-12-01T13:25:40.3590197Z</am:LastModifiedTimestamp>
-  </am:AuthoringMetadata>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily" MustUnderstand="df">
   <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -125,7 +114,7 @@
                     </Style>
                   </TextRun>
                 </TextRuns>
-                <Style />
+                <Style/>
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>tbTitle</rd:DefaultName>
@@ -133,6 +122,7 @@
             <Left>0cm</Left>
             <Height>1cm</Height>
             <Width>27.7cm</Width>
+            <ZIndex>0</ZIndex>
             <Style>
               <PaddingLeft>2pt</PaddingLeft>
             </Style>
@@ -152,7 +142,7 @@
                     </Style>
                   </TextRun>
                 </TextRuns>
-                <Style />
+                <Style/>
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>tbNote</rd:DefaultName>
@@ -181,16 +171,16 @@
             <ChartSeriesHierarchy>
               <ChartMembers>
                 <ChartMember>
-                  <Label>passengers</Label>
+                  <Label>Observed passengers</Label>
                 </ChartMember>
                 <ChartMember>
-                  <Label>normal level</Label>
+                  <Label>Normal level (13-month median, seasonality removed)</Label>
                 </ChartMember>
                 <ChartMember>
-                  <Label>passengers both</Label>
+                  <Label>Abnormal: both methods</Label>
                 </ChartMember>
                 <ChartMember>
-                  <Label>passengers z only</Label>
+                  <Label>Abnormal: Z-score only</Label>
                 </ChartMember>
               </ChartMembers>
             </ChartSeriesHierarchy>
@@ -202,29 +192,32 @@
                       <ChartDataPointValues>
                         <Y>=Fields!passengers.Value</Y>
                       </ChartDataPointValues>
-                      <ChartDataLabel>
-                        <Style />
-                      </ChartDataLabel>
                       <Style>
                         <Border>
                           <Color>#1f77b4</Color>
+                          <Style>Solid</Style>
                           <Width>2pt</Width>
                         </Border>
+                        <BackgroundColor>#1f77b4</BackgroundColor>
                       </Style>
-                      <ChartMarker>
-                        <Style />
-                      </ChartMarker>
                     </ChartDataPoint>
                   </ChartDataPoints>
                   <Type>Line</Type>
-                  <Style />
+                  <Style>
+                    <Border>
+                      <Color>#1f77b4</Color>
+                      <Style>Solid</Style>
+                      <Width>2pt</Width>
+                    </Border>
+                    <BackgroundColor>#1f77b4</BackgroundColor>
+                  </Style>
                   <ChartEmptyPoints>
-                    <Style />
+                    <Style/>
                     <ChartMarker>
-                      <Style />
+                      <Style/>
                     </ChartMarker>
                     <ChartDataLabel>
-                      <Style />
+                      <Style/>
                     </ChartDataLabel>
                   </ChartEmptyPoints>
                   <ValueAxisName>Primary</ValueAxisName>
@@ -233,6 +226,9 @@
                     <CalloutLineColor>Black</CalloutLineColor>
                     <MinMovingDistance>0pt</MinMovingDistance>
                   </ChartSmartLabel>
+                  <ChartItemInLegend>
+                    <LegendText>Observed passengers</LegendText>
+                  </ChartItemInLegend>
                 </ChartSeries>
                 <ChartSeries Name="NormalLevel">
                   <ChartDataPoints>
@@ -240,30 +236,32 @@
                       <ChartDataPointValues>
                         <Y>=Fields!normal_level.Value</Y>
                       </ChartDataPointValues>
-                      <ChartDataLabel>
-                        <Style />
-                      </ChartDataLabel>
                       <Style>
                         <Border>
                           <Color>#7f7f7f</Color>
                           <Style>Dashed</Style>
                           <Width>1.25pt</Width>
                         </Border>
+                        <BackgroundColor>#7f7f7f</BackgroundColor>
                       </Style>
-                      <ChartMarker>
-                        <Style />
-                      </ChartMarker>
                     </ChartDataPoint>
                   </ChartDataPoints>
                   <Type>Line</Type>
-                  <Style />
+                  <Style>
+                    <Border>
+                      <Color>#7f7f7f</Color>
+                      <Style>Dashed</Style>
+                      <Width>1.25pt</Width>
+                    </Border>
+                    <BackgroundColor>#7f7f7f</BackgroundColor>
+                  </Style>
                   <ChartEmptyPoints>
-                    <Style />
+                    <Style/>
                     <ChartMarker>
-                      <Style />
+                      <Style/>
                     </ChartMarker>
                     <ChartDataLabel>
-                      <Style />
+                      <Style/>
                     </ChartDataLabel>
                   </ChartEmptyPoints>
                   <ValueAxisName>Primary</ValueAxisName>
@@ -272,6 +270,9 @@
                     <CalloutLineColor>Black</CalloutLineColor>
                     <MinMovingDistance>0pt</MinMovingDistance>
                   </ChartSmartLabel>
+                  <ChartItemInLegend>
+                    <LegendText>Normal level (13-month median, seasonality removed)</LegendText>
+                  </ChartItemInLegend>
                 </ChartSeries>
                 <ChartSeries Name="Both">
                   <ChartDataPoints>
@@ -279,26 +280,29 @@
                       <ChartDataPointValues>
                         <Y>=Fields!passengers_both.Value</Y>
                       </ChartDataPointValues>
-                      <ChartDataLabel>
-                        <Style />
-                      </ChartDataLabel>
-                      <Style />
+                      <Style>
+                        <BackgroundColor>Red</BackgroundColor>
+                      </Style>
                       <ChartMarker>
                         <Type>Circle</Type>
                         <Size>11pt</Size>
-                        <Style />
+                        <Style>
+                          <BackgroundColor>Red</BackgroundColor>
+                        </Style>
                       </ChartMarker>
                     </ChartDataPoint>
                   </ChartDataPoints>
                   <Type>Scatter</Type>
-                  <Style />
+                  <Style>
+                    <BackgroundColor>Red</BackgroundColor>
+                  </Style>
                   <ChartEmptyPoints>
-                    <Style />
+                    <Style/>
                     <ChartMarker>
-                      <Style />
+                      <Style/>
                     </ChartMarker>
                     <ChartDataLabel>
-                      <Style />
+                      <Style/>
                     </ChartDataLabel>
                   </ChartEmptyPoints>
                   <ValueAxisName>Primary</ValueAxisName>
@@ -307,6 +311,9 @@
                     <CalloutLineColor>Black</CalloutLineColor>
                     <MinMovingDistance>0pt</MinMovingDistance>
                   </ChartSmartLabel>
+                  <ChartItemInLegend>
+                    <LegendText>Abnormal: both methods</LegendText>
+                  </ChartItemInLegend>
                 </ChartSeries>
                 <ChartSeries Name="ZOnly">
                   <ChartDataPoints>
@@ -314,26 +321,29 @@
                       <ChartDataPointValues>
                         <Y>=Fields!passengers_z_only.Value</Y>
                       </ChartDataPointValues>
-                      <ChartDataLabel>
-                        <Style />
-                      </ChartDataLabel>
-                      <Style />
+                      <Style>
+                        <BackgroundColor>Orange</BackgroundColor>
+                      </Style>
                       <ChartMarker>
                         <Type>Diamond</Type>
                         <Size>10pt</Size>
-                        <Style />
+                        <Style>
+                          <BackgroundColor>Orange</BackgroundColor>
+                        </Style>
                       </ChartMarker>
                     </ChartDataPoint>
                   </ChartDataPoints>
                   <Type>Scatter</Type>
-                  <Style />
+                  <Style>
+                    <BackgroundColor>Orange</BackgroundColor>
+                  </Style>
                   <ChartEmptyPoints>
-                    <Style />
+                    <Style/>
                     <ChartMarker>
-                      <Style />
+                      <Style/>
                     </ChartMarker>
                     <ChartDataLabel>
-                      <Style />
+                      <Style/>
                     </ChartDataLabel>
                   </ChartEmptyPoints>
                   <ValueAxisName>Primary</ValueAxisName>
@@ -342,6 +352,9 @@
                     <CalloutLineColor>Black</CalloutLineColor>
                     <MinMovingDistance>0pt</MinMovingDistance>
                   </ChartSmartLabel>
+                  <ChartItemInLegend>
+                    <LegendText>Abnormal: Z-score only</LegendText>
+                  </ChartItemInLegend>
                 </ChartSeries>
               </ChartSeriesCollection>
             </ChartData>
@@ -358,11 +371,14 @@
                         <FontSize>9pt</FontSize>
                       </Style>
                     </ChartAxisTitle>
-                    <Interval>6</Interval>
+                    <ChartMajorGridLines>
+                      <Enabled>False</Enabled>
+                    </ChartMajorGridLines>
                     <Minimum>NaN</Minimum>
                     <Maximum>NaN</Maximum>
+                    <Interval>6</Interval>
                     <ChartAxisScaleBreak>
-                      <Style />
+                      <Style/>
                     </ChartAxisScaleBreak>
                   </ChartAxis>
                   <ChartAxis Name="Secondary">
@@ -370,7 +386,7 @@
                       <FontSize>8pt</FontSize>
                     </Style>
                     <ChartAxisTitle>
-                      <Caption />
+                      <Caption/>
                       <Style>
                         <FontSize>8pt</FontSize>
                       </Style>
@@ -380,7 +396,7 @@
                     <Minimum>NaN</Minimum>
                     <Maximum>NaN</Maximum>
                     <ChartAxisScaleBreak>
-                      <Style />
+                      <Style/>
                     </ChartAxisScaleBreak>
                   </ChartAxis>
                 </ChartCategoryAxes>
@@ -388,7 +404,7 @@
                   <ChartAxis Name="Primary">
                     <Style>
                       <FontSize>8pt</FontSize>
-                      <Format>0.0,,"M"</Format>
+                      <Format>0,,&quot;M&quot;</Format>
                     </Style>
                     <ChartAxisTitle>
                       <Caption>Passengers per month</Caption>
@@ -407,7 +423,7 @@
                     <Minimum>NaN</Minimum>
                     <Maximum>NaN</Maximum>
                     <ChartAxisScaleBreak>
-                      <Style />
+                      <Style/>
                     </ChartAxisScaleBreak>
                   </ChartAxis>
                   <ChartAxis Name="Secondary">
@@ -415,7 +431,7 @@
                       <FontSize>8pt</FontSize>
                     </Style>
                     <ChartAxisTitle>
-                      <Caption />
+                      <Caption/>
                       <Style>
                         <FontSize>8pt</FontSize>
                       </Style>
@@ -425,7 +441,7 @@
                     <Minimum>NaN</Minimum>
                     <Maximum>NaN</Maximum>
                     <ChartAxisScaleBreak>
-                      <Style />
+                      <Style/>
                     </ChartAxisScaleBreak>
                   </ChartAxis>
                 </ChartValueAxes>
@@ -441,7 +457,7 @@
                 </Style>
                 <Position>BottomCenter</Position>
                 <ChartLegendTitle>
-                  <Caption />
+                  <Caption/>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <FontWeight>Bold</FontWeight>
@@ -458,13 +474,15 @@
                 </Style>
               </ChartTitle>
             </ChartTitles>
-            <Palette>BrightPastel</Palette>
+            <Palette>Custom</Palette>
+            <ChartCustomPaletteColors>
+              <ChartCustomPaletteColor>#1f77b4</ChartCustomPaletteColor>
+              <ChartCustomPaletteColor>#7f7f7f</ChartCustomPaletteColor>
+              <ChartCustomPaletteColor>#ff0000</ChartCustomPaletteColor>
+              <ChartCustomPaletteColor>#ffa500</ChartCustomPaletteColor>
+            </ChartCustomPaletteColors>
             <ChartBorderSkin>
-              <Style>
-                <BackgroundColor>Gray</BackgroundColor>
-                <BackgroundGradientType>None</BackgroundGradientType>
-                <Color>White</Color>
-              </Style>
+              <ChartBorderSkinType>None</ChartBorderSkinType>
             </ChartBorderSkin>
             <ChartNoDataMessage Name="NoDataMessage">
               <Caption>No Data Available</Caption>
@@ -476,7 +494,7 @@
               </Style>
             </ChartNoDataMessage>
             <DataSetName>dsMonthly</DataSetName>
-            <Top>2cm</Top>
+            <Top>2.0cm</Top>
             <Left>0cm</Left>
             <Height>8.2cm</Height>
             <Width>27.7cm</Width>
@@ -488,11 +506,39 @@
               </Border>
             </Style>
           </Chart>
+          <Textbox Name="tbList">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Abnormal months (robust Z-score limit 3.5; Isolation Forest contamination 0.06)</Value>
+                    <Style>
+                      <FontSize>10pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#1f3864</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style/>
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>tbList</rd:DefaultName>
+            <Top>9.9cm</Top>
+            <Left>0cm</Left>
+            <Height>0.6cm</Height>
+            <Width>27.7cm</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+            </Style>
+          </Textbox>
           <Tablix Name="tblAnomalies">
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>3cm</Width>
+                  <Width>3.0cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>3.6cm</Width>
@@ -507,10 +553,10 @@
                   <Width>3.4cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3cm</Width>
+                  <Width>3.0cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3cm</Width>
+                  <Width>3.0cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>4.7cm</Width>
@@ -952,7 +998,7 @@
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
-                                    <Format>+0.0"%";-0.0"%"</Format>
+                                    <Format>+0.0&quot;%&quot;;-0.0&quot;%&quot;</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -1099,7 +1145,7 @@
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Color>=IIF(Fields!detected_by.Value="BOTH methods","Red","#c55a11")</Color>
+                                    <Color>=IIF(Fields!detected_by.Value=&quot;BOTH methods&quot;,&quot;Red&quot;,&quot;#c55a11&quot;)</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -1129,14 +1175,14 @@
             </TablixBody>
             <TablixColumnHierarchy>
               <TablixMembers>
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
-                <TablixMember />
+                <TablixMember/>
+                <TablixMember/>
+                <TablixMember/>
+                <TablixMember/>
+                <TablixMember/>
+                <TablixMember/>
+                <TablixMember/>
+                <TablixMember/>
               </TablixMembers>
             </TablixColumnHierarchy>
             <TablixRowHierarchy>
@@ -1146,7 +1192,7 @@
                   <RepeatOnNewPage>true</RepeatOnNewPage>
                 </TablixMember>
                 <TablixMember>
-                  <Group Name="tblAnomalies_Details" />
+                  <Group Name="tblAnomalies_Details"/>
                 </TablixMember>
               </TablixMembers>
             </TablixRowHierarchy>
@@ -1178,40 +1224,86 @@
             <ChartSeriesHierarchy>
               <ChartMembers>
                 <ChartMember>
-                  <Label>passengers</Label>
+                  <Label>Other years</Label>
+                </ChartMember>
+                <ChartMember>
+                  <Label>2020</Label>
                 </ChartMember>
               </ChartMembers>
             </ChartSeriesHierarchy>
             <ChartData>
               <ChartSeriesCollection>
-                <ChartSeries Name="Passengers">
+                <ChartSeries Name="Other">
                   <ChartDataPoints>
                     <ChartDataPoint>
                       <ChartDataPointValues>
-                        <Y>=Fields!passengers.Value</Y>
+                        <Y>=IIF(Fields!year.Value&lt;&gt;2020,Fields!passengers.Value,Nothing)</Y>
                       </ChartDataPointValues>
                       <ChartDataLabel>
                         <Style>
                           <FontSize>8pt</FontSize>
                         </Style>
-                        <Label>=Format(Fields!passengers.Value/1000000,"0.0") &amp; "M" &amp; IIF(IsNothing(Fields!growth_vs_previous_year_pct.Value),"", " (" &amp; Format(Fields!growth_vs_previous_year_pct.Value,"+0;-0") &amp; "%)")</Label>
+                        <Label>=Format(Fields!passengers.Value/1000000,&quot;0.0&quot;) &amp; &quot;M&quot; &amp; IIF(IsNothing(Fields!growth_vs_previous_year_pct.Value),&quot;&quot;, &quot; (&quot; &amp; Format(Fields!growth_vs_previous_year_pct.Value,&quot;+0;-0&quot;) &amp; &quot;%)&quot;)</Label>
                         <Visible>true</Visible>
                         <Position>Top</Position>
                       </ChartDataLabel>
-                      <Style />
-                      <ChartMarker>
-                        <Style />
-                      </ChartMarker>
+                      <Style>
+                        <BackgroundColor>#1f77b4</BackgroundColor>
+                      </Style>
                     </ChartDataPoint>
                   </ChartDataPoints>
-                  <Style />
+                  <Type>Column</Type>
+                  <Subtype>Stacked</Subtype>
+                  <Style>
+                    <BackgroundColor>#1f77b4</BackgroundColor>
+                  </Style>
                   <ChartEmptyPoints>
-                    <Style />
+                    <Style/>
                     <ChartMarker>
-                      <Style />
+                      <Style/>
                     </ChartMarker>
                     <ChartDataLabel>
-                      <Style />
+                      <Style/>
+                    </ChartDataLabel>
+                  </ChartEmptyPoints>
+                  <ValueAxisName>Primary</ValueAxisName>
+                  <CategoryAxisName>Primary</CategoryAxisName>
+                  <ChartSmartLabel>
+                    <CalloutLineColor>Black</CalloutLineColor>
+                    <MinMovingDistance>0pt</MinMovingDistance>
+                  </ChartSmartLabel>
+                </ChartSeries>
+                <ChartSeries Name="Crisis">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues>
+                        <Y>=IIF(Fields!year.Value=2020,Fields!passengers.Value,Nothing)</Y>
+                      </ChartDataPointValues>
+                      <ChartDataLabel>
+                        <Style>
+                          <FontSize>8pt</FontSize>
+                        </Style>
+                        <Label>=Format(Fields!passengers.Value/1000000,&quot;0.0&quot;) &amp; &quot;M&quot; &amp; IIF(IsNothing(Fields!growth_vs_previous_year_pct.Value),&quot;&quot;, &quot; (&quot; &amp; Format(Fields!growth_vs_previous_year_pct.Value,&quot;+0;-0&quot;) &amp; &quot;%)&quot;)</Label>
+                        <Visible>true</Visible>
+                        <Position>Top</Position>
+                      </ChartDataLabel>
+                      <Style>
+                        <BackgroundColor>#ff0000</BackgroundColor>
+                      </Style>
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Type>Column</Type>
+                  <Subtype>Stacked</Subtype>
+                  <Style>
+                    <BackgroundColor>#ff0000</BackgroundColor>
+                  </Style>
+                  <ChartEmptyPoints>
+                    <Style/>
+                    <ChartMarker>
+                      <Style/>
+                    </ChartMarker>
+                    <ChartDataLabel>
+                      <Style/>
                     </ChartDataLabel>
                   </ChartEmptyPoints>
                   <ValueAxisName>Primary</ValueAxisName>
@@ -1236,10 +1328,13 @@
                         <FontSize>9pt</FontSize>
                       </Style>
                     </ChartAxisTitle>
+                    <ChartMajorGridLines>
+                      <Enabled>False</Enabled>
+                    </ChartMajorGridLines>
                     <Minimum>NaN</Minimum>
                     <Maximum>NaN</Maximum>
                     <ChartAxisScaleBreak>
-                      <Style />
+                      <Style/>
                     </ChartAxisScaleBreak>
                   </ChartAxis>
                   <ChartAxis Name="Secondary">
@@ -1247,7 +1342,7 @@
                       <FontSize>8pt</FontSize>
                     </Style>
                     <ChartAxisTitle>
-                      <Caption />
+                      <Caption/>
                       <Style>
                         <FontSize>8pt</FontSize>
                       </Style>
@@ -1257,7 +1352,7 @@
                     <Minimum>NaN</Minimum>
                     <Maximum>NaN</Maximum>
                     <ChartAxisScaleBreak>
-                      <Style />
+                      <Style/>
                     </ChartAxisScaleBreak>
                   </ChartAxis>
                 </ChartCategoryAxes>
@@ -1265,7 +1360,7 @@
                   <ChartAxis Name="Primary">
                     <Style>
                       <FontSize>8pt</FontSize>
-                      <Format>0,,"M"</Format>
+                      <Format>0,,&quot;M&quot;</Format>
                     </Style>
                     <ChartAxisTitle>
                       <Caption>Passengers per year</Caption>
@@ -1284,7 +1379,7 @@
                     <Minimum>NaN</Minimum>
                     <Maximum>NaN</Maximum>
                     <ChartAxisScaleBreak>
-                      <Style />
+                      <Style/>
                     </ChartAxisScaleBreak>
                   </ChartAxis>
                   <ChartAxis Name="Secondary">
@@ -1292,7 +1387,7 @@
                       <FontSize>8pt</FontSize>
                     </Style>
                     <ChartAxisTitle>
-                      <Caption />
+                      <Caption/>
                       <Style>
                         <FontSize>8pt</FontSize>
                       </Style>
@@ -1302,7 +1397,7 @@
                     <Minimum>NaN</Minimum>
                     <Maximum>NaN</Maximum>
                     <ChartAxisScaleBreak>
-                      <Style />
+                      <Style/>
                     </ChartAxisScaleBreak>
                   </ChartAxis>
                 </ChartValueAxes>
@@ -1319,13 +1414,13 @@
                 </Style>
               </ChartTitle>
             </ChartTitles>
-            <Palette>BrightPastel</Palette>
+            <Palette>Custom</Palette>
+            <ChartCustomPaletteColors>
+              <ChartCustomPaletteColor>#1f77b4</ChartCustomPaletteColor>
+              <ChartCustomPaletteColor>#ff0000</ChartCustomPaletteColor>
+            </ChartCustomPaletteColors>
             <ChartBorderSkin>
-              <Style>
-                <BackgroundColor>Gray</BackgroundColor>
-                <BackgroundGradientType>None</BackgroundGradientType>
-                <Color>White</Color>
-              </Style>
+              <ChartBorderSkinType>None</ChartBorderSkinType>
             </ChartBorderSkin>
             <ChartNoDataMessage Name="NoDataMessage">
               <Caption>No Data Available</Caption>
@@ -1349,33 +1444,6 @@
               </Border>
             </Style>
           </Chart>
-          <Textbox Name="tbList">
-            <CanGrow>true</CanGrow>
-            <KeepTogether>true</KeepTogether>
-            <Paragraphs>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
-                    <Value>Abnormal months (robust Z-score limit 3.5; Isolation Forest contamination 0.06)</Value>
-                    <Style>
-                      <FontWeight>Bold</FontWeight>
-                      <Color>#1f3864</Color>
-                    </Style>
-                  </TextRun>
-                </TextRuns>
-                <Style />
-              </Paragraph>
-            </Paragraphs>
-            <rd:DefaultName>tbList</rd:DefaultName>
-            <Top>9.9cm</Top>
-            <Left>0cm</Left>
-            <Height>0.6cm</Height>
-            <Width>27.7cm</Width>
-            <ZIndex>5</ZIndex>
-            <Style>
-              <PaddingLeft>2pt</PaddingLeft>
-            </Style>
-          </Textbox>
           <Textbox Name="tbSrc">
             <CanGrow>true</CanGrow>
             <KeepTogether>true</KeepTogether>
@@ -1391,13 +1459,13 @@
                     </Style>
                   </TextRun>
                 </TextRuns>
-                <Style />
+                <Style/>
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>tbSrc</rd:DefaultName>
-            <Top>20.0825cm</Top>
+            <Top>20.4cm</Top>
             <Left>0cm</Left>
-            <Height>0.40896cm</Height>
+            <Height>0.7cm</Height>
             <Width>27.7cm</Width>
             <ZIndex>6</ZIndex>
             <Style>
@@ -1405,8 +1473,8 @@
             </Style>
           </Textbox>
         </ReportItems>
-        <Height>20.49146cm</Height>
-        <Style />
+        <Height>21.3cm</Height>
+        <Style/>
       </Body>
       <Width>27.7cm</Width>
       <Page>
@@ -1416,16 +1484,10 @@
         <RightMargin>1cm</RightMargin>
         <TopMargin>1cm</TopMargin>
         <BottomMargin>1cm</BottomMargin>
-        <Style />
+        <Style/>
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
-  <rd:ReportID>f82b495c-a3c0-4bb5-8653-8af232a1c76c</rd:ReportID>
+  <rd:ReportID>7784df9c-a6e2-44ca-bcdd-bb6fb1dd0a60</rd:ReportID>
 </Report>
