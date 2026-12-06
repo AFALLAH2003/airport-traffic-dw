@@ -1,0 +1,169 @@
+% =====================================================================
+%  Rapport : Entrepôt de données du trafic aérien des aéroports marocains (ONDA)
+%  Compilation : pdfLaTeX (Overleaf : Menu > Compiler = pdfLaTeX), compiler deux fois
+%  Organisation :
+%     main.tex            ce fichier (préambule + assemblage)
+%     pagedegarde.tex     page de garde (à remplacer)
+%     chapters/*.tex      un fichier par chapitre
+%     biblio.tex          bibliographie
+%     figures/            images (b5_*.png, b6_*.png, captures)
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,left=2.6cm,right=2.6cm,top=2.8cm,bottom=2.8cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[hidelinks,bookmarksnumbered,pdftitle={Entrepôt de données du trafic aérien des aéroports marocains (ONDA)},pdfauthor={Bilal Afallah, Oussama}]{hyperref}
+\usepackage{xurl}
+
+\setstretch{1.15}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+\renewcommand{\arraystretch}{1.25}
+
+% ----- noms français des listes
+\addto\captionsfrench{%
+  \renewcommand{\contentsname}{Table des matières}%
+  \renewcommand{\listfigurename}{Liste des figures}%
+  \renewcommand{\listtablename}{Liste des tableaux}%
+  \renewcommand{\bibname}{Bibliographie}}
+
+% ----- légendes : au centre, sous les figures (au-dessus des tableaux)
+\captionsetup{font=small,labelfont=bf,justification=centering,singlelinecheck=true,skip=6pt}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+
+% ----- code
+\lstdefinestyle{code}{basicstyle=\ttfamily\footnotesize,breaklines=true,breakatwhitespace=false,
+  frame=single,framesep=4pt,xleftmargin=4pt,xrightmargin=4pt,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,commentstyle=\color{gray}\itshape,keywordstyle=\bfseries,numbers=none,
+  aboveskip=8pt,belowskip=8pt}
+\lstset{style=code}
+
+% ----- raccourcis
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}          % mot de code court
+\urlstyle{tt}
+\newcommand{\fpath}[1]{\path{#1}}                        % chemin de fichier (coupure automatique)
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% ----- note pour les parties qui seront rédigées plus tard
+\newcommand{\acompleter}[2]{\par\medskip\noindent
+  \fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\color{red}\itshape
+  Section à compléter par #1 (#2).}}\par\medskip}
+
+% ----- figure avec image : légende centrée sous l'image ; si l'image est absente, un cadre la remplace
+\newcommand{\figimg}[4]{% fichier, largeur (fraction de \textwidth), légende, étiquette
+  \begin{figure}[H]\centering
+  \IfFileExists{figures/#1}{\includegraphics[width=#2\textwidth]{figures/#1}}%
+  {\fbox{\parbox{0.8\textwidth}{\centering\vspace{3em}Image à ajouter :\\ \code{#1}\vspace{3em}}}}
+  \caption{#3}\label{#4}\end{figure}}
+
+% ----- en-têtes : nom du chapitre en haut à droite, avec un trait
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}}
+
+% ----- page de titre d'un chapitre : titre au centre d'une page seule, entre deux doubles traits
+\newcommand{\chapterbox}[1]{%
+  \clearpage\thispagestyle{empty}\vspace*{0.22\textheight}%
+  {\parindent=0pt\centering
+   \rule{\linewidth}{1.6pt}\par\vspace{2.5pt}\rule{\linewidth}{0.5pt}\par\vspace{3.5em}
+   {\Large\bfseries #1\par}
+   \vspace{3.5em}\rule{\linewidth}{0.5pt}\par\vspace{2.5pt}\rule{\linewidth}{1.6pt}\par}%
+  \clearpage}
+\makeatletter
+\def\@makechapterhead#1{\chapterbox{Chapitre \thechapter\ : #1}}
+% titres des chapitres sans numéro (table des matières, listes, résumé, bibliographie) : simples
+\def\@makeschapterhead#1{{\parindent=0pt\centering\normalfont\LARGE\bfseries #1\par}\vspace{1.5em}}
+\makeatother
+% chapitre sans numéro mais avec page de titre (introduction, conclusion, annexes)
+\newcommand{\unnumberedchapter}[1]{%
+  \clearpage\phantomsection\addcontentsline{toc}{chapter}{#1}%
+  \chapterbox{#1}\markboth{\MakeUppercase{#1}}{}}
+% titre simple (résumé, abstract)
+\newcommand{\frontheading}[1]{\clearpage\phantomsection\markboth{\MakeUppercase{#1}}{}%
+  \begin{center}{\LARGE\bfseries #1}\end{center}\vspace{1em}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- page de garde
+\pagenumbering{gobble}
+\input{pagedegarde}
+
+% ---------------------------------------------------------------- pages liminaires
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\frontheading{Résumé}
+\input{chapters/resume}
+
+\frontheading{Abstract}
+\input{chapters/abstract}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+
+% ---------------------------------------------------------------- corps du rapport
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\unnumberedchapter{Introduction générale}
+\input{chapters/introduction}
+
+\chapter{Contexte général et étude préalable}
+\input{chapters/chap1}
+
+\chapter{Collecte et préparation des données}
+\input{chapters/chap2}
+
+\chapter{Conception et alimentation de l'entrepôt de données}
+\input{chapters/chap3}
+
+\chapter{Analyse multidimensionnelle (OLAP)}
+\input{chapters/chap4}
+
+\chapter{Fouille de données}
+\input{chapters/chap5}
+
+\chapter{Restitution et tableau de bord}
+\input{chapters/chap6}
+
+\unnumberedchapter{Conclusion générale et perspectives}
+\input{chapters/conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliographie}
+\markboth{BIBLIOGRAPHIE}{}
+\input{biblio}
+
+\appendix
+\unnumberedchapter{Annexes}
+\input{chapters/annexes}
+
+\end{document}

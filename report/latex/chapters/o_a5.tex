@@ -1,0 +1,75 @@
+\section{Prévision du trafic mensuel (A5)}
+\subsection{Objectif et données}
+L'objectif est de prévoir le nombre mensuel de passagers de l'ensemble du réseau pour les mois à venir. Le modèle choisi est un SARIMA (modèle ARIMA saisonnier \cite{box2015,hyndman2021}), ajusté avec la bibliothèque \texttt{statsmodels} \cite{seabold2010}. Le script est \fpath{mining/forecast_sarima.py}. Prophet, cité dans le sujet comme alternative, n'a pas été utilisé : une seule série mensuelle est à prévoir, et SARIMA est suffisant et plus léger à exécuter.
+
+La série d'entrée est la colonne \code{passengers_network} du fichier \code{ts_reseau_mensuel.csv}, limitée aux mois observés. L'entraînement commence en \textbf{mars 2022} et se termine en octobre 2026 : 56 mois, sans trou (le script s'arrête si un mois manque). Les mois précédents sont écartés pour deux raisons :
+\begin{itemize}[nosep]
+  \item 2020 et janvier à août 2021 sont estimés avec la forme de 2019 : ils ne contiennent aucune information sur le trafic réel ;
+  \item décembre 2021 à février 2022 correspondent à la fermeture puis à la réouverture des frontières, une rupture qu'un modèle saisonnier lirait comme un effet saisonnier.
+\end{itemize}
+
+\subsection{Méthode}
+\begin{enumerate}[nosep]
+  \item \textbf{Transformation logarithmique.} Le modèle travaille sur le logarithme des passagers : les variations saisonnières augmentent avec le niveau du trafic (saisonnalité multiplicative). La prévision est ramenée à l'échelle d'origine par l'exponentielle, ce qui rend l'intervalle de confiance asymétrique.
+  \item \textbf{Différenciation.} Une différence simple ($d=1$) supprime la tendance, et une différence saisonnière ($D=1$, saison de 12 mois) supprime le cycle annuel.
+  \item \textbf{Choix du modèle.} Les 16 modèles dont les paramètres $p$, $q$, $P$ et $Q$ valent 0 ou 1 sont ajustés sur la partie d'entraînement seulement (les 44 premiers mois). Celui qui a le plus petit critère d'Akaike (AIC) est retenu.
+  \item \textbf{Test sur les mois mis de côté.} Les 12 derniers mois (novembre 2025 à octobre 2026) sont gardés pour le test. Le modèle les prédit à partir de la partie d'entraînement, et l'erreur moyenne en pourcentage (MAPE \cite{hyndman2006}) est comparée à celle d'une prévision saisonnière naïve (le même mois de l'année précédente).
+  \item \textbf{Prévision finale.} Le modèle retenu est ajusté de nouveau sur les 56 mois et prédit 14 mois, de novembre 2026 à décembre 2027.
+\end{enumerate}
+Le choix du modèle se fait sur l'AIC et non sur l'erreur du test, afin que le test reste indépendant.
+
+\subsection{Résultats}
+\paragraph{Modèle retenu.} Le modèle retenu est SARIMA$(1,1,0)(0,1,0)_{12}$, avec un AIC de $-74{,}1$. Le tableau~\ref{tab:a5sel} donne les quatre meilleurs modèles et, à titre de comparaison, le meilleur modèle avec un terme saisonnier.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.85\textwidth}{@{}l l r r@{}}
+\toprule
+\textbf{Ordre $(p,d,q)$} & \textbf{Ordre saisonnier} & \textbf{AIC} & \textbf{MAPE du test} \\
+\midrule
+$(1,1,0)$ (retenu) & $(0,1,0)_{12}$ & $-74{,}1$ & 2,98\,\% \\
+$(0,1,0)$ & $(0,1,0)_{12}$ & $-73{,}7$ & 3,14\,\% \\
+$(0,1,1)$ & $(0,1,0)_{12}$ & $-71{,}7$ & 2,97\,\% \\
+$(1,1,1)$ & $(0,1,0)_{12}$ & $-71{,}0$ & 3,03\,\% \\
+$(1,1,0)$ & $(1,1,1)_{12}$ & $-56{,}0$ & 9,10\,\% \\
+\bottomrule
+\end{tabularx}
+\caption{Modèles SARIMA comparés (16 essayés, classés par AIC).}
+\label{tab:a5sel}
+\end{table}
+
+Les quatre meilleurs modèles n'ont pas de terme autorégressif ou de moyenne mobile saisonnier. Les modèles qui en ont ont un AIC plus mauvais ($-45$ à $-56$) et une erreur de test plus forte (de 3,7\,\% à 11,6\,\%) : avec 44 points d'entraînement, les paramètres saisonniers sont mal estimés. Le deuxième modèle par AIC a une erreur de test de 3,14\,\%, très proche de celle du modèle retenu.
+
+\paragraph{Test.} Sur les 12 mois mis de côté, l'erreur moyenne du modèle est de 2,98\,\%, contre 8,51\,\% pour la prévision saisonnière naïve : le modèle est environ trois fois plus précis (figure~\ref{fig:a5hold}). Les 12 valeurs réelles sont dans l'intervalle de confiance à 95\,\%. Le test de Ljung-Box \cite{ljung1978} sur les résidus, au décalage 12, donne $p=0{,}714$ : il ne reste pas d'autocorrélation dans les résidus (seuil de 0,05).
+
+\figimg{a5_holdout.png}{0.9}{Test sur les 12 derniers mois : valeurs réelles, SARIMA et prévision saisonnière naïve.}{fig:a5hold}
+
+\paragraph{Prévision.} Le tableau~\ref{tab:a5fc} donne quelques mois de la prévision, et la figure~\ref{fig:a5fc} l'ensemble.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.85\textwidth}{@{}l r Y@{}}
+\toprule
+\textbf{Mois} & \textbf{Prévision} & \textbf{Intervalle à 95\,\%} \\
+\midrule
+Novembre 2026 & 3\,247\,278 & 2\,876\,542 à 3\,665\,796 \\
+Décembre 2026 & 3\,478\,719 & 3\,022\,448 à 4\,003\,870 \\
+Août 2027 (pic d'été) & 4\,129\,198 & 3\,114\,872 à 5\,473\,830 \\
+Décembre 2027 & 3\,822\,825 & 2\,557\,011 à 5\,715\,262 \\
+\bottomrule
+\end{tabularx}
+\caption{Passagers prévus pour l'ensemble du réseau.}
+\label{tab:a5fc}
+\end{table}
+
+\figimg{a5_forecast.png}{0.95}{Série observée, prévision SARIMA jusqu'en décembre 2027 et intervalle à 95\,\%.}{fig:a5fc}
+
+Cumulée sur l'année, la prévision donne environ 39,6 millions de passagers en 2026 (32,9 millions observés de janvier à octobre, plus les deux mois prévus), soit +9,0\,\% par rapport à 2025 (36,4 millions), et environ 43,6 millions en 2027, soit +9,9\,\% par rapport à 2026.
+
+\subsection{Limites}
+\begin{itemize}[nosep]
+  \item \textbf{L'intervalle s'élargit avec l'horizon.} Il est d'environ $\pm 11$\,\% autour de novembre 2026 et va de $-33$\,\% à $+50$\,\% autour de décembre 2027. Au-delà de six mois environ, la prévision indique un niveau et une saison, pas un chiffre précis.
+  \item \textbf{Peu de données.} L'entraînement n'a que 56 mois, donc quatre années complètes de saisonnalité, dont deux (2022 et 2023) sont en partie une reprise après la réouverture des frontières, ce qui tire la tendance vers le haut.
+  \item \textbf{Le modèle prolonge la tendance récente.} Il ne connaît aucun événement (capacité des compagnies, nouvelles lignes, fêtes mobiles). Le ramadan avance d'environ 11 jours chaque année et peut produire des écarts de quelques pour cent certains mois.
+  \item \textbf{Niveau réseau seulement.} Il n'y a pas de prévision par aéroport : les petits aéroports ont trop peu de mois observés.
+\end{itemize}

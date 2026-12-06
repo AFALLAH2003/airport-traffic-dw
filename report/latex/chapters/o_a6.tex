@@ -1,0 +1,72 @@
+\section{Conception du tableau de bord (A6)}
+\subsection{Objectif et outil}
+Le tableau de bord synthétise les résultats du projet : trafic des aéroports, croissance, prévisions, groupes d'aéroports et mois anormaux. Il est réalisé avec SQL Server Reporting Services (SSRS \cite{ssrs}) dans Visual Studio 2022. Il comprend quatre rapports (fichiers \code{.rdl}) qui lisent la base \code{ONDA_DW} par une source de données partagée.
+
+Aucun serveur de rapports n'est installé sur notre machine. Les livrables sont donc les fichiers \code{.rdl} du dossier \fpath{ssrs/ONDA_DW_Reports/} et les captures de l'aperçu de Visual Studio.
+
+\subsection{Les rapports lisent des vues}
+Chaque rapport lit des \emph{vues} SQL (\fpath{sql/05_reporting_views.sql}, \code{05b} et \code{05c}) et jamais les tables directement. Les règles d'analyse sont ainsi écrites une seule fois, en SQL, et non dans chaque rapport :
+\begin{itemize}[nosep]
+  \item \textbf{Mois observés seulement.} Les 20 mois estimés (2020 à août 2021) ne sont jamais affichés comme des données ; dans le rapport des anomalies, ils apparaissent comme un trou dans la courbe.
+  \item \textbf{Années complètes 2022 à 2025} pour les vues annuelles. 2026 n'a que dix mois et n'est pas comparée à une année complète (la comparaison de janvier à octobre est dans les requêtes de la section A4).
+  \item \textbf{Croissance par aéroport} calculée seulement si les deux années comparées ont douze mois observés ; sinon elle est vide, et non un chiffre trompeur.
+  \item \textbf{La ligne agrégée « Autres »} (\code{OTH}) est exclue des vues par aéroport.
+  \item \textbf{Vide n'est pas zéro} : une valeur inconnue reste vide dans les graphiques et les tableaux.
+  \item \textbf{Zones d'origine} : seul le niveau réseau (\code{scope = RESEAU}) est utilisé, pour ne jamais additionner le total du réseau et le détail par aéroport.
+\end{itemize}
+
+\section{Les rapports SSRS}
+Le tableau~\ref{tab:a6rapports} résume les quatre rapports.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Rapport} & \textbf{Contenu} & \textbf{Vues utilisées} \\
+\midrule
+\code{A6_Dashboard} & Réseau : graphique et tableau des passagers par année et de la croissance (2022 à 2025) ; graphique des passagers mensuels avec la prévision SARIMA & \code{vw_rpt_annual}, \code{vw_rpt_monthly} \\
+\code{A6_Airports} & Aéroports : tableau (passagers, mois observés, croissance par aéroport et par année), dix premiers aéroports, passagers internationaux par zone d'origine & \code{vw_rpt_airport_year}, \code{vw_rpt_zone} \\
+\code{A6_Clusters} & Les cinq groupes K-Means : nuage de points (taille et part internationale), profil de chaque groupe, tableau des 22 aéroports & \code{vw_rpt_clusters}, \code{vw_rpt_cluster_profile} \\
+\code{A6_Anomalies} & Mois anormaux : série mensuelle avec les mois anormaux marqués, tableau des 7 mois anormaux, vue annuelle avec 2020 en rouge & \code{vw_rpt_anomalies_monthly}, \code{vw_rpt_anomalies_list}, \code{vw_rpt_annual_crisis} \\
+\bottomrule
+\end{tabularx}
+\caption{Les quatre rapports du tableau de bord.}
+\label{tab:a6rapports}
+\end{table}
+
+\subsection{Rapport réseau}
+La première page donne la vue d'ensemble : les passagers et la croissance annuelle de 2022 à 2025, et la courbe mensuelle observée depuis mars 2022 suivie de la prévision de la section~A5 avec son intervalle à 95\,\% (figure~\ref{fig:a6dash}).
+
+\figimg{a6_dashboard.png}{0.95}{Rapport \texttt{A6\_Dashboard} : trafic annuel et prévision.}{fig:a6dash}
+
+\subsection{Rapport par aéroport}
+Cette page compare les aéroports : tableau des passagers par année avec le nombre de mois observés et la croissance, dix premiers aéroports et passagers internationaux par zone d'origine (figure~\ref{fig:a6air}). La croissance n'est affichée que lorsque les deux années ont douze mois observés ; c'est pourquoi le +93\,\% de Béni Mellal, visible dans la requête Q2, n'apparaît pas ici.
+
+\figimg{a6_airports.png}{0.95}{Rapport \texttt{A6\_Airports} : aéroports et zones d'origine.}{fig:a6air}
+
+\subsection{Rapport des groupes}
+Cette page présente le résultat de K-Means (section~B5) : un nuage de points qui place chaque aéroport selon sa taille et sa part de trafic international, le profil moyen de chacun des cinq groupes et le tableau des 22 aéroports, dont les trois non classés (figure~\ref{fig:a6clu}). Les deux aéroports sans part internationale (Tan-Tan et Zagora) sont comptés avec 0, comme dans la classification.
+
+\figimg{a6_clusters.png}{0.95}{Rapport \texttt{A6\_Clusters} : groupes d'aéroports.}{fig:a6clu}
+
+\subsection{Rapport des anomalies}
+La dernière page montre la série mensuelle avec les mois anormaux de la section~B6, le tableau des sept mois anormaux (dont cinq trouvés par les deux méthodes) et la vue annuelle, où 2020 est en rouge (figure~\ref{fig:a6ano}). Les mois estimés de 2020 et du début de 2021 apparaissent comme un trou : la crise de 2020 ne se voit qu'à l'échelle annuelle (HCP : $-71$\,\% en 2020).
+
+\figimg{a6_anomalies.png}{0.95}{Rapport \texttt{A6\_Anomalies} : mois anormaux et vue annuelle.}{fig:a6ano}
+
+\subsection{Points à lire avec précaution}
+\begin{itemize}[nosep]
+  \item Les croissances de Benslimane (16 passagers en 2025) et de Tan-Tan (de très petits nombres) ne sont pas significatives.
+  \item Les saisons regroupent janvier, février et décembre de la même année civile pour l'hiver ; l'hiver 2022 est bas à cause de la fermeture des frontières de janvier 2022.
+  \item La croissance de 2023 (+31\,\%) est en partie la reprise après la réouverture des frontières.
+  \item Les données par zone de 2022 n'ont ni janvier, ni février, ni septembre : les totaux de zone de 2022 sont plus bas que le trafic réel.
+  \item Les groupes sont une classification de 19 aéroports (silhouette de 0,40) : un aéroport qui change de groupe change le résultat.
+\end{itemize}
+
+\subsection{Difficultés rencontrées}
+Les rapports ont été écrits directement au format RDL. Trois limites de SSRS ont demandé des contournements :
+\begin{itemize}[nosep]
+  \item la bordure d'un graphique n'est acceptée que si le type de bordure (\code{ChartBorderSkinType}) est explicitement \code{None} ;
+  \item la position d'étiquette de données « Outside » est refusée pour ce type de graphique ;
+  \item les couleurs par point (expressions) et les couleurs de bordure étaient ignorées : nous utilisons une palette personnalisée et une série par couleur.
+\end{itemize}

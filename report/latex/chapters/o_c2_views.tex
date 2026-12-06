@@ -1,0 +1,12 @@
+\section{Intégration des résultats de la fouille de données (C2)}
+Les tables de résultats chargées à la section~C2 du chapitre précédent ne sont pas lues directement par SSRS : des vues les rendent prêtes à l'affichage.
+\begin{itemize}[nosep]
+  \item \code{vw_rpt_monthly} réunit (\code{UNION ALL}) les passagers observés depuis mars 2022, calculés à partir de \code{fact_trafic_mensuel}, et les mois de prévision de \code{mining_forecast_reseau} avec leur intervalle ; seules les lignes de type \code{FORECAST} sont gardées.
+  \item \code{vw_rpt_clusters} donne une ligne par aéroport (22), avec un libellé « Non classé » pour les trois aéroports sans groupe et les coordonnées issues de \code{dim_aeroport}. \code{vw_rpt_cluster_profile} donne une ligne par groupe (5), avec les mêmes moyennes que le fichier des profils (les parts internationales vides comptées pour 0, comme dans K-Means).
+  \item \code{vw_rpt_anomalies_monthly} part de \code{dim_temps} (94 mois) et joint les résultats : les mois estimés ont des passagers vides, ce qui laisse un trou dans le graphique. \code{vw_rpt_anomalies_list} ne garde que les mois anormaux, et \code{vw_rpt_annual_crisis} donne la vue annuelle.
+\end{itemize}
+Le script \code{05c} se termine par des contrôles dont les valeurs attendues sont 94 mois au total, 74 analysés et 20 non analysés, 7 mois anormaux et 7 années (figure~\ref{fig:c2views}).
+
+\figimg{c2_anomalies_views_check.png}{0.85}{Contrôle des vues des anomalies (94, 74 et 20 mois ; 7 mois anormaux ; 7 années).}{fig:c2views}
+
+Les rapports restent ainsi cohérents avec le reste de l'entrepôt : une correction faite dans une vue se retrouve dans tous les rapports qui l'utilisent.

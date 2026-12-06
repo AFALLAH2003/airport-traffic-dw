@@ -1,0 +1,9 @@
+RAPPORT LATEX - Overleaf
+1. Overleaf > New Project > Upload Project > choisir rapport_latex.zip
+2. Menu (en haut a gauche) > Compiler = pdfLaTeX ; Main document = main.tex
+3. Compiler deux fois (la table des matieres a besoin de deux passes).
+4. Page de garde : remplacer le contenu de pagedegarde.tex.
+5. Images a ajouter dans figures/ : b3_chargement_resultat.png, b3_controles_qualite.png (captures SSMS).
+   Tant qu'elles manquent, un cadre "Image a ajouter" les remplace (le projet compile quand meme).
+6. Parties a rediger : les cadres rouges "Section a completer" (macro \acompleter dans main.tex).
+   Pour les retirer : supprimer la ligne \acompleter{...}{...} correspondante.

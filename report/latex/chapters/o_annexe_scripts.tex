@@ -1,0 +1,21 @@
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\textbf{Fichier} & \textbf{Rôle} \\
+\midrule
+\code{sql/01_create_database.sql} & Création de la base \code{ONDA_DW} (A2) \\
+\code{sql/02_create_tables.sql} & Création des dimensions et des tables de faits (A2) \\
+\code{ssis/ONDA_DW_ETL/.../Load_Dimensions.dtsx} & Paquet SSIS de chargement des dimensions (A3) \\
+\code{ssas/a4_queries.mdx} & Requêtes MDX Q1 à Q6 (A4) \\
+\code{sql/04_olap_queries.sql} & Équivalents SQL des requêtes MDX (A4) \\
+\code{mining/forecast_sarima.py} & Prévision SARIMA (A5) \\
+\code{sql/03_*.sql}, \code{mining/load_*_to_sql.py} & Tables et chargement des résultats de la fouille de données (C2) \\
+\code{sql/05_*.sql} & Vues de reporting (A6) \\
+\code{ssrs/ONDA_DW_Reports/.../A6_*.rdl} & Quatre rapports SSRS (A6) \\
+\code{sql/08_mining_checks.sql} & 36 contrôles des tables de résultats (C2) \\
+\bottomrule
+\end{tabularx}
+\caption{Scripts réalisés par Oussama.}
+\end{table}

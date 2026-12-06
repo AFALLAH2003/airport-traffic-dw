@@ -1,0 +1,31 @@
+Le transport aérien est un secteur sensible à la conjoncture économique, au tourisme et aux événements sanitaires ou politiques. Au Maroc, les aéroports sont gérés par l'Office National Des Aéroports (ONDA), qui publie régulièrement des statistiques sur le nombre de passagers, les mouvements d'avions et le fret. Ces statistiques sont précieuses pour suivre la reprise après la crise sanitaire, comparer les aéroports entre eux et anticiper la demande, mais elles sont diffusées sous forme de rapports Excel et PDF dispersés, difficiles à comparer d'une période à l'autre.
+
+\section*{Problématique}
+Comment transformer des fichiers hétérogènes, partiels et parfois contradictoires en un entrepôt de données fiable, qui permette de comparer les aéroports, de mesurer la croissance, de regrouper les aéroports selon leur profil de trafic et de repérer les périodes anormales ?
+
+Cette question comporte trois difficultés majeures. Les données ne sont pas homogènes : la mise en page des rapports change presque chaque année et les noms des aéroports ne sont pas écrits de la même façon. Elles sont incomplètes : il n'existe aucun rapport mensuel pour l'année 2020 ni pour les huit premiers mois de 2021. Enfin, elles ne sont pas toutes au même niveau de détail : certaines sont mensuelles, d'autres annuelles, cumulées ou limitées à une période partielle.
+
+\section*{Objectifs}
+Le projet suit cinq étapes, dans l'ordre :
+\begin{enumerate}[nosep]
+  \item collecter les données auprès des sources officielles ;
+  \item les nettoyer, harmoniser les formats et les noms d'aéroports, puis les charger dans l'entrepôt (ETL) ;
+  \item réaliser des analyses OLAP : comparaison des aéroports, des années et des saisons, taux de croissance ;
+  \item appliquer des méthodes de fouille de données : prévision du trafic mensuel, classification des aéroports et détection des périodes anormales ;
+  \item présenter l'ensemble dans un tableau de bord.
+\end{enumerate}
+
+\section*{Démarche}
+Le travail a été réparti entre deux étudiants, chacun prenant en charge un ensemble de tâches complémentaires. Le code est versionné sur GitHub, avec une branche par tâche et une revue par l'autre étudiant avant chaque fusion. Un principe a guidé tout le projet : être honnête sur la qualité des données. Quand une information n'existe pas, nous ne l'inventons pas. Quand nous devons l'estimer, nous le disons et nous marquons les lignes concernées, afin que les analyses puissent les écarter.
+
+\section*{Organisation du rapport}
+Ce rapport comporte six chapitres.
+\begin{itemize}[nosep]
+  \item Le chapitre~1 présente le contexte, l'étude préalable, l'architecture et l'organisation du travail.
+  \item Le chapitre~2 décrit la collecte des données, leur diagnostic et le script de nettoyage qui produit les fichiers propres.
+  \item Le chapitre~3 présente le modèle de l'entrepôt, le chargement des dimensions et le chargement des tables de faits avec les contrôles de qualité.
+  \item Le chapitre~4 est consacré à l'analyse multidimensionnelle (cube OLAP).
+  \item Le chapitre~5 traite de la fouille de données : prévision, classification des aéroports et détection des mois anormaux.
+  \item Le chapitre~6 présente le tableau de bord.
+\end{itemize}
+Une conclusion générale résume les résultats, les limites et les perspectives.

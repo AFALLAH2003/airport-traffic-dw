@@ -1,0 +1,26 @@
+Ce projet a permis de construire, de bout en bout, un entrepôt de données sur le trafic aérien des aéroports marocains à partir des statistiques officielles de l'ONDA.
+
+\section*{Ce qui a été réalisé}
+\begin{itemize}[nosep]
+  \item \textbf{Collecte et nettoyage.} À partir de 89 fichiers Excel hétérogènes, des totaux annuels du HCP et d'un référentiel d'aéroports, un script Python unique reconstruit une série mensuelle de janvier 2019 à octobre 2026 pour 22 aéroports. Il harmonise les noms, choisit une seule source par mois en retenant les valeurs corrigées, garde les valeurs absentes vides et enregistre chaque écart entre sources.
+  \item \textbf{Chargement de l'entrepôt.} Les fichiers propres sont chargés dans un modèle en constellation (trois tables de faits, quatre dimensions) par un script T-SQL transactionnel, avec des contrôles de qualité enregistrés dans une table.
+  \item \textbf{Fouille de données.} Une classification par K-Means répartit 19 aéroports en cinq profils de trafic. Une détection d'anomalies par Z-score robuste et Isolation Forest isole les mois anormaux, notamment la fermeture des frontières de décembre 2021 à février 2022.
+\end{itemize}
+\input{chapters/o_conclusion_oussama}
+
+\section*{Limites}
+\begin{itemize}[nosep]
+  \item Vingt mois (2020 et janvier à août 2021) n'ont pas de rapport mensuel et sont estimés. La crise de 2020 n'est visible qu'à l'échelle annuelle.
+  \item La répartition nationale/internationale et les zones d'origine manquent pour 27 mois sur 94.
+  \item Le fret et les passagers internationaux sont vides pour de nombreux petits aéroports, sans qu'on sache s'il s'agit d'une absence de trafic ou d'une absence de données.
+  \item Le classement ne porte que sur 19 aéroports et sa silhouette (0,40) montre des groupes peu séparés ; la détection d'anomalies ne dispose que de 74 mois réels.
+\end{itemize}
+
+\section*{Perspectives}
+\begin{itemize}[nosep]
+  \item Rechercher auprès de l'ONDA les rapports mensuels de 2020 et du début de 2021, pour remplacer les estimations par des données réelles et détecter la crise de 2020 mois par mois.
+  \item Faire confirmer par l'ONDA le sens des cellules vides (fret, trafic international) pour traiter ces valeurs de façon définitive.
+  \item Comparer K-Means à une classification hiérarchique et augmenter le nombre de caractéristiques lorsque davantage de données seront disponibles.
+  \item Ajouter à la détection d'anomalies les calendriers du ramadan et des fêtes, dont le déplacement d'une année à l'autre produit de petits écarts non expliqués par l'indice saisonnier, et analyser les anomalies aéroport par aéroport.
+  \item Automatiser l'actualisation mensuelle : chaque nouveau rapport de l'ONDA serait lu par le script et chargé dans l'entrepôt.
+\end{itemize}

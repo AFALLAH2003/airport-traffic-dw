@@ -1,0 +1,129 @@
+\section{Introduction}
+Ce chapitre présente la construction de l'entrepôt de données : la conception du modèle dimensionnel, le chargement des dimensions, puis le chargement des tables de faits avec les contrôles de qualité. Les sections de conception et de chargement des dimensions sont rédigées par Oussama ; la section sur le chargement des tables de faits (B3) est rédigée dans ce rapport.
+
+\input{chapters/o_conception}
+
+\input{chapters/o_a3}
+
+\section{Chargement des tables de faits et contrôles de qualité (B3)}
+\subsection{Principe et choix de l'outil}
+Le sujet autorise le chargement des faits avec SSIS ou avec T-SQL. Les dimensions sont chargées par un paquet SSIS ; pour les tables de faits, nous avons choisi T-SQL, pour trois raisons : les contrôles de qualité demandés (nombre de lignes, valeurs vides) s'écrivent naturellement en SQL ; tout le chargement peut s'exécuter dans une transaction unique, ce qui garantit qu'une erreur ne laisse jamais la base dans un état intermédiaire ; enfin le script est relisible et reproductible, et peut être relancé sans précaution.
+
+Le chargement se fait en deux scripts :
+\begin{itemize}[nosep]
+  \item \code{06_load_clean_csv.sql} lit les fichiers CSV dans des tables intermédiaires (\emph{staging}), convertit les types et insère les lignes dans les tables de l'entrepôt ;
+  \item \code{07_quality_checks.sql} exécute les contrôles et écrit leur résultat dans la table \code{etl_quality_log}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,node distance=8mm,
+  box/.style={draw,rounded corners,align=center,minimum height=1cm,text width=3.3cm,fill=blue!6},
+  chk/.style={draw,rounded corners,align=center,minimum height=1cm,text width=3.3cm,fill=green!10},
+  arr/.style={-{Stealth},thick}]
+  \node[box] (csv) {Fichiers CSV\\ (dossier \code{clean})};
+  \node[box,right=of csv] (stg) {Tables \emph{staging}\\ (texte brut)};
+  \node[box,right=of stg] (dw) {Tables de l'entrepôt\\ (types réels)};
+  \node[chk,below=10mm of dw] (qc) {Contrôles de qualité\\ \code{etl_quality_log}};
+  \draw[arr] (csv) -- node[above,font=\scriptsize]{BULK INSERT} (stg);
+  \draw[arr] (stg) -- node[above,font=\scriptsize]{conversion} (dw);
+  \draw[arr] (dw) -- (qc);
+  \draw[arr] (stg.south) |- (qc.west);
+\end{tikzpicture}
+\caption{Chaîne de chargement des tables de faits.}
+\label{fig:chargement}
+\end{figure}
+
+\subsection{Les tables intermédiaires}
+Chaque fichier CSV est d'abord lu tel quel dans une table du schéma \code{stg}, dont toutes les colonnes sont du texte et qui a les mêmes colonnes dans le même ordre que le fichier. Cette étape évite qu'une erreur de type fasse échouer la lecture : les conversions sont faites ensuite, de façon contrôlée.
+
+\subsection{Lecture des fichiers}
+La lecture utilise l'instruction \code{BULK INSERT} avec les options suivantes :
+\begin{itemize}[nosep]
+  \item \code{FORMAT = 'CSV'} : format CSV standard, avec gestion des champs entre guillemets (nécessaire, car certains noms de fichiers sources contiennent des virgules) ;
+  \item \code{FIRSTROW = 2} : la première ligne est l'en-tête ;
+  \item \code{CODEPAGE = '65001'} : les fichiers sont en UTF-8 (les accents sont conservés) ;
+  \item \code{KEEPNULLS} : une cellule vide devient \code{NULL}.
+\end{itemize}
+Les fichiers ont des fins de ligne Windows (CRLF), qui est la valeur par défaut attendue. Le script commence par vérifier avec \code{xp_fileexist} que les sept fichiers sont lisibles par le compte du service SQL Server, et s'arrête avec un message clair sinon.
+
+\subsection{Conversion des types}
+Les conversions utilisent \code{TRY_CONVERT}, et suivent les règles du projet :
+\begin{itemize}[nosep]
+  \item une cellule vide devient \code{NULL}, jamais zéro ;
+  \item les indicateurs (\code{is_estimated}, \code{flag_*}) arrivent sous la forme \code{0.0}, \code{1.0} ou vide dans certaines lignes du fichier, parce qu'une colonne contenant des valeurs vides est lue comme un nombre décimal ; ils sont convertis en \code{BIT} par une expression qui passe par un décimal ;
+  \item les colonnes sans équivalent dans la table (\code{year}, \code{month} du fait mensuel, déjà présentes dans la dimension temps par \code{date_key}) sont ignorées.
+\end{itemize}
+
+\begin{lstlisting}[language=SQL]
+INSERT dbo.fact_trafic_mensuel (airport_code, date_key,
+       passengers_total, ..., is_estimated, ...)
+SELECT LTRIM(RTRIM(airport_code)), TRY_CONVERT(INT, date_key),
+       TRY_CONVERT(DECIMAL(14,2),
+                   NULLIF(LTRIM(RTRIM(passengers_total)), '')),
+       ...,
+       CASE WHEN ISNULL(TRY_CONVERT(DECIMAL(9,2),
+            NULLIF(LTRIM(RTRIM(is_estimated)), '')), 0) = 0
+            THEN 0 ELSE 1 END,
+       ...
+FROM stg.fact_trafic_mensuel;
+\end{lstlisting}
+
+Le risque de \code{TRY_CONVERT} est qu'un texte non convertible devienne silencieusement \code{NULL}. C'est pourquoi les contrôles comparent le nombre de cellules non vides du fichier au nombre de cellules non nulles de la table, pour chaque mesure.
+
+\subsection{Transaction unique}
+Le chargement est exécuté dans un bloc \code{BEGIN TRY} avec une seule transaction. L'ordre est :
+\begin{enumerate}[nosep]
+  \item suppression des lignes des trois tables de faits (à cause des clés étrangères) ;
+  \item suppression et rechargement des quatre dimensions (si l'option \code{@load_dims} est activée) ;
+  \item insertion des trois tables de faits.
+\end{enumerate}
+En cas d'erreur, la transaction est annulée (\code{ROLLBACK}) et l'erreur réelle est renvoyée : rien n'est modifié. Le script peut donc être relancé autant de fois que nécessaire.
+
+\subsection{Contrôles de qualité}
+Le script \code{07_quality_checks.sql} écrit chaque contrôle dans la table \code{etl_quality_log} (date, table, contrôle, valeur attendue, valeur obtenue, statut OK, FAIL ou INFO, commentaire). Les contrôles sont donnés dans le tableau~\ref{tab:controles}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Y l@{}}
+\toprule
+\textbf{Contrôle} & \textbf{Attendu} \\
+\midrule
+Nombre de lignes de chaque fichier = nombre de lignes de chaque table (7 tables) & égalité \\
+Cellules non vides du fichier = cellules non nulles de la table (5 mesures) & égalité \\
+Aucune clé nulle dans le fait mensuel & 0 \\
+Aucune clé orpheline dans les faits par type et par zone & 0 \\
+Étendue \code{RESEAU} sans aéroport, \code{AEROPORT} avec un aéroport & 0 exception \\
+Mois de la dimension temps sans aucune ligne de fait & 0 \\
+\code{flag_zero_passengers} = lignes observées à zéro passager & égalité \\
+Lignes estimées uniquement en 2020--2021, toutes avec une méthode & 0 exception \\
+Aucune mesure négative & 0 \\
+Somme des passagers par année (mois observés) = valeur du rapport de qualité de l'ETL (2019, 2022 à 2025) & égalité \\
+Lignes où national + international diffère du total de plus de 0,5\,\% & information \\
+Nombre de cellules vides par mesure & information \\
+\bottomrule
+\end{tabularx}
+\caption{Contrôles de qualité du chargement.}
+\label{tab:controles}
+\end{table}
+
+Un contrôle comparant les sommes annuelles aux valeurs du rapport de qualité de l'ETL (chapitre~2) vérifie que le chargement n'a pas modifié les données. Les contrôles « information » ne sont pas des échecs : ils documentent des particularités connues, comme les cellules vides de fret.
+
+\subsection{Contenu chargé}
+Les fichiers chargés contiennent 22 aéroports, 94 mois, 2 types de trafic et 8 zones d'origine, soit 1\,804 lignes dans le fait mensuel (1\,468 observées et 336 estimées). Dans ce fait, les cellules vides sont conservées : 2 pour les passagers totaux, 1 pour les mouvements, 732 pour les passagers internationaux, 487 pour les passagers nationaux et 811 pour le fret.
+
+\figimg{b3_chargement_resultat.png}{0.9}{Résultat de l'exécution du script de chargement (nombre de lignes de chaque table).}{fig:b3load}
+\figimg{b3_controles_qualite.png}{0.9}{Résultat des contrôles de qualité (table \texttt{etl\_quality\_log}).}{fig:b3qc}
+
+\subsection{Solution de repli en Python}
+Si SQL Server ne peut pas lire les fichiers (erreur « Accès refusé » ou « Cannot bulk load »), un second script, \code{06b_load_clean_csv_python.py}, produit le même résultat : il lit les fichiers avec pandas, convertit les valeurs vides en \code{NULL} et les indicateurs en 0 ou 1, puis insère les lignes avec une transaction unique.
+
+\subsection{Difficultés rencontrées}
+\begin{itemize}[nosep]
+  \item \textbf{Instance nommée.} Le paquet SSIS des dimensions se connectait à \code{localhost}, qui désigne l'instance par défaut. Notre instance étant nommée, la connexion échouait : le nom complet de l'instance est nécessaire.
+  \item \textbf{Droits de lecture.} \code{BULK INSERT} lit les fichiers avec le compte du service SQL Server et non avec celui de l'utilisateur ; il faut lui accorder un droit de lecture sur le dossier \code{clean}.
+  \item \textbf{Indicateurs décimaux.} Les valeurs \code{0.0} et \code{1.0} ne se convertissent pas directement en \code{BIT} ; d'où la conversion passant par un décimal.
+\end{itemize}
+
+\section{Conclusion}
+Le chargement des tables de faits est réalisé de façon reproductible, transactionnelle et contrôlée, en respectant la règle de ne jamais remplacer une valeur absente par zéro. L'entrepôt est prêt pour la construction du cube, décrite dans le chapitre suivant.

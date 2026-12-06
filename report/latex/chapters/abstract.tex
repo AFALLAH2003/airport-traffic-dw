@@ -1,0 +1,8 @@
+This report describes the design and implementation of a data warehouse dedicated to the air traffic of Moroccan airports, built from the official statistics of the Office National Des Aéroports (ONDA). The project covers the whole chain: data collection, cleaning and harmonisation, loading into SQL Server, multidimensional analysis, data mining and reporting.
+
+The source data is heterogeneous: nearly ninety Excel files whose layout changes from one year to the next, yearly totals from the High Commission for Planning (HCP), and an airport reference table from OurAirports. A single Python script rebuilds a monthly series from January 2019 to October 2026, harmonises the names of the twenty-two airports, selects one source per month, never replaces a missing value by zero, and reports every disagreement between sources. The twenty months without a monthly report (the year 2020 and the first eight months of 2021) are estimated and clearly flagged.
+
+The cleaned data is loaded into a constellation schema (three fact tables and four dimensions) by a transactional T-SQL script with quality checks. On this data, a K-Means clustering groups nineteen airports into five traffic profiles, and an anomaly detection based on a robust Z-score and on Isolation Forest isolates the abnormal months, including the border closure from December 2021 to February 2022. Since the 2020 crisis cannot be observed month by month, it is shown at yearly level (a 71\,\% drop).
+
+\medskip
+\noindent\textbf{Keywords:} data warehouse, ETL, data quality, SQL Server, K-Means, anomaly detection, air traffic, ONDA.

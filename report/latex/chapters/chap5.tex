@@ -1,0 +1,231 @@
+\section{Introduction}
+Ce chapitre présente les trois analyses de fouille de données du projet : la prévision du trafic mensuel (A5), la classification des aéroports selon leur profil de trafic (B5) et la détection des mois anormaux (B6). Les deux dernières sont réalisées en Python avec scikit-learn, à partir des fichiers préparés au chapitre~2. Dans tous les cas, seules les valeurs observées sont analysées : les mois estimés, qui répètent la forme de 2019, ne contiennent pas d'information sur le comportement réel du trafic.
+
+\input{chapters/o_a5}
+
+\section{Classification des aéroports par K-Means (B5)}
+\subsection{Objectif}
+L'objectif est de regrouper les aéroports qui ont un profil de trafic semblable (taille, part du trafic international, saisonnalité, type d'avion, fret), afin de dégager des familles d'aéroports. La méthode utilisée est l'algorithme K-Means \cite{macqueen1967}, qui cherche $k$ groupes dans lesquels les aéroports sont proches de leur centre de groupe.
+
+\subsection{Données d'entrée}
+Le fichier \code{features_aeroports_kmeans.csv} contient une ligne par aéroport, calculée sur les mois observés depuis 2023 (les mois estimés ne sont pas utilisés). Seuls les aéroports comptant au moins 24 mois observés et un trafic d'au moins 1\,000 passagers par mois sont classés : 19 aéroports sur 22. Bouarfa (6 mois), Es-Smara (12 mois) et Benslimane (19 passagers par mois) sont écartés ; ils apparaissent dans le fichier de résultats avec la mention « non classé ».
+
+\subsection{Les variables}
+Cinq variables décrivent le profil d'un aéroport (tableau~\ref{tab:variables}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Variable} & \textbf{Ce qu'elle mesure} & \textbf{Préparation} \\
+\midrule
+\code{log_passengers} & Taille de l'aéroport & Logarithme décimal du trafic mensuel moyen \\
+\code{share_international} & Aéroport international ou intérieur & Les valeurs vides (Tan-Tan, Zagora) sont remplacées par 0 \\
+\code{seasonality_summer_index} & Pic estival : juillet et août comparés au mois moyen & Aucune \\
+\code{pax_per_movement} & Passagers par vol, donc taille des avions & Aucune \\
+\code{log_cargo} & Trafic de fret & Logarithme de (fret mensuel moyen en tonnes + 1) \\
+\bottomrule
+\end{tabularx}
+\caption{Variables utilisées pour la classification.}
+\label{tab:variables}
+\end{table}
+
+Plusieurs variables ont été écartées volontairement. Les mouvements mensuels moyens apportent presque la même information que les passagers. Le taux de récupération 2025/2019 prend des valeurs extrêmes pour les aéroports qui avaient presque aucun trafic en 2019 (91 fois pour Béni Mellal, 9,5 fois pour Tétouan). La croissance 2025/2024 est un changement de court terme et non un profil. Les deux dernières restent dans le fichier de résultats à titre d'information.
+
+\subsection{Préparation des données}
+\paragraph{Logarithme.} Le trafic est très inégal : l'aéroport de Casablanca accueille en moyenne 914\,000 passagers par mois, celui de Tan-Tan 1\,086. Sans transformation, Casablanca déciderait à lui seul des groupes. On utilise donc le logarithme du trafic et du fret (avec $+1$ pour le fret, car $\log 0$ n'existe pas).
+
+\paragraph{Valeurs vides.} La part de trafic international est vide pour Tan-Tan et Zagora, dont les rapports n'indiquent pas de trafic international. On la remplace par 0 pour le seul classement, ce qui suppose que ces aéroports sont des aéroports intérieurs. Cette hypothèse est testée plus loin.
+
+\paragraph{Standardisation.} K-Means utilise des distances ; les passagers (en centaines de milliers) et une part (entre 0 et 1) n'ont pas la même échelle. Chaque variable est ramenée à une moyenne nulle et un écart type de 1 :
+\begin{equation}
+z = \frac{x - \bar{x}}{\sigma} .
+\end{equation}
+
+\subsection{Choix du nombre de groupes}
+L'algorithme minimise l'inertie, somme des carrés des distances entre chaque point et le centre de son groupe :
+\begin{equation}
+J = \sum_{i=1}^{n} \lVert x_i - \mu_{c(i)} \rVert^2 .
+\end{equation}
+L'inertie diminue toujours quand $k$ augmente ; elle ne suffit donc pas pour choisir. Nous la complétons par le coefficient de silhouette \cite{rousseeuw1987}, qui mesure la séparation des groupes :
+\begin{equation}
+s(i) = \frac{b(i) - a(i)}{\max\{a(i), b(i)\}} ,
+\end{equation}
+où $a(i)$ est la distance moyenne du point $i$ aux autres points de son groupe et $b(i)$ sa distance moyenne au groupe voisin le plus proche. Une valeur proche de 1 indique des groupes bien séparés.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.7\textwidth}{@{}C C C@{}}
+\toprule
+\textbf{$k$} & \textbf{Inertie} & \textbf{Silhouette} \\
+\midrule
+2 & 54,0 & 0,351 \\
+3 & 34,9 & 0,343 \\
+4 & 25,2 & 0,353 \\
+\textbf{5} & \textbf{17,9} & \textbf{0,402} \\
+6 & 12,0 & 0,421 \\
+\bottomrule
+\end{tabularx}
+\caption{Inertie et silhouette selon le nombre de groupes.}
+\label{tab:choixk}
+\end{table}
+
+\figimg{b5_choice_of_k.png}{0.95}{Choix du nombre de groupes $k$ : inertie (à gauche) et coefficient de silhouette (à droite).}{fig:b5k}
+
+La silhouette reste voisine de 0,35 pour $k$ de 2 à 4 et augmente à $k=5$. La valeur $k=6$ donne une silhouette voisine (+0,02), mais des groupes de 2 à 4 aéroports difficiles à interpréter. Nous avons aussi vérifié la stabilité : avec $k=5$, les groupes sont identiques quand les parts internationales vides sont remplacées par la médiane au lieu de 0 (indice de Rand ajusté égal à 1,0) et avec d'autres initialisations aléatoires (0,98). Avec $k=4$, l'accord tombe à 0,74. Nous retenons donc $k=5$.
+
+\subsection{Résultats}
+Les cinq groupes obtenus sont donnés dans le tableau~\ref{tab:clusters} et représentés sur les figures~\ref{fig:b5map} et~\ref{fig:b5prof}. Les groupes sont numérotés du plus grand trafic (1) au plus petit (5), et nommés par des règles simples appliquées à leurs moyennes.
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y l r r r r r@{}}
+\toprule
+\textbf{Groupe} & \textbf{Aéroports} & \textbf{Passagers/mois} & \textbf{Part int.} & \textbf{Pic été} & \textbf{Pax/vol} & \textbf{Fret (t/mois)} \\
+\midrule
+1. Grands aéroports internationaux & CMN RAK AGA TNG FEZ RBA & 412\,233 & 0,91 & 1,13 & 139 & 1\,327 \\
+2. Aéroports saisonniers d'été & NDR OUD AHU & 65\,323 & 0,83 & 1,63 & 122 & 8 \\
+3. Aéroports régionaux intérieurs & EUN VIL ERH & 19\,807 & 0,15 & 1,08 & 104 & 6 \\
+4. Petits aéroports internationaux & ESU OZZ TTU BEM & 17\,554 & 0,87 & 1,18 & 121 & 0,2 \\
+5. Très petits aéroports intérieurs & GLN TTA OZG & 1\,539 & 0,11 & 1,16 & 35 & 0,4 \\
+\bottomrule
+\end{tabularx}
+\caption{Les cinq groupes d'aéroports (moyennes de chaque groupe).}
+\label{tab:clusters}
+\end{table}
+
+\figimg{b5_clusters_map.png}{0.9}{Les aéroports selon leur trafic (échelle logarithmique) et leur part de trafic international, colorés par groupe. Un cercle vide indique une part internationale inconnue, fixée à 0.}{fig:b5map}
+\figimg{b5_cluster_profiles.png}{0.9}{Profil de chaque groupe : écart de chaque variable à la moyenne de tous les aéroports (rouge : au-dessus, bleu : en dessous).}{fig:b5prof}
+
+\subsection{Interprétation}
+\begin{enumerate}[nosep]
+  \item \textbf{Grands aéroports internationaux} : Casablanca, Marrakech, Agadir, Tanger, Fès et Rabat-Salé ont un trafic élevé, de gros avions et presque tout le fret.
+  \item \textbf{Aéroports saisonniers d'été} : Nador, Oujda et Al Hoceima ont le pic estival le plus fort (63\,\% au-dessus du mois moyen). Une explication possible est le voyage des Marocains résidant à l'étranger en été, mais cette explication n'est pas testée avec nos données.
+  \item \textbf{Aéroports régionaux intérieurs} : Laâyoune, Dakhla et Errachidia ont un trafic moyen, surtout intérieur.
+  \item \textbf{Petits aéroports internationaux} : Essaouira, Ouarzazate, Tétouan et Béni Mellal ont un petit trafic, mais surtout international.
+  \item \textbf{Très petits aéroports intérieurs} : Guelmim, Tan-Tan et Zagora accueillent environ 1\,000 à 2\,500 passagers par mois, avec de petits avions.
+\end{enumerate}
+
+\subsection{Limites}
+\begin{itemize}[nosep]
+  \item Seulement 19 aéroports : le changement de groupe d'un seul aéroport modifie le résultat.
+  \item La silhouette n'est que de 0,40 : les aéroports forment une suite continue plus que des blocs séparés. Les groupes sont une classification utile, non une séparation nette.
+  \item Béni Mellal n'a que 30 mois de données ; son groupe (le quatrième) est le moins sûr.
+  \item Pour Tan-Tan et Zagora, la part internationale est supposée nulle.
+  \item Le fret reste dominé par Casablanca (7\,394 tonnes par mois), même avec le logarithme.
+  \item K-Means cherche des groupes ronds et de taille voisine ; une méthode hiérarchique pourrait confirmer le résultat.
+\end{itemize}
+
+\section{Détection des mois anormaux (B6)}
+\subsection{Objectif et limite des données}
+L'objectif est de repérer les périodes qui s'écartent fortement du comportement habituel, comme la crise de 2020. Les données posent toutefois une limite essentielle : il n'existe pas de rapport mensuel pour 2020 ni pour janvier à août 2021. Ces 20 mois sont estimés en répartissant le total annuel avec la forme de 2019 ; ils ne contiennent aucune information sur la crise réelle, et chercher des anomalies dedans ne donnerait rien, ou un résultat inventé. L'analyse mensuelle porte donc sur les \textbf{74 mois réels} : 2019 (12 mois), septembre à décembre 2021 (4 mois) et janvier 2022 à octobre 2026 (58 mois). Les mois estimés sont laissés vides et la lacune reste visible sur les graphiques. La crise de 2020 est présentée à l'échelle annuelle.
+
+\subsection{Suppression de la saisonnalité}
+L'été est toujours plus chargé que l'hiver : ce n'est pas une anomalie. Pour chaque mois civil $m$, on calcule un indice saisonnier avec les trois années complètes et normales 2023, 2024 et 2025 :
+\begin{equation}
+s_m = \frac{1}{3}\sum_{y \in \{2023, 2024, 2025\}} \frac{x_{y,m}}{\bar{x}_y} ,
+\end{equation}
+puis on le normalise pour que sa moyenne soit 1 (août vaut 1,19 et février 0,86). Chaque mois est divisé par son indice : $a_t = x_t / s_{m(t)}$.
+
+\subsection{Suppression de la tendance}
+Le trafic augmente au fil des années (2,1 millions de passagers par mois en 2019, 3,3 millions en 2026). Pour ne voir que les chocs, on compare chaque mois au niveau normal autour de lui, défini comme la médiane des 13 mois centrés sur lui, qui n'est pas déplacée par quelques mois extrêmes :
+\begin{equation}
+L_t = \operatorname{med}\bigl(a_{t-6}, \dots, a_{t+6}\bigr), \qquad d_t = \ln\frac{a_t}{L_t} .
+\end{equation}
+La valeur $d_t$ vaut 0 pour un mois normal. Elle est aussi exprimée en pourcentage : $(e^{d_t}-1)\times 100$.
+
+\subsection{Méthode 1 : Z-score}
+Le Z-score mesure l'éloignement d'un mois par rapport aux autres, en nombre d'écarts types :
+\begin{equation}
+z_t = \frac{d_t - \bar{d}}{\sigma_d} .
+\end{equation}
+Un premier essai avec le Z-score classique ne trouve que 2 mois (décembre 2021 et janvier 2022) : ces deux mois sont si extrêmes qu'ils augmentent l'écart type et masquent les autres. Nous utilisons donc la version robuste (Z-score modifié \cite{iglewicz1993}), qui remplace la moyenne par la médiane et l'écart type par l'écart absolu médian (MAD) :
+\begin{equation}
+M_t = \frac{0{,}6745\,(d_t - \operatorname{med}(d))}{\operatorname{MAD}} , \qquad \operatorname{MAD} = \operatorname{med}\bigl(\lvert d_t - \operatorname{med}(d)\rvert\bigr) .
+\end{equation}
+Un mois est jugé anormal si $\lvert M_t \rvert > 3{,}5$, seuil habituel pour ce score.
+
+\subsection{Méthode 2 : Isolation Forest}
+L'Isolation Forest \cite{liu2008} isole les points étranges en coupant l'espace au hasard : plus un point est facile à séparer des autres, plus il est anormal. Le score d'un point est
+\begin{equation}
+s(x, n) = 2^{-\,E[h(x)]/c(n)} ,
+\end{equation}
+où $h(x)$ est la profondeur à laquelle le point est isolé dans un arbre, $E[h(x)]$ sa moyenne sur la forêt et $c(n)$ une constante de normalisation. Chaque mois reçoit deux valeurs : l'écart $d_t$ au niveau normal et la variation par rapport au mois précédent. La forêt compte 300 arbres et le paramètre \code{contamination} est fixé à 0,06, c'est-à-dire que nous attendons environ 6\,\% de mois anormaux (4 à 5 sur 74). Cette valeur est un choix et non une mesure.
+
+\subsection{Résultats}
+Un mois trouvé par les deux méthodes est le plus fiable ; un mois trouvé par une seule est un candidat (tableau~\ref{tab:anomalies}). L'Isolation Forest trouve 5 mois, tous trouvés aussi par le Z-score, qui en trouve 7.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l r r l@{}}
+\toprule
+\textbf{Mois} & \textbf{Passagers} & \textbf{Écart au niveau normal} & \textbf{Trouvé par} \\
+\midrule
+2019-05 & 1\,631\,138 & $-26\,\%$ & les deux méthodes \\
+2021-12 & 209\,931 & $-84\,\%$ & les deux méthodes \\
+2022-01 & 126\,703 & $-89\,\%$ & les deux méthodes \\
+2022-02 & 798\,996 & $-33\,\%$ & les deux méthodes \\
+2022-03 & 1\,457\,049 & $+15\,\%$ & les deux méthodes \\
+2022-04 & 1\,405\,692 & $-13\,\%$ & Z-score seulement \\
+2026-01 & 3\,133\,378 & $+15\,\%$ & Z-score seulement \\
+\bottomrule
+\end{tabularx}
+\caption{Mois anormaux détectés.}
+\label{tab:anomalies}
+\end{table}
+
+\figimg{b6_monthly_series.png}{0.98}{Passagers mensuels des aéroports marocains et mois anormaux. Les mois estimés (en gris) ne sont pas analysés.}{fig:b6serie}
+\figimg{b6_deviation.png}{0.98}{Écart de chaque mois réel au niveau normal, après suppression de la saisonnalité et de la tendance.}{fig:b6dev}
+
+\subsection{Interprétation}
+\begin{itemize}[nosep]
+  \item \textbf{Décembre 2021, janvier 2022 et février 2022 correspondent à la crise réelle.} Le trafic baisse de 84\,\% et 89\,\% par rapport au niveau normal, puis commence à remonter en février. Ceci est cohérent avec la fermeture des frontières à la fin de 2021. La date de réouverture, le 7 février 2022, se voit dans les fichiers de l'ONDA eux-mêmes : les rapports de cette période ne couvrent que « du 7 au 28 février 2022 ». La date de fermeture, fin novembre 2021, vient de l'actualité et non de nos données.
+  \item \textbf{Mars et avril 2022 ne sont pas des anomalies indépendantes.} Ils suivent la réouverture, lorsque le trafic remonte très vite : le niveau normal (médiane sur 13 mois) ne peut pas suivre un changement aussi rapide, si bien que mars paraît 15\,\% au-dessus et avril 13\,\% en dessous. La lecture la plus prudente est qu'ils appartiennent à la même période de reprise.
+  \item \textbf{Mai 2019 est 26\,\% en dessous du niveau normal.} Une explication possible est le ramadan, qui en 2019 s'est déroulé du 6 mai au 4 juin et réduit les voyages. C'est une hypothèse, non testée. Le ramadan avance d'environ 11 jours chaque année et n'est donc pas supprimé par l'indice saisonnier ; il peut produire de petits écarts les autres années.
+  \item \textbf{Janvier 2026 est 15\,\% au-dessus du niveau normal}, détecté seulement par le Z-score, juste au-dessus du seuil ($M = 3{,}7$). Nous n'avons pas d'explication ; c'est un candidat faible, non une anomalie confirmée.
+\end{itemize}
+Le résultat le plus fiable est donc constitué des quatre mois trouvés par les deux méthodes (décembre 2021 à février 2022, et mai 2019), mars 2022 étant la fin de la reprise.
+
+\subsection{Robustesse}
+Le résultat dépend de deux choix. Avec \code{contamination} égale à 0,04, l'Isolation Forest ne trouve que les trois mois de la crise (décembre 2021, janvier et février 2022). Avec 0,08, elle ajoute avril 2022 (mais toujours pas janvier 2026). Les trois mois de la crise sont trouvés dans tous les cas ; les autres dépendent du seuil choisi.
+
+\subsection{La crise de 2020 à l'échelle annuelle}
+La crise de 2020 ne peut pas être détectée mois par mois, faute de données mensuelles. Elle est en revanche très nette à l'échelle annuelle (tableau~\ref{tab:annualB6} et figure~\ref{fig:b6an}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l r r r Y@{}}
+\toprule
+\textbf{Année} & \textbf{Passagers} & \textbf{Croissance} & \textbf{Par rapport à 2019} & \textbf{Source} \\
+\midrule
+2019 & 25\,025\,476 & & & HCP \\
+2020 & 7\,146\,214 & $\mathbf{-71\,\%}$ & $\mathbf{-71\,\%}$ & HCP \\
+2021 & 9\,916\,949 & $+39\,\%$ & $-60\,\%$ & HCP \\
+2022 & 20\,599\,173 & $+108\,\%$ & $-18\,\%$ & ONDA (cumul de décembre) \\
+2023 & 27\,091\,248 & $+32\,\%$ & $+8\,\%$ & ONDA \\
+2024 & 32\,710\,023 & $+21\,\%$ & $+31\,\%$ & ONDA \\
+2025 & 36\,359\,003 & $+11\,\%$ & $+45\,\%$ & ONDA \\
+\bottomrule
+\end{tabularx}
+\caption{Passagers par année et croissance.}
+\label{tab:annualB6}
+\end{table}
+
+\figimg{b6_annual_view.png}{0.75}{Passagers par année (croissance par rapport à l'année précédente). L'année 2020 est en rouge.}{fig:b6an}
+
+L'année 2020 est l'année anormale : aucune autre année ne baisse, et la chute de 71\,\% est très supérieure à toute croissance observée. Le trafic ne repasse au-dessus du niveau de 2019 qu'en 2023. C'est la preuve dont nous disposons pour 2020, puisque les données mensuelles n'existent pas.
+
+\subsection{Limites}
+\begin{itemize}[nosep]
+  \item Seulement 74 mois réels, avec une longue lacune entre 2019 et septembre 2021.
+  \item L'indice saisonnier est calculé avec 2023 à 2025 et appliqué à 2019 et 2021, en supposant que la forme saisonnière n'a pas changé.
+  \item Le niveau normal n'est pas fiable pendant un changement très rapide (mars et avril 2022).
+  \item Le total du réseau est utilisé ; une analyse par aéroport trouverait les anomalies des petits aéroports, mais leurs données sont peu nombreuses.
+  \item La liste dit quels mois sont anormaux, mais pas pourquoi : les explications viennent de l'extérieur de nos données.
+\end{itemize}
+
+\input{chapters/o_c2_load}
+
+\section{Conclusion}
+Ce chapitre a présenté la classification des aéroports en cinq profils et la détection des mois anormaux, dont la crise de décembre 2021 à février 2022. Les deux analyses reposent sur les données observées uniquement et indiquent leurs limites. Le chapitre suivant présente la restitution de l'ensemble.
