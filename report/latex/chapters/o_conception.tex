@@ -1,0 +1,92 @@
+\section{Conception du modèle dimensionnel (A1 et A2)}
+\subsection{Choix du schéma}
+Le sujet demande une table de faits unique, au grain « un aéroport, un mois, un type de trafic, une zone d'origine ». Les sources ne permettent pas ce grain (chapitre~2) :
+\begin{itemize}[nosep]
+  \item les passagers par zone d'origine n'existent que pour le trafic international, et surtout au niveau du réseau entier ;
+  \item les mouvements d'avions et le fret n'existent que par aéroport et par mois, sans distinction de type ni de zone ;
+  \item la ventilation national / international existe par aéroport, mais sans la zone.
+\end{itemize}
+Une table unique au grain le plus fin serait presque vide, ou obligerait à inventer des valeurs. Nous avons donc choisi un schéma en \emph{constellation} \cite{kimball2013} : trois tables de faits, chacune au grain réel de sa source, qui partagent les mêmes quatre dimensions (figure~\ref{fig:schema}). Les dimensions étant communes, les trois faits restent comparables et peuvent être interrogés ensemble dans le cube.
+
+\figimg{a1_schema_constellation.png}{0.95}{Schéma en constellation de l'entrepôt : trois tables de faits et quatre dimensions.}{fig:schema}
+
+Deux règles de conception s'appliquent à tout le schéma. Les clés sont les clés naturelles des fichiers (\code{airport_code}, \code{date_key}, \code{type_code}, \code{zone_code}), sans clé artificielle, et les noms de tables et de colonnes sont ceux des fichiers CSV, pour que le chargement n'ait aucune correspondance à gérer. La table annuelle (\code{fact_trafic_annuel}) n'entre pas dans l'entrepôt : elle ne se relie pas proprement aux dimensions temps et aéroport et ne sert qu'à contrôler les totaux mensuels.
+
+\subsection{Les dimensions}
+Le tableau~\ref{tab:dims} résume les quatre dimensions.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l r Y@{}}
+\toprule
+\textbf{Dimension} & \textbf{Clé} & \textbf{Lignes} & \textbf{Contenu} \\
+\midrule
+\code{dim_aeroport} & \code{airport_code} & 22 & Nom, ville, région (code ISO et nom), type, coordonnées, indicateur d'inclusion dans la classification \\
+\code{dim_temps} & \code{date_key} (AAAAMM) & 94 & Date, année, trimestre, mois, saison, phase COVID ; de janvier 2019 à octobre 2026 \\
+\code{dim_type_trafic} & \code{type_code} & 2 & \code{INT} international, \code{NAT} national \\
+\code{dim_zone_origine} & \code{zone_code} & 8 & Europe, Maghreb, Moyen et Extrême-Orient, Afrique, Amérique du Nord, Amérique du Sud, autres, domestique \\
+\bottomrule
+\end{tabularx}
+\caption{Les dimensions de l'entrepôt.}
+\label{tab:dims}
+\end{table}
+
+\paragraph{Aéroport.} La dimension porte la hiérarchie géographique région $\rightarrow$ ville $\rightarrow$ aéroport. Deux lignes sont particulières : \code{OTH}, la ligne « Autres » que l'ONDA publie comme un agrégat d'aéroports (conservée pour que les totaux correspondent, et marquée par \code{is_aggregate}), et \code{BSM}, Benslimane, qui n'a pas de code IATA et reçoit un code interne (\code{code_is_internal}).
+
+\paragraph{Temps.} La dimension a une ligne par mois et la hiérarchie année $\rightarrow$ trimestre $\rightarrow$ mois. Les saisons sont l'hiver (décembre à février), le printemps (mars à mai), l'été (juin à août) et l'automne (septembre à novembre). La phase COVID (avant mars 2020, COVID jusqu'à janvier 2022, reprise 2022, après reprise) est une aide à l'analyse et ne modifie aucune mesure.
+
+\paragraph{Zone d'origine.} Le champ \code{zone_group} regroupe les zones comme le demande le sujet (Europe, Maghreb, Moyen-Orient, autres). Le membre \code{DOM} (domestique) existe pour que le trafic national ait une clé de zone valide.
+
+\subsection{Les tables de faits}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y Y r@{}}
+\toprule
+\textbf{Table de faits} & \textbf{Grain} & \textbf{Mesures} & \textbf{Lignes} \\
+\midrule
+\code{fact_trafic_mensuel} & aéroport $\times$ mois & passagers (total, international, national), mouvements, fret en tonnes & 1\,804 \\
+\code{fact_trafic_par_type} & aéroport $\times$ mois $\times$ type de trafic (là où la ventilation existe) & passagers & 2\,389 \\
+\code{fact_passagers_zone} & mois $\times$ zone (niveau réseau), ou aéroport $\times$ mois $\times$ zone & passagers internationaux & 805 \\
+\bottomrule
+\end{tabularx}
+\caption{Les tables de faits de l'entrepôt.}
+\label{tab:faits}
+\end{table}
+
+Le fait mensuel contient aussi des colonnes de qualité : \code{is_estimated} et \code{estimation_method} (les mois reconstruits, voir chapitre~2), les fichiers sources de chaque valeur (\code{src_*}) et trois indicateurs (\code{flag_zero_passengers}, \code{flag_split_mismatch}, \code{flag_pax_from_split}). La table des zones mélange deux niveaux : la colonne \code{scope} vaut \code{RESEAU} (aéroport vide) ou \code{AEROPORT}. Les 805 lignes se répartissent en 450 lignes de niveau réseau et 355 de niveau aéroport, qui ne doivent jamais être additionnées.
+
+\subsection{Création de la base de données et des tables}
+\paragraph{La base.} Le script \code{01_create_database.sql} crée la base \code{ONDA_DW}. Notre machine ne dispose que de 4~Go de mémoire : le script limite d'abord la mémoire de SQL Server à 1\,024~Mo, puis place les fichiers de données sur le disque externe, dans un dossier du dépôt exclu de Git. Le mode de récupération est \code{SIMPLE}, car le projet n'a pas besoin de sauvegardes du journal.
+
+\figimg{a2_database_files.png}{0.9}{Fichiers de la base \texttt{ONDA\_DW} (nom, emplacement, taille).}{fig:a2files}
+
+\paragraph{Les tables.} Le script \code{02_create_tables.sql} crée les quatre dimensions puis les trois faits. Ses principes sont les suivants :
+\begin{itemize}[nosep]
+  \item toutes les colonnes de texte sont en Unicode (\code{NCHAR}, \code{NVARCHAR}), car SSIS lit les fichiers UTF-8 sous forme de texte Unicode ;
+  \item chaque table a une clé primaire ; les faits ont des clés étrangères vers les dimensions ;
+  \item les mesures acceptent \code{NULL} : une valeur absente reste vide et n'est jamais remplacée par zéro ;
+  \item \code{fact_passagers_zone} reçoit une clé technique \code{zone_fact_id} (colonne \code{IDENTITY}), car \code{airport_code} est vide pour les lignes de niveau réseau et ne peut pas faire partie d'une clé primaire ;
+  \item une contrainte \code{CHECK} limite \code{scope} aux valeurs \code{RESEAU} et \code{AEROPORT} ;
+  \item des index non clusterisés sont créés sur \code{date_key} des trois faits ;
+  \item les colonnes \code{year} et \code{month} du fichier du fait mensuel ne sont pas créées, car elles sont déjà dans \code{dim_temps} ;
+  \item le script supprime les tables avant de les créer (faits d'abord, puis dimensions), ce qui permet de le relancer.
+\end{itemize}
+
+\begin{lstlisting}[language=SQL]
+CREATE TABLE dbo.fact_passagers_zone (
+    zone_fact_id  INT IDENTITY(1,1) NOT NULL,
+    date_key      INT        NOT NULL,
+    zone_code     NCHAR(3)   NOT NULL,
+    airport_code  NCHAR(3)   NULL,       -- NULL = niveau reseau
+    scope         NVARCHAR(10) NOT NULL, -- RESEAU / AEROPORT
+    passengers_international DECIMAL(14,2) NOT NULL,
+    src_file      NVARCHAR(400) NULL,
+    CONSTRAINT pk_fact_passagers_zone PRIMARY KEY (zone_fact_id),
+    CONSTRAINT ck_fpz_scope CHECK (scope IN ('RESEAU','AEROPORT')),
+    ... -- trois cles etrangeres (temps, zone, aeroport)
+);
+\end{lstlisting}
+
+La requête de contrôle en fin de script compte les colonnes de chaque table (figure~\ref{fig:a2check}) : 16 pour \code{dim_aeroport}, 9 pour \code{dim_temps}, 2 pour \code{dim_type_trafic}, 3 pour \code{dim_zone_origine}, 7 pour \code{fact_passagers_zone}, 16 pour \code{fact_trafic_mensuel} et 5 pour \code{fact_trafic_par_type}.
+
+\figimg{a2_tables_check.png}{0.7}{Nombre de colonnes de chaque table créée.}{fig:a2check}

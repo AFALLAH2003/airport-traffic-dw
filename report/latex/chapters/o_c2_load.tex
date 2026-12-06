@@ -1,0 +1,38 @@
+\section{Chargement des résultats dans SQL Server (C2)}
+\subsection{Principe}
+Les résultats de la fouille de données sont produits en Python sous forme de fichiers CSV. Pour que le tableau de bord (chapitre~6) les lise au même endroit que les données de trafic, ils sont chargés dans l'entrepôt \code{ONDA_DW}. Chaque résultat a une table (créée par un script SQL) et un script Python de chargement (tableau~\ref{tab:c2}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l Y r@{}}
+\toprule
+\textbf{Table} & \textbf{Source} & \textbf{Contenu} & \textbf{Lignes} \\
+\midrule
+\code{mining_forecast_reseau} & \code{forecast_reseau.csv} (A5) & 12 mois de test et 14 mois de prévision, avec l'intervalle à 95\,\% & 26 \\
+\code{mining_clusters_aeroports} & \code{b5_clusters_aeroports.csv} (B5) & un aéroport par ligne, avec son groupe (vide pour les 3 non classés) & 22 \\
+\code{mining_anomalies_mois} & \code{b6_anomalies_all_months.csv} (B6) & les 74 mois réels, avec écarts, scores et résultat & 74 \\
+\code{mining_annual_view} & \code{b6_annual_view.csv} (B6) & totaux annuels 2019 à 2025 et croissance & 7 \\
+\bottomrule
+\end{tabularx}
+\caption{Tables de résultats de la fouille de données.}
+\label{tab:c2}
+\end{table}
+
+Les scripts de création sont \code{03_create_mining_tables.sql}, \code{03b_create_clustering_table.sql} et \code{03c_create_anomalies_table.sql}. Les scripts de chargement sont \code{load_forecast_to_sql.py}, \code{load_clusters_to_sql.py} et \code{load_anomalies_to_sql.py}, dans le dossier \fpath{mining/}.
+
+\subsection{Règles de chargement}
+Les règles du reste du projet s'appliquent :
+\begin{itemize}[nosep]
+  \item une cellule vide du fichier devient \code{NULL} et jamais zéro (par exemple le groupe des aéroports non classés, ou la méthode de détection des mois normaux) ;
+  \item les chargements sont relançables : les lignes sont supprimées puis réinsérées, et le chargement des groupes se fait dans une transaction qui est annulée en cas d'erreur ;
+  \item les tables des groupes et des anomalies ont une clé étrangère vers les dimensions \code{dim_aeroport} et \code{dim_temps} ;
+  \item la table des anomalies ne contient que les 74 mois réels : les 20 mois estimés n'y figurent pas volontairement.
+\end{itemize}
+Le script de chargement des groupes affiche à la fin le nombre de lignes chargées, le nombre d'aéroports classés et les mêmes nombres dans le fichier CSV, ce qui permet de les comparer (figure~\ref{fig:c2load}).
+
+\figimg{c2_anomalies_load.png}{0.9}{Chargement des résultats d'anomalies dans SQL Server.}{fig:c2load}
+
+\subsection{Contrôles}
+Le script \code{08_mining_checks.sql} lance 36 contrôles sur la prévision, les groupes, les anomalies et la vue annuelle, et enregistre le résultat dans la table \code{etl_quality_log} déjà utilisée pour les faits. Ils comprennent des contrôles croisés entre les passagers des tables de résultats et ceux de \code{fact_trafic_mensuel}. Le résultat est de 35 contrôles réussis, une information et aucun échec (figure~\ref{fig:c2checks}). L'information signale que deux aéroports classés, Tan-Tan et Zagora, n'ont pas de part internationale : la valeur 0 est utilisée dans K-Means.
+
+\figimg{c2_mining_checks.png}{0.9}{Résultat des 36 contrôles des tables de résultats.}{fig:c2checks}

@@ -1,0 +1,190 @@
+\section{Requêtes MDX et analyses (A4)}
+\subsection{Principe}
+Les analyses OLAP du sujet (comparer les aéroports, les années et les saisons, mesurer les taux de croissance) sont réalisées par six requêtes MDX \cite{mdx} sur le cube \code{ONDA_CUBE}. Elles sont écrites dans le fichier \fpath{ssas/a4_queries.mdx} et exécutées dans SSMS, une à la fois, sur la base \code{ONDA_SSAS}. Chaque requête a un équivalent SQL (\fpath{sql/04_olap_queries.sql}) qui sert de contrôle.
+
+Trois règles s'appliquent à toutes les requêtes :
+\begin{itemize}[nosep]
+  \item le filtre \code{[Statut Donnee].[Statut].&[0]} ne garde que les lignes observées : les 20 mois estimés (2020 à août 2021) ne sont jamais utilisés dans une analyse ;
+  \item la ligne agrégée « Autres » (\code{OTH}) est exclue des classements d'aéroports ;
+  \item les années complètes comparées sont 2022 à 2025 ; 2026 n'a que dix mois et n'est comparée à 2025 que sur la même période, de janvier à octobre.
+\end{itemize}
+
+\paragraph{Déploiement du cube.} Le cube a été construit par Bilal (section~B4). Sur son instance, de type Standard Developer, le déploiement échoue avec le message « edition \ldots{} is not supported by the client ». Sur ma machine (SQL Server 2022 Developer), le cube se déploie sans erreur (figure~\ref{fig:a4deploy}) : c'est donc cette instance qui sert aux requêtes.
+
+\figimg{a4_deploy.png}{0.85}{Déploiement du cube \texttt{ONDA\_CUBE} sur Analysis Services.}{fig:a4deploy}
+
+\subsection{Q1 : passagers par année et croissance}
+La première requête calcule les passagers de 2022 à 2025 et le taux de croissance par rapport à l'année précédente, avec un membre calculé qui divise la mesure par sa valeur à l'année précédente (\code{PrevMember}) :
+
+\begin{lstlisting}[language=SQL]
+WITH MEMBER [Measures].[Croissance %] AS
+  IIF([Temps].[Annee].CurrentMember.Name = "2022", NULL,
+      ([Measures].[Passagers] /
+       ([Measures].[Passagers], [Temps].[Annee].PrevMember) - 1) * 100)
+SELECT {[Measures].[Passagers], [Measures].[Croissance %]} ON COLUMNS,
+       {[Temps].[Annee].&[2022] : [Temps].[Annee].&[2025]} ON ROWS
+FROM [ONDA_CUBE]
+WHERE ([Statut Donnee].[Statut].&[0]);
+\end{lstlisting}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.75\textwidth}{@{}l r r@{}}
+\toprule
+\textbf{Année} & \textbf{Passagers} & \textbf{Croissance} \\
+\midrule
+2022 & 20\,599\,033 & \\
+2023 & 26\,956\,340 & +30,86\,\% \\
+2024 & 32\,652\,602 & +21,13\,\% \\
+2025 & 36\,353\,756 & +11,33\,\% \\
+\bottomrule
+\end{tabularx}
+\caption{Passagers du réseau par année (mois observés) et croissance.}
+\label{tab:a4q1}
+\end{table}
+
+\figimg{a4_q1_annuel.png}{0.8}{Résultat de la requête Q1 dans SSMS.}{fig:a4q1}
+
+Le trafic augmente chaque année, mais la croissance ralentit (de 31\,\% à 11\,\%). La croissance de 2023 est en partie un effet de rattrapage après la réouverture des frontières de février 2022 : elle ne doit pas être lue comme une tendance.
+
+\subsection{Q2 : classement des aéroports en 2025}
+La deuxième requête classe les aéroports par nombre de passagers en 2025 et calcule la croissance par rapport à 2024. Le tableau~\ref{tab:a4q2} donne les dix premiers.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y r r@{}}
+\toprule
+\textbf{Aéroport} & \textbf{Région} & \textbf{Passagers 2025} & \textbf{Croissance} \\
+\midrule
+Casablanca Mohammed V & Casablanca-Settat & 11\,453\,378 & +9,51\,\% \\
+Marrakech Menara & Marrakech-Safi & 10\,196\,675 & +10,20\,\% \\
+Agadir Al Massira & Souss-Massa & 3\,495\,431 & +11,83\,\% \\
+Tanger Ibn Battouta & Tanger-Tétouan-Al Hoceïma & 2\,811\,099 & +17,40\,\% \\
+Rabat-Salé & Rabat-Salé-Kénitra & 2\,168\,788 & +25,89\,\% \\
+Fès Saïss & Fès-Meknès & 1\,921\,737 & $-$1,10\,\% \\
+Nador Al Aroui & Oriental & 1\,238\,110 & +17,48\,\% \\
+Oujda Angads & Oriental & 1\,167\,764 & +10,09\,\% \\
+Tétouan Sania Ramel & Tanger-Tétouan-Al Hoceïma & 377\,858 & +7,40\,\% \\
+Dakhla & Dakhla-Oued Ed-Dahab & 346\,082 & +11,89\,\% \\
+\bottomrule
+\end{tabularx}
+\caption{Les dix premiers aéroports en 2025 (sur 20 classés).}
+\label{tab:a4q2}
+\end{table}
+
+\figimg{a4_q2_aeroports.png}{0.9}{Résultat de la requête Q2 dans SSMS.}{fig:a4q2}
+
+Casablanca et Marrakech réunissent près de 60\,\% des passagers du réseau en 2025 (21,65 millions sur 36,35 millions), et les trois premiers aéroports (avec Agadir) environ 69\,\%. La croissance la plus forte parmi les grands aéroports est celle de Rabat-Salé (+25,89\,\%) ; Fès est le seul des huit premiers à reculer ($-$1,10\,\%). Parmi les petits aéroports, Essaouira progresse de 35,44\,\% et Errachidia de 25,61\,\%, tandis qu'Ouarzazate ($-$4,32\,\%) et Tan-Tan ($-$2,96\,\%) reculent.
+
+Deux valeurs ne sont pas interprétables. Béni Mellal (+93,45\,\%) compare sept mois observés de 2024 à douze mois de 2025 : les deux années ne sont pas comparables, et le tableau de bord laisse cette croissance vide. Benslimane ($-$76,12\,\%) n'a que 16 passagers en 2025 : le pourcentage n'a pas de sens.
+
+\subsection{Q3 : saisons}
+La troisième requête calcule le nombre moyen de passagers par mois du réseau pour chaque saison et chaque année (tableau~\ref{tab:a4q3}). Le calcul utilise la moyenne des mois existants de la saison, avec le mot-clé \code{Existing}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.85\textwidth}{@{}l r r r r@{}}
+\toprule
+\textbf{Année} & \textbf{Hiver} & \textbf{Printemps} & \textbf{Été} & \textbf{Automne} \\
+\midrule
+2022 & 1\,016\,912 & 1\,546\,599 & 2\,244\,574 & 2\,058\,260 \\
+2023 & 2\,078\,268 & 2\,176\,305 & 2\,543\,939 & 2\,186\,935 \\
+2024 & 2\,458\,342 & 2\,594\,095 & 3\,012\,149 & 2\,819\,614 \\
+2025 & 2\,879\,570 & 2\,960\,485 & 3\,191\,503 & 3\,086\,360 \\
+\bottomrule
+\end{tabularx}
+\caption{Passagers mensuels moyens du réseau par saison.}
+\label{tab:a4q3}
+\end{table}
+
+\figimg{a4_q3_saisons.png}{0.8}{Résultat de la requête Q3 dans SSMS.}{fig:a4q3}
+
+L'été est la saison la plus forte chaque année. Le rapport entre l'été et l'hiver est d'environ 1,22 en 2023 et en 2024, puis de 1,11 en 2025 : le creux d'hiver se comble. L'hiver 2022 est très bas (1,02 million par mois) à cause de la fermeture des frontières en janvier 2022. Dans ces résultats, « Hiver » regroupe janvier, février et décembre de la même année civile.
+
+\subsection{Q4 : cumul de janvier à octobre 2026}
+La quatrième requête compare le cumul de janvier à octobre 2026 à celui de la même période de 2025, aéroport par aéroport, avec un ensemble de mois (\code{Jan_Oct}) et la fonction \code{Sum}. Le tableau~\ref{tab:a4q4} donne les résultats principaux.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.9\textwidth}{@{}l r r r@{}}
+\toprule
+\textbf{Aéroport} & \textbf{Jan.--oct. 2025} & \textbf{Jan.--oct. 2026} & \textbf{Croissance} \\
+\midrule
+Casablanca Mohammed V & 9\,519\,008 & 10\,464\,953 & +9,94\,\% \\
+Marrakech Menara & 8\,353\,624 & 9\,175\,026 & +9,83\,\% \\
+Agadir Al Massira & 2\,879\,731 & 3\,128\,872 & +8,65\,\% \\
+Tanger Ibn Battouta & 2\,386\,888 & 2\,601\,366 & +8,99\,\% \\
+Rabat-Salé & 1\,787\,181 & 2\,129\,527 & +19,16\,\% \\
+Fès Saïss & 1\,623\,318 & 1\,628\,362 & +0,31\,\% \\
+Nador Al Aroui & 1\,057\,968 & 1\,074\,313 & +1,54\,\% \\
+Oujda Angads & 1\,010\,157 & 974\,737 & $-$3,51\,\% \\
+Ouarzazate & 131\,602 & 117\,138 & $-$10,99\,\% \\
+Béni Mellal & 63\,693 & 82\,812 & +30,02\,\% \\
+Tan-Tan & 12\,253 & 8\,163 & $-$33,38\,\% \\
+\bottomrule
+\end{tabularx}
+\caption{Cumul de janvier à octobre, 2026 contre 2025 (extrait de 11 aéroports sur 20).}
+\label{tab:a4q4}
+\end{table}
+
+\figimg{a4_q4_ytd.png}{0.9}{Résultat de la requête Q4 dans SSMS.}{fig:a4q4}
+
+Pour l'ensemble du réseau, le cumul passe de 30,23 millions (janvier à octobre 2025) à 32,91 millions (janvier à octobre 2026), soit +8,87\,\%. La croissance reste donc positive, mais elle est plus faible que celle de 2025 (+11,33\,\%). Les aéroports de Nador et de Fès stagnent, Oujda et Ouarzazate reculent. Le recul de Tan-Tan ($-$33,38\,\%) porte sur de très petits nombres (8\,163 passagers en dix mois).
+
+\subsection{Q5 : part du trafic international}
+La cinquième requête divise les passagers internationaux par les passagers des lignes qui ont la ventilation national / international (mesure \code{Passagers Avec Ventilation}) : sans cette précaution, les lignes sans ventilation feraient baisser la part artificiellement.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.5\textwidth}{@{}l r@{}}
+\toprule
+\textbf{Année} & \textbf{Part internationale} \\
+\midrule
+2022 & 89,91\,\% \\
+2023 & 90,38\,\% \\
+2024 & 89,49\,\% \\
+2025 & 89,23\,\% \\
+2026 & 89,29\,\% \\
+\bottomrule
+\end{tabularx}
+\caption{Part des passagers internationaux (lignes avec ventilation).}
+\label{tab:a4q5}
+\end{table}
+
+\figimg{a4_q5_international.png}{0.7}{Résultat de la requête Q5 dans SSMS.}{fig:a4q5}
+
+La part internationale est stable, autour de 89\,\% à 90\,\%, de 2022 à 2026 : la croissance du trafic ne vient pas d'un changement de nature du trafic. Pour 2022, la ventilation manque en janvier, février et septembre ; les chiffres de 2026 portent sur dix mois.
+
+\subsection{Q6 : passagers internationaux par zone d'origine}
+La dernière requête donne les passagers internationaux de 2025 par zone d'origine, au niveau du réseau (groupe de mesures \code{Zone Reseau}). Elle n'utilise pas le filtre sur le statut, car ce groupe de mesures n'est pas lié à cette dimension.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.75\textwidth}{@{}l r r@{}}
+\toprule
+\textbf{Zone d'origine} & \textbf{Passagers 2025} & \textbf{Part} \\
+\midrule
+Europe & 26\,786\,371 & 82,7\,\% \\
+Moyen et Extrême-Orient & 2\,253\,959 & 7,0\,\% \\
+Afrique (autres relations) & 1\,867\,156 & 5,8\,\% \\
+Amérique du Nord & 909\,401 & 2,8\,\% \\
+Maghreb & 486\,856 & 1,5\,\% \\
+Amérique du Sud & 85\,539 & 0,3\,\% \\
+Autres / non classé & 1\,325 & 0,0\,\% \\
+\bottomrule
+\end{tabularx}
+\caption{Passagers internationaux de 2025 par zone d'origine (part calculée sur le total des sept zones).}
+\label{tab:a4q6}
+\end{table}
+
+\figimg{a4_q6_zones.png}{0.8}{Résultat de la requête Q6 dans SSMS.}{fig:a4q6}
+
+L'Europe représente plus de 80\,\% du trafic international ventilé par zone ; le Maghreb est la zone la plus faible parmi les zones nommées.
+
+\subsection{Synthèse et précautions de lecture}
+Les six requêtes donnent une image cohérente : un trafic en croissance mais qui ralentit, très concentré sur deux aéroports, avec un été plus fort que l'hiver et une part internationale stable autour de 89\,\%. Les résultats du cube ne remplacent pas les contrôles de qualité du chapitre~3 : les totaux annuels de la vérification du cube coïncident avec ceux de l'entrepôt. Il faut garder à l'esprit les limites suivantes :
+\begin{itemize}[nosep]
+  \item les croissances de très petits aéroports (Benslimane, Tan-Tan, Béni Mellal) reposent sur peu de passagers ou sur des périodes non comparables ;
+  \item la comparaison entre saisons mélange la saisonnalité et la reprise de 2022 à 2023 ;
+  \item la ventilation par type et par zone n'existe que pour 67 des 94 mois (chapitre~2).
+\end{itemize}

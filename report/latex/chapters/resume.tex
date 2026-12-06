@@ -1,0 +1,8 @@
+Ce rapport présente la conception et la réalisation d'un entrepôt de données consacré au trafic aérien des aéroports marocains, à partir des statistiques officielles de l'Office National Des Aéroports (ONDA). Le projet couvre l'ensemble de la chaîne : collecte des données, nettoyage et harmonisation, chargement dans SQL Server, analyse multidimensionnelle, fouille de données et restitution.
+
+Les données de départ sont hétérogènes : près de quatre-vingt-dix fichiers Excel dont la mise en page change d'une année à l'autre, des totaux annuels du Haut-Commissariat au Plan (HCP) et un référentiel d'aéroports issu d'OurAirports. Un script Python unique reconstruit une série mensuelle de janvier 2019 à octobre 2026, harmonise les noms des vingt-deux aéroports, choisit une seule source par mois, ne remplace jamais une valeur manquante par zéro et signale chaque écart entre sources. Les vingt mois sans rapport mensuel (l'année 2020 et les huit premiers mois de 2021) sont estimés et clairement signalés.
+
+Les données nettoyées sont chargées dans un modèle en constellation (trois tables de faits et quatre dimensions) par un script T-SQL transactionnel accompagné de contrôles de qualité. Sur ces données, un classement par K-Means répartit dix-neuf aéroports en cinq profils de trafic, et une détection d'anomalies par Z-score robuste et par Isolation Forest isole les mois anormaux, dont la fermeture des frontières de décembre 2021 à février 2022. La crise de 2020 n'étant pas observable mois par mois, elle est mise en évidence à l'échelle annuelle (une baisse de 71\,\%).
+
+\medskip
+\noindent\textbf{Mots-clés :} entrepôt de données, ETL, qualité des données, SQL Server, K-Means, détection d'anomalies, trafic aérien, ONDA.

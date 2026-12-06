@@ -1,0 +1,92 @@
+\section*{Annexe A : Structure du dépôt GitHub}
+Le code et les données propres sont versionnés dans le dépôt \code{airport-traffic-dw}.
+
+\begin{lstlisting}
+.
+|-- README.md
+|-- requirements.txt
+|-- build_clean_data.py        script de nettoyage (B2)
+|-- morocco_airports.csv       referentiel des aeroports
+|-- hcp_raw/  onda_excel/  onda_pdf/        donnees brutes
+|-- clean/                     fichiers propres et fichiers qc_*
+|-- docs/                      un document par tache (methode, choix, limites)
+|-- exploration/               scripts d'inspection des fichiers (B1)
+|-- sql/                       scripts SQL (creation, chargement, controles)
+|-- ssis/  ssrs/               projets SSIS et SSRS
+|-- mining/                    scripts Python de fouille de donnees
+|   `-- output/                resultats (CSV et graphiques)
+`-- report/                    rapport et images
+\end{lstlisting}
+
+\section*{Annexe B : Les 22 aéroports de la dimension}\label{annexe:aeroports}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Code} & \textbf{Aéroport} & \textbf{Région} \\
+\midrule
+CMN & Casablanca Mohammed V & Casablanca-Settat \\
+RAK & Marrakech Menara & Marrakech-Safi \\
+AGA & Agadir Al Massira & Souss-Massa \\
+TNG & Tanger Ibn Battouta & Tanger-Tétouan-Al Hoceïma \\
+FEZ & Fès Saïss & Fès-Meknès \\
+RBA & Rabat-Salé & Rabat-Salé-Kénitra \\
+NDR & Nador Al Aroui & Oriental \\
+OUD & Oujda Angads & Oriental \\
+ESU & Essaouira Mogador & Marrakech-Safi \\
+OZZ & Ouarzazate & Drâa-Tafilalet \\
+EUN & Laâyoune Hassan Ier & Laâyoune-Sakia El Hamra \\
+VIL & Dakhla & Dakhla-Oued Ed-Dahab \\
+TTU & Tétouan Sania Ramel & Tanger-Tétouan-Al Hoceïma \\
+AHU & Al Hoceima Charif Al Idrissi & Tanger-Tétouan-Al Hoceïma \\
+ERH & Errachidia Moulay Ali Cherif & Drâa-Tafilalet \\
+GLN & Guelmim & Guelmim-Oued Noun \\
+TTA & Tan-Tan & Guelmim-Oued Noun \\
+OZG & Zagora & Drâa-Tafilalet \\
+BEM & Béni Mellal & Béni Mellal-Khénifra \\
+UAR & Bouarfa & Oriental \\
+SMW & Es-Smara & Laâyoune-Sakia El Hamra \\
+BSM & Benslimane (code interne) & Casablanca-Settat \\
+\bottomrule
+\end{tabularx}
+\caption{Aéroports de la dimension aéroport et leur région.}
+\end{table}
+
+\section*{Annexe C : Paramètres du script de nettoyage}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule
+\textbf{Paramètre} & \textbf{Valeur} & \textbf{Rôle} \\
+\midrule
+\code{TOL} & 0,005 & Tolérance pour les conflits et les contrôles (0,5\,\%) \\
+\code{MIN_MONTHS_CLUSTER} & 24 & Mois observés minimum pour être classé \\
+\code{MIN_AVG_PAX_CLUSTER} & 1\,000 & Trafic mensuel moyen minimum pour être classé \\
+\code{FEATURE_START_YEAR} & 2023 & Première année des caractéristiques de classement \\
+\code{SOURCE_POLICY} & \code{latest_revision} & Choix du rapport (valeurs corrigées en priorité) \\
+\code{ESTIMATE_MISSING} & \code{True} & Estimation des mois sans rapport \\
+\code{FIRST_YEAR} & 2019 & Première année de l'entrepôt \\
+\bottomrule
+\end{tabularx}
+\caption{Paramètres de \texttt{build\_clean\_data.py}.}
+\end{table}
+
+\section*{Annexe D : Scripts du projet}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\textbf{Fichier} & \textbf{Rôle} \\
+\midrule
+\code{build_clean_data.py} & Nettoyage et production des fichiers propres (B2) \\
+\code{sql/06_load_clean_csv.sql} & Chargement des dimensions et des tables de faits (B3) \\
+\code{sql/07_quality_checks.sql} & Contrôles de qualité du chargement (B3) \\
+\code{sql/06b_load_clean_csv_python.py} & Chargement de repli en Python (B3) \\
+\code{mining/b5_clustering_kmeans.py} & Classification des aéroports (B5) \\
+\code{mining/b6_anomalies.py} & Détection des mois anormaux (B6) \\
+\bottomrule
+\end{tabularx}
+\caption{Scripts réalisés par Bilal.}
+\end{table}
+
+\input{chapters/o_annexe_scripts}

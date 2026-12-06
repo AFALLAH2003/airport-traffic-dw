@@ -44,3 +44,14 @@ ssrs/**/obj/
 .vs/
 *.rdl.data
 *.user
+
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+report/latex/main.pdf

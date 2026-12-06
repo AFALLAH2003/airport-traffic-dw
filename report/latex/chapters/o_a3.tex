@@ -1,0 +1,42 @@
+\section{ETL des dimensions (A3)}
+\subsection{Principe}
+Les quatre dimensions sont chargées avec SSIS (SQL Server Integration Services \cite{ssis}), à partir des fichiers CSV du dossier \fpath{clean/}. Le projet \code{ONDA_DW_ETL} contient un seul paquet, \code{Load_Dimensions.dtsx}. Les tables de faits sont chargées séparément, en T-SQL (section suivante).
+
+Le chemin des fichiers n'est pas écrit en dur dans le paquet : il vient du paramètre de projet \code{CleanFolder}. Chaque membre de l'équipe y met le chemin de son propre dossier \fpath{clean/}, sans modifier le paquet.
+
+\subsection{Flux de contrôle}
+Le flux de contrôle (figure~\ref{fig:a3cf}) comporte six éléments, exécutés dans cet ordre :
+\begin{enumerate}[nosep]
+  \item \code{Clear dimensions}, une tâche d'exécution SQL qui supprime les lignes des quatre dimensions, ce qui rend le paquet relançable ;
+  \item quatre flux de données, \code{DFT dim_aeroport}, \code{DFT dim_temps}, \code{DFT dim_type_trafic} et \code{DFT dim_zone_origine}, qui s'exécutent en parallèle, car les dimensions ne dépendent pas les unes des autres ;
+  \item \code{Check counts}, une tâche d'exécution SQL reliée aux quatre flux, qui compte les lignes de chaque dimension.
+\end{enumerate}
+La suppression se fait dans l'ordre \code{dim_zone_origine}, \code{dim_type_trafic}, \code{dim_temps}, \code{dim_aeroport}. À cause des clés étrangères, les tables de faits doivent donc être vides au moment où le paquet est lancé.
+
+\figimg{a3_control_flow.png}{0.85}{Flux de contrôle du paquet \texttt{Load\_Dimensions}.}{fig:a3cf}
+
+\subsection{Flux de données}
+Les quatre flux de données ont la même forme (figure~\ref{fig:a3df}) : une source \emph{Flat File Source}, qui lit le fichier CSV par une connexion fichier (\code{csv_aeroport}, \code{csv_temps}, \code{csv_type} ou \code{csv_zone}), est reliée directement à une destination \emph{OLE DB Destination}, qui écrit dans la table de la base \code{ONDA_DW}. Aucun composant de transformation n'est nécessaire : les noms et les types des colonnes de la table de destination ont été choisis pour correspondre à ceux des fichiers (section précédente), et en particulier les colonnes de texte sont en Unicode. Toutes les colonnes des fichiers sont chargées (tableau~\ref{tab:a3}).
+
+\figimg{a3_dataflow_aeroport.png}{0.8}{Flux de données de la dimension aéroport.}{fig:a3df}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l r r@{}}
+\toprule
+\textbf{Flux de données} & \textbf{Fichier source} & \textbf{Colonnes} & \textbf{Lignes chargées} \\
+\midrule
+\code{DFT dim_aeroport} & \code{dim_aeroport.csv} & 16 & 22 \\
+\code{DFT dim_temps} & \code{dim_temps.csv} & 9 & 94 \\
+\code{DFT dim_type_trafic} & \code{dim_type_trafic.csv} & 2 & 2 \\
+\code{DFT dim_zone_origine} & \code{dim_zone_origine.csv} & 3 & 8 \\
+\bottomrule
+\end{tabularx}
+\caption{Dimensions chargées par le paquet SSIS.}
+\label{tab:a3}
+\end{table}
+
+\subsection{Contrôle}
+La tâche \code{Check counts} renvoie, pour chaque dimension, le nombre de lignes de la table. Les nombres obtenus (22, 94, 2 et 8) correspondent au nombre de lignes des fichiers CSV (figure~\ref{fig:a3rows}). Les contraintes d'intégrité sont ensuite vérifiées au chargement des faits : une clé de dimension absente ferait échouer l'insertion des faits.
+
+\figimg{a3_rows_loaded.png}{0.7}{Nombre de lignes de chaque dimension après le chargement.}{fig:a3rows}

@@ -1,0 +1,307 @@
+\section{Introduction}
+Ce chapitre décrit le travail sur les données, qui correspond aux tâches B1 (collecte) et B2 (nettoyage et harmonisation). Il présente d'abord les sources, puis le diagnostic des problèmes rencontrés, puis le script \code{build_clean_data.py} qui les résout, et enfin les résultats et les limites. Toute la suite du projet repose sur les fichiers produits ici.
+
+\section{Collecte des données (B1)}
+\subsection{Les sources retenues}
+Le tableau~\ref{tab:sources} résume les sources utilisées. Les données de trafic proviennent des statistiques officielles de l'ONDA, les totaux annuels du HCP servent à compléter les années 2019 à 2021, et le référentiel des aéroports vient d'OurAirports.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l Y l@{}}
+\toprule
+\textbf{Source} & \textbf{Dossier} & \textbf{Contenu} & \textbf{Niveau} \\
+\midrule
+ONDA (Excel) & \code{onda_excel} & Passagers, mouvements, fret par aéroport ; répartition national/international ; passagers internationaux par zone géographique & Mensuel, avec cumul \\
+HCP (Excel) & \code{hcp_raw} & Mouvements d'avions ; passagers (arrivées, départs, transit) par aéroport & Annuel, 2019 à 2021 \\
+OurAirports (CSV) & \code{morocco_airports.csv} & 45 aéroports : code IATA, ville, région ISO, coordonnées, type & Référentiel \\
+ONDA (PDF) & \code{onda_pdf} & Communiqués de presse annuels et semestriels (2021, 2022) & Non utilisé \\
+\bottomrule
+\end{tabularx}
+\caption{Sources de données.}
+\label{tab:sources}
+\end{table}
+
+\subsection{Les statistiques mensuelles de l'ONDA}
+Le dossier \code{onda_excel} contient 89 fichiers Excel, répartis en plusieurs sous-dossiers. Les principaux sont les rapports mensuels intitulés « Dossier communication » (de 2023 à 2026), les rapports de la fin de 2022, et, pour 2022, de nombreux fichiers séparés (un fichier par sujet, souvent présents en plusieurs exemplaires dans des sous-dossiers différents). Un rapport mensuel complet contient quatre feuilles :
+\begin{itemize}[nosep]
+  \item \textbf{Trafic aérien par aéroport} : passagers, mouvements d'avions et fret (en tonnes), pour le mois, avec le cumul depuis janvier, pour l'année courante et une ou deux années de comparaison ;
+  \item \textbf{Ventilation nat-inter} : passagers internationaux, nationaux et total par aéroport ;
+  \item \textbf{Ventilation par région} : passagers internationaux par zone géographique (Europe, Moyen et Extrême-Orient, Afrique, Amériques, etc.) ;
+  \item \textbf{Top 5 des routes} : les cinq principales lignes (non utilisée).
+\end{itemize}
+
+\subsection{Les données du HCP}
+Le dossier \code{hcp_raw} contient deux fichiers annuels : les mouvements d'avions par aéroport pour 2019, 2020 et 2021, et le nombre de voyageurs (arrivées, départs, transit et total) pour les mêmes années. Ces fichiers sont la seule source du niveau de trafic de l'année 2020 : 25,0 millions de passagers en 2019, 7,1 millions en 2020 et 9,9 millions en 2021.
+
+\subsection{Le référentiel des aéroports}
+Le fichier \code{morocco_airports.csv} d'OurAirports contient 45 aéroports et héliports marocains avec leur code IATA, leur commune, leur région au format ISO (par exemple \code{MA-09} pour Souss-Massa), leur type et leurs coordonnées. Il fournit les attributs de la dimension aéroport ; le nombre de passagers n'y figure pas.
+
+\subsection{Les communiqués PDF}
+Six communiqués de presse de l'ONDA (2021 et 2022) ont été examinés. Leurs chiffres annuels figurent déjà dans les fichiers Excel et dans les données du HCP : ils n'apportent pas d'information supplémentaire et n'ont pas été intégrés au traitement.
+
+\subsection{Exploration des fichiers}
+Avant tout traitement, deux scripts d'inspection ont été écrits (dossier \code{exploration}) : l'un extrait les premières lignes de chaque feuille de chaque fichier (\code{inspect_files.py}), l'autre produit un résumé des noms de colonnes (\code{extract_columns_only.py}). Les rapports obtenus (\code{files_structure_report.txt} et \code{columns_summary.txt}) ont servi à comprendre la structure des fichiers et à repérer les différences entre les années.
+
+\section{Diagnostic des données}
+L'exploration a mis en évidence plusieurs problèmes, que le script devait résoudre. Une première version de l'ETL du projet remplaçait en outre les valeurs manquantes par zéro, ce qui produisait des lignes à zéro passager ou à zéro fret impossibles à distinguer de vrais zéros.
+
+\subsection{Mises en page multiples}
+Les rapports ne suivent pas une mise en page unique (tableau~\ref{tab:layouts}). Le nombre d'années comparées dans chaque bloc change (deux ou trois), la présence des colonnes cumulées varie selon le mois, et l'emplacement des titres n'est pas le même.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l l Y@{}}
+\toprule
+\textbf{Période} & \textbf{Années du bloc} & \textbf{Cumul} & \textbf{Particularités} \\
+\midrule
+Sept.--déc. 2022 & 2022 / 2021 / 2019 & oui & Septembre : blocs dans un autre ordre (mouvements en premier) ; octobre et novembre sans fret \\
+Janvier 2023 & 2023 / 2022 / 2019 & non & \\
+Févr.--déc. 2023 & 2023 / 2022 / 2019 & oui & \\
+Janvier 2024 & 2024 / 2023 / 2019 & non & \\
+Févr.--déc. 2024 & 2024 / 2023 & oui & Un rapport est une « copie » d'un autre fichier ; certaines feuilles placent l'année courante en premier, d'autres en second \\
+2025 & 2025 / 2024 & oui & Fichiers d'août à octobre sans année dans leur nom ; la cellule A de la ligne d'en-tête de décembre est vide \\
+2026 & 2026 / 2025 & oui (sauf janvier) & Lignes de titre supplémentaires \\
+\bottomrule
+\end{tabularx}
+\caption{Mises en page des rapports mensuels.}
+\label{tab:layouts}
+\end{table}
+
+\subsection{Doublons et révisions}
+Un même mois est publié plusieurs fois : une première fois dans son propre rapport, puis comme année de comparaison dans le rapport de l'année suivante (et dans certains cas deux ans plus tard). Les chiffres ne sont pas toujours identiques, parce que l'ONDA corrige ses données. L'exemple le plus marquant est celui de l'aéroport Mohammed~V en mars 2023 : 643\,184 passagers dans le rapport de mars 2023, mais 736\,770 dans le rapport de mars 2024. L'écart, de 4 à 19\,\% selon les mois de 2023, explique pourquoi la somme des mois de 2023 restait inférieure de 3\,\% au total annuel dans la première version de l'ETL.
+
+\subsection{Noms d'aéroports non homogènes}
+Un même aéroport est écrit de plusieurs façons : \code{MOHAMMED V}, \code{MED V}, \code{MOHAMED V} ; \code{AL HOCEIMA}, \code{ALHOCEIMA} ; \code{GUELMIM}, \code{GUELMIME}. Le fichier HCP utilise encore d'autres noms (\code{Agadir-Inezgane}, \code{Tanger-Boukhalef}). Une ligne « Autres » (\code{AUTRES}, parfois écrite \code{AUTTRES}) regroupe plusieurs petits aéroports. Lors d'un premier essai de lecture, 128 lignes n'ont pu être rattachées à aucun aéroport : 41 pour Guelmim, 26 pour Al Hoceima et 61 pour la ligne « Autres ».
+
+\subsection{Périodes partielles}
+À la suite de la réouverture des frontières le 7 février 2022, plusieurs fichiers de 2022 ne couvrent qu'une période partielle (par exemple du 7 au 28 février, ou du 7 février au 31 août). Mélanger ces périodes avec des mois complets conduit à des valeurs fausses : une première version de l'ETL donnait deux valeurs différentes pour Mohammed~V en février 2022 (372\,334 et 380\,877 passagers), probablement parce que des fichiers de périodes différentes étaient mélangés. Dans notre traitement, une période partielle n'est jamais utilisée comme un mois.
+
+\subsection{Mois manquants et valeurs vides}
+Aucun rapport mensuel n'existe pour l'année 2020 ni pour janvier à août 2021. De plus, certaines cellules sont vides (par exemple le fret des petits aéroports ou la répartition nationale/internationale de Tan-Tan et de Zagora). Une cellule vide peut signifier « aucun trafic » ou « donnée non disponible » : les fichiers ne le précisent pas.
+
+\subsection{Niveaux de détail différents}
+Les données sont mensuelles, annuelles, cumulées ou partielles. Les passagers par zone d'origine n'existent que pour le trafic international. Les mouvements et le fret ne sont disponibles que par aéroport et par mois. Ces différences justifient le choix, au chapitre~3, d'un modèle avec plusieurs tables de faits.
+
+\section{Le script de nettoyage (B2)}
+\subsection{Principes}
+Le traitement est réalisé par un script unique, \code{build_clean_data.py}, qui lit les fichiers sources sans jamais les modifier et écrit ses résultats dans le dossier \code{clean}. Les principes retenus sont :
+\begin{itemize}[nosep]
+  \item \textbf{Reproductibilité} : le script peut être relancé à tout moment et reconstruit tous les fichiers.
+  \item \textbf{Une seule source par mois} : on ne mélange pas deux rapports pour un même mois.
+  \item \textbf{Jamais de zéro inventé} : une valeur absente reste vide (\code{NULL}).
+  \item \textbf{Traçabilité} : chaque valeur garde le nom du fichier d'où elle provient, et chaque désaccord entre sources est enregistré.
+  \item \textbf{Honnêteté} : ce qui est estimé est marqué comme tel.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,node distance=5mm,
+  stepbox/.style={draw,rounded corners,align=center,text width=11.5cm,minimum height=0.95cm,fill=blue!6},
+  arr/.style={-{Stealth},thick}]
+  \node[stepbox] (s1) {\textbf{1.} Lecture du référentiel d'aéroports et des rapports ONDA (trois types de tableaux) et HCP};
+  \node[stepbox,below=of s1] (s2) {\textbf{2.} Choix d'une seule source pour chaque (année, mois, mesure)};
+  \node[stepbox,below=of s2] (s3) {\textbf{3.} Conservation des cumuls (contrôle et estimation)};
+  \node[stepbox,below=of s3] (s4) {\textbf{4.} Estimation des périodes réellement manquantes (signalée)};
+  \node[stepbox,below=of s4] (s5) {\textbf{5.} Tables de contrôle de la qualité (conflits, cumuls, totaux)};
+  \node[stepbox,below=of s5] (s6) {\textbf{6.} Production des dimensions et des tables de faits};
+  \node[stepbox,below=of s6] (s7) {\textbf{7.} Fichiers pour la fouille de données et rapport de synthèse};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7}{\draw[arr] (\a) -- (\b);}
+\end{tikzpicture}
+\caption{Les étapes du script de nettoyage.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Lecture des rapports de l'ONDA}
+\subsubsection{Reconnaissance des feuilles}
+Chaque fichier est ouvert avec toutes ses feuilles. Chaque feuille est classée d'après son nom ou d'après le texte situé en haut : tableau de trafic, tableau national/international, tableau par zone (version récente ou ancienne de 2022). Les autres feuilles sont ignorées. Les fichiers qui ne contiennent que des périodes partielles sont écartés, avec un message dans le rapport.
+
+\subsubsection{Tableau de trafic}
+Pour le tableau de trafic, le script :
+\begin{enumerate}[nosep]
+  \item lit le titre (par exemple « Août et Cumul à fin Août 2023/2022/2019 ») : le nom du mois et la liste des années indiquent à quoi correspond chaque colonne ;
+  \item trouve la ligne d'en-tête contenant les blocs « PASSAGERS », « MOUVEMENTS » et « FRET », même si la première cellule est vide ;
+  \item repère les colonnes cumulées grâce au mot « CUMUL » dans la ligne suivante ;
+  \item lit chaque ligne d'aéroport, ainsi que la ligne « TOTAL », conservée à part.
+\end{enumerate}
+
+\paragraph{Contrôle de l'ordre des colonnes.} Le titre annonce l'année la plus récente en premier, mais ce n'est pas toujours le cas. Le script le vérifie avec la colonne de variation. Avec deux années $x_0$ et $x_1$, la variation doit valoir
+\begin{equation}
+v = \frac{x_0}{x_1} - 1 ,
+\end{equation}
+et avec trois années, le taux de récupération doit valoir $x_0/x_2$. Si les données correspondent à l'ordre inverse, les années sont inversées et le script l'indique. Ce contrôle porte sur toutes les lignes de la feuille.
+
+\subsubsection{Tableau national/international}
+L'en-tête contient des dates (par exemple mars 2019) dans les rapports récents, ou des textes (« Mai 2022 ») dans les anciens fichiers de 2022. Chaque période occupe trois colonnes : international, national et total. Les colonnes de cumul et de variation sont ignorées. Une période contenant « au » (par exemple « 07 au 28 Fév 2022 ») est une période partielle et n'est pas utilisée.
+
+\subsubsection{Tableau par zone}
+Les lignes mélangent des zones (Europe, Moyen et Extrême-Orient, Afrique\dots) et des aéroports. Elles sont lues avec une petite machine à états : une ligne de zone avec des valeurs est un total de réseau pour cette zone ; une ligne d'aéroport placée sous une zone donne le trafic de cet aéroport pour cette zone ; une ligne « Autres » est une zone et non un aéroport.
+
+\subsubsection{Données du HCP}
+Les fichiers du HCP donnent des valeurs annuelles. Le nom de l'aéroport n'est écrit que sur la première ligne de chaque groupe, il est donc reporté sur les lignes suivantes (arrivées, départs, transit, total).
+
+\subsection{Harmonisation des noms d'aéroports}
+Un tableau de référence (\code{AIRPORTS}, en tête du script) donne, pour chaque aéroport, son code IATA, son nom propre, la liste des façons dont il est écrit dans les fichiers, sa ville et sa région ISO. L'extrait suivant en montre le principe :
+
+\begin{lstlisting}[language=Python]
+("AHU", "Al Hoceima Charif Al Idrissi",
+ ["HOCEIMA", "AL HOCEIMA", "ALHOCEIMA"], "Al Hoceima", "MA-01"),
+("GLN", "Guelmim", ["GUELMIM", "GUELMIME"], "Guelmim", "MA-10"),
+("OTH", "Autres aeroports (ligne agregee ONDA)",
+ ["AUTRES", "AUTTRES", "AUTRES AEROPORTS"], None, None),
+\end{lstlisting}
+
+Chaque libellé est d'abord normalisé (suppression des accents, majuscules, suppression de la ponctuation), puis comparé aux motifs, d'abord mot entier par mot entier. S'il n'y a aucune correspondance, une seconde comparaison est faite sans les espaces, ce qui permet de reconnaître \code{ALHOCEIMA} ou \code{GUELMIME}. Un libellé qui reste inconnu est écrit dans un fichier de contrôle plutôt que deviné. Après correction des motifs, plus aucun libellé n'est resté sans correspondance.
+
+Deux codes sont particuliers : \code{OTH} correspond à la ligne « Autres » de l'ONDA, conservée pour que les totaux soient justes mais signalée comme agrégat et exclue du classement ; \code{BSM} correspond à Benslimane, qui n'a pas de code IATA et reçoit un code interne. La ville, la région, le type et les coordonnées sont repris du fichier OurAirports par le code IATA, avec le tableau du script comme solution de repli. La liste des 22 aéroports de la dimension est donnée en annexe~\ref{annexe:aeroports}.
+
+\subsection{Choix d'une source unique par mois}
+Pour chaque (année, mois, mesure), une seule source est retenue (fonction \code{pick_primary}). On note $g$ l'écart entre l'année du rapport et l'année de la donnée. Le rang d'un rapport est
+\begin{equation}
+r = \begin{cases} g & \text{si } g \ge 1 \\ 1000 & \text{si } g = 0 \end{cases}
+\end{equation}
+et le rapport de plus petit rang est retenu : on préfère donc le rapport de l'année suivante, qui reprend la valeur corrigée, et on n'utilise le rapport de l'année même que si aucun autre n'existe. Cette politique, appelée \code{latest_revision}, est justifiée par l'exemple de Mohammed~V : le cumul imprimé dans le rapport de décembre 2023 (9,79 millions de passagers) correspond aux valeurs corrigées, et non aux valeurs initiales dont la somme est de 8,78 millions. Une politique \code{own_year}, qui retient d'abord le rapport de l'année même, est disponible en option. Un fichier « Copie de\dots » perd en cas d'égalité contre l'original.
+
+Le choix est fait mesure par mesure : si le rapport retenu n'a pas de bloc fret (octobre et novembre 2022), le fret est lu dans le candidat suivant. La provenance de chaque valeur est conservée. Toute valeur d'un autre rapport qui diffère de plus de 0,5\,\% de la valeur retenue est enregistrée dans un fichier de conflits.
+
+\subsection{Contrôle par les cumuls}
+Chaque rapport imprime le cumul depuis janvier. Le script compare ce cumul à la somme des mois qu'il a lui-même retenus. Ce contrôle détecte les mois manquants ou les mauvaises sources. Il est utilisé deux fois : comme contrôle de qualité, et comme source d'information pour reconstruire des mois manquants (section suivante).
+
+\subsection{Estimation des périodes manquantes}
+Il reste vingt mois pour lesquels aucun rapport mensuel n'existe : toute l'année 2020 et janvier à août 2021. Ils sont estimés, sans jamais écraser une valeur observée, et chaque ligne reçoit le marqueur \code{is_estimated = 1} et le nom de la méthode.
+
+\paragraph{Janvier à août 2021.} Le rapport de septembre 2022 imprime le cumul de 2021 jusqu'à septembre pour chaque aéroport $a$, noté $C_a$. Le total des mois manquants est exact :
+\begin{equation}
+\hat{S}_a = C_a(2021, \text{sept.}) - \sum_{m \in O_a} x_{a,m} ,
+\end{equation}
+où $O_a$ est l'ensemble des mois observés de 2021 jusqu'à septembre. Ce total est réparti entre les mois manquants $M$ avec la forme de 2019 du même aéroport :
+\begin{equation}
+\hat{x}_{a,m} = \hat{S}_a \cdot \frac{x^{2019}_{a,m}}{\sum_{k \in M} x^{2019}_{a,k}} , \qquad m \in M .
+\end{equation}
+Si l'aéroport n'a pas de données 2019, la forme du réseau entier est utilisée.
+
+\paragraph{Année 2020.} Pour chaque aéroport, le total annuel $A_a^{2020}$ du HCP est réparti sur douze mois avec la forme de 2019 :
+\begin{equation}
+\hat{x}_{a,m} = A_a^{2020} \cdot \frac{x^{2019}_{a,m}}{\sum_{k=1}^{12} x^{2019}_{a,k}} .
+\end{equation}
+Seuls les passagers et les mouvements sont estimés pour 2020 ; le fret et la répartition nationale/internationale restent vides.
+
+\paragraph{Limite essentielle.} La somme des mois estimés est exacte, mais leur répartition suit celle de 2019. Pour 2020, cela efface la forme réelle de la crise : ces lignes ne contiennent donc aucune information sur la crise elle-même et ne doivent pas être utilisées pour détecter des anomalies (chapitre~5).
+
+\subsection{Règle des valeurs vides}
+Une cellule vide dans le fichier source reste \code{NULL} dans les fichiers produits. Un zéro n'est écrit que si le rapport lui-même écrit zéro. Les zéros sont comptés à part. Cette règle évite de confondre un aéroport inactif avec un aéroport pour lequel la donnée n'existe pas.
+
+\subsection{Fichiers produits}
+Le script écrit dans le dossier \code{clean} les fichiers du tableau~\ref{tab:fichiers}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\textbf{Fichier} & \textbf{Contenu} \\
+\midrule
+\code{dim_aeroport} & 22 aéroports : nom, ville, région, type, coordonnées, indicateurs \\
+\code{dim_temps} & 94 mois (2019-01 à 2026-10) : trimestre, saison, phase COVID \\
+\code{dim_type_trafic} & National, international \\
+\code{dim_zone_origine} & 8 zones, dont « Domestique » pour le trafic national \\
+\code{fact_trafic_mensuel} & Aéroport $\times$ mois : passagers (total, internationaux, nationaux), mouvements, fret ; indicateurs de qualité \\
+\code{fact_trafic_par_type} & Aéroport $\times$ mois $\times$ type de trafic : passagers \\
+\code{fact_passagers_zone} & Passagers internationaux par zone (au niveau du réseau, ou par aéroport) \\
+\code{fact_trafic_annuel} & Totaux annuels, pour contrôle uniquement \\
+\code{ts_reseau_mensuel} & Série mensuelle du réseau (pour la fouille de données) \\
+\code{panel_aeroport_mois_complet} & Grille complète aéroport $\times$ mois avec un statut \\
+\code{features_aeroports_kmeans} & Une ligne par aéroport (pour le classement) \\
+\code{qc_*} & Fichiers de contrôle de la qualité \\
+\bottomrule
+\end{tabularx}
+\caption{Fichiers produits dans le dossier \texttt{clean}.}
+\label{tab:fichiers}
+\end{table}
+
+Le fait mensuel contient en plus des indicateurs de qualité : \code{is_estimated} et \code{estimation_method} ; la provenance de chaque mesure (\code{src_passengers}, \code{src_movements}, \code{src_cargo}, \code{src_split}) ; \code{flag_zero_passengers} ; \code{flag_split_mismatch} (le total national + international diffère du total de plus de 0,5\,\%) ; \code{flag_pax_from_split}.
+
+\subsection{Fichiers préparés pour la fouille de données}
+Trois fichiers sont préparés pour les tâches de fouille de données. La série du réseau (\code{ts_reseau_mensuel}) contient le total mensuel avec un statut observé ou estimé. La grille complète (\code{panel_aeroport_mois_complet}) donne le statut de chaque aéroport pour chaque mois. Le fichier de caractéristiques (\code{features_aeroports_kmeans}) contient, pour chaque aéroport, des indicateurs calculés uniquement sur les mois observés depuis 2023 : trafic mensuel moyen, mouvements, fret, part du trafic international, indice de saisonnalité estivale (moyenne de juillet et août divisée par le mois moyen), passagers par mouvement, taux de récupération 2025/2019 et croissance 2025/2024. Un aéroport est jugé classable s'il compte au moins 24 mois observés depuis 2023 et un trafic moyen d'au moins 1\,000 passagers par mois.
+
+\section{Résultats et contrôle de la qualité}
+\subsection{Couverture temporelle}
+La période couvre 94 mois, de janvier 2019 à octobre 2026 (tableau~\ref{tab:couverture}). Il y a 74 mois observés et 20 mois estimés.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.8\textwidth}{@{}l C C@{}}
+\toprule
+\textbf{Année} & \textbf{Mois observés} & \textbf{Mois estimés} \\
+\midrule
+2019 & 12 & 0 \\
+2020 & 0 & 12 \\
+2021 & 4 (sept. à déc.) & 8 (janv. à août) \\
+2022 & 12 & 0 \\
+2023 & 12 & 0 \\
+2024 & 12 & 0 \\
+2025 & 12 & 0 \\
+2026 & 10 (janv. à oct.) & 0 \\
+\bottomrule
+\end{tabularx}
+\caption{Couverture mensuelle de la série du réseau.}
+\label{tab:couverture}
+\end{table}
+
+Les « trous » de la première version de l'ETL (mai à juillet 2024, juin et juillet 2025) n'étaient pas de vraies lacunes : les rapports de mai à juillet 2024 existent, et juin et juillet 2025 se trouvent dans les rapports de 2026, qui reprennent 2025 comme année de comparaison. De même, septembre à décembre 2021 sont lus dans les rapports de la fin de 2022.
+
+\subsection{Cohérence avec les totaux annuels}
+Le tableau~\ref{tab:annuel} compare la somme de nos valeurs mensuelles observées avec le total annuel imprimé dans les rapports de l'ONDA.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l C C C@{}}
+\toprule
+\textbf{Année} & \textbf{Somme des mois} & \textbf{Total annuel ONDA} & \textbf{Écart} \\
+\midrule
+2019 & 25\,075\,677 & 25\,074\,913 & $+0{,}003\,\%$ \\
+2022 & 20\,599\,033 & 20\,599\,173 & $-0{,}001\,\%$ \\
+2023 & 26\,956\,340 & 27\,091\,248 & $-0{,}5\,\%$ \\
+2024 & 32\,652\,602 & 32\,710\,023 & $-0{,}2\,\%$ \\
+2025 & 36\,353\,756 & 36\,359\,003 & $-0{,}01\,\%$ \\
+\bottomrule
+\end{tabularx}
+\caption{Somme des mois observés et total annuel (passagers).}
+\label{tab:annuel}
+\end{table}
+
+L'écart de 2023, qui était de 4\,\% avec les valeurs initiales, tombe à 0,5\,\% avec les valeurs corrigées. Par ailleurs, la ligne TOTAL de l'ONDA et la somme des lignes d'aéroports diffèrent d'au plus 0,02\,\% chaque mois : aucun aéroport n'est compté deux fois.
+
+\subsection{Indicateurs de qualité}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Y r@{}}
+\toprule
+\textbf{Indicateur} & \textbf{Valeur} \\
+\midrule
+Lignes du fait mensuel (observées + estimées) & 1\,804 (1\,468 + 336) \\
+Valeurs divergentes de plus de 0,5\,\% entre deux rapports & 199 \\
+\hspace{1em}dont passagers / mouvements / fret & 82 / 82 / 35 \\
+Lignes où national + international diffère du total de plus de 0,5\,\% & 38 sur 1\,072 \\
+Contrôles de cumul effectués / en échec (mois complets) & 1\,415 / 41 \\
+Lignes observées à zéro passager / zéro fret & 22 / 87 \\
+Cellules vides (observées) : passagers / mouvements / fret & 2 / 1 / 555 \\
+Mois avec répartition nationale/internationale et zones & 67 sur 94 \\
+Libellés d'aéroports non reconnus (après correction) & 0 \\
+\bottomrule
+\end{tabularx}
+\caption{Indicateurs de qualité de la dernière exécution du script.}
+\label{tab:qualite}
+\end{table}
+
+Les 41 contrôles de cumul en échec concernent surtout de petits aéroports, où quelques passagers représentent un fort pourcentage. Les 22 zéros de passagers concernent des aéroports peu actifs. Les cellules vides de fret concernent presque uniquement les petits aéroports : on ne peut pas dire si elles signifient « pas de fret » ; elles restent donc vides.
+
+\section{Limites et décisions ouvertes}
+\begin{itemize}[nosep]
+  \item Les vingt mois estimés ne contiennent pas d'information sur la crise de 2020 ; la répartition entre mois suit la forme de 2019.
+  \item La répartition nationale/internationale et les zones d'origine manquent pour 27 mois sur 94.
+  \item Le fret et le nombre de passagers internationaux sont vides pour de nombreux petits aéroports. L'interprétation (« aucun » ou « inconnu ») reste à confirmer.
+  \item Le choix de préférer les valeurs corrigées est justifié par un cas bien documenté, mais n'a pas été vérifié auprès de l'ONDA.
+  \item Les mises en page de rapports futurs pourraient nécessiter une adaptation du script ; le rapport de synthèse liste chaque fichier ignoré et la raison.
+\end{itemize}
+
+\section{Conclusion}
+Ce chapitre a présenté la collecte et le nettoyage des données. Le script produit une série mensuelle cohérente de 2019 à 2026 avec ses dimensions, ses tables de faits et ses fichiers de contrôle, en conservant la distinction entre valeur observée, valeur estimée et valeur absente. Le chapitre suivant décrit la façon dont ces fichiers sont chargés dans l'entrepôt.

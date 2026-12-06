@@ -1,0 +1,257 @@
+% --- Figures : placées exactement à leur position dans le texte (float [H]),
+% hauteur limitée pour que l'image ET sa légende tiennent sur la même page.
+% Préambule requis : \usepackage{graphicx,float,tabularx}
+% Dossiers où chercher les images (ajoutez le vôtre si besoin, avec / final).
+% Les dossiers inexistants sont simplement ignorés.
+\graphicspath{{./}{figures/}{figs/}{images/}{img/}{fig/}{../figures/}{../images/}{chapters/figures/}{chapters/images/}}
+\newcommand{\bfig}[4]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#2\linewidth,height=0.42\textheight,keepaspectratio]{#1}
+    \caption{#3}\label{#4}
+  \end{figure}}
+\emergencystretch=3em % évite les débordements dus aux \texttt longs
+\section{Introduction}
+Ce chapitre présente l'analyse multidimensionnelle des données de l'entrepôt : la construction du cube SSAS, puis les requêtes MDX qui comparent les aéroports, les années et les saisons et calculent les taux de croissance.
+
+\section{Construction du cube SSAS (B4)}
+\subsection{Source de données et vue}
+
+\subsubsection*{Rôle de B4 et lien avec les autres tâches}
+La tâche B4 construit le cube OLAP au-dessus de la base \texttt{ONDA\_DW}, avec SQL Server Analysis Services (SSAS) en mode \emph{Multidimensionnel}. Elle lit les tables chargées par A3 (dimensions, SSIS) et B3 (faits, T-SQL). Le cube est consommé directement par la tâche A4 (requêtes MDX) ; les rapports SSRS (A6) lisent des vues SQL et non le cube. Il a été conçu pour répondre aux six questions métier de \texttt{sql/04\_olap\_queries.sql} : croissance annuelle, comparaison des aéroports, saisons, cumul annuel, part internationale et zones d'origine.
+
+\subsubsection*{Tables lues}
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.3cm}|l|X|r|}
+\hline
+\textbf{Table} & \textbf{Type} & \textbf{Granularité} & \textbf{Lignes}\\
+\hline
+\texttt{fact\_trafic\_mensuel} & Fait & aéroport $\times$ mois & 1\,804\\
+\texttt{fact\_trafic\_par\_type} & Fait & aéroport $\times$ mois $\times$ type de trafic & 2\,389\\
+\texttt{fact\_passagers\_zone} & Fait & mois $\times$ zone d'origine ($\times$ aéroport si disponible) & 805\\
+\texttt{dim\_aeroport} & Dimension & aéroport & 22\\
+\texttt{dim\_temps} & Dimension & mois & 94\\
+\texttt{dim\_type\_trafic} & Dimension & national / international & 2\\
+\texttt{dim\_zone\_origine} & Dimension & zone d'origine & 8\\
+\hline
+\end{tabularx}
+\caption{Tables de l'entrepôt lues par le cube (nombres de lignes vérifiés avant la construction).}
+\end{table}
+
+\subsubsection*{Pièges identifiés dans les données}
+Quatre problèmes auraient produit des résultats faux sans aucun message d'erreur ; la conception du cube les traite explicitement.
+\begin{enumerate}
+  \item \textbf{Deux niveaux dans une même table.} \texttt{fact\_\allowbreak passagers\_\allowbreak zone} contient des lignes de portée \texttt{RESEAU} (450 lignes, 152\,946\,768 passagers, sans aéroport) et \texttt{AEROPORT} (355 lignes, 21\,790\,274 passagers). Les additionner ferait un double comptage. Solution : deux requêtes nommées et deux groupes de mesures.
+  \item \textbf{Cellules vides.} 732 cellules de passagers internationaux et 811 de fret sont vides (\texttt{NULL}). Par défaut SSAS les convertit en 0. Solution : \texttt{NullProcessing = Preserve}.
+  \item \textbf{Mois estimés.} 336 lignes (2020 et janvier à août 2021) sont des estimations. Solution : une dimension \texttt{Statut Donnee} (0 observé, 1 estimé) pour filtrer les données observées.
+  \item \textbf{Part internationale.} La répartition national/international n'existe que pour certaines lignes. Solution : une mesure \texttt{Passagers Avec Ventilation} (total limité aux lignes où la répartition existe).
+\end{enumerate}
+
+\subsubsection*{Environnement et problème d'installation}
+Le projet utilise SQL Server 2025 (instance \texttt{SQLSERVER25}), SSMS 22 et Visual Studio avec l'extension \emph{Microsoft Analysis Services Projects}. Le premier déploiement a échoué : \emph{« The current edition `StandardDeveloper64' of the target SQL Server Analysis Services instance is not supported by the client »}. Analysis Services avait été ajouté à l'instance Standard Developer, dont l'édition était refusée par le client. Solution : installer une seconde instance Analysis Services nommée \texttt{ONDAAS} (mode Multidimensionnel, édition Enterprise Developer) et déployer le cube dessus. Les données restent sur \texttt{SQLSERVER25}. Le compte de service du cube a reçu le droit de lecture sur la base :
+{\footnotesize
+\begin{verbatim}
+CREATE LOGIN [NT Service\MSOLAP$ONDAAS] FROM WINDOWS;
+USE ONDA_DW;
+CREATE USER [NT Service\MSOLAP$ONDAAS] FOR LOGIN [NT Service\MSOLAP$ONDAAS];
+ALTER ROLE db_datareader ADD MEMBER [NT Service\MSOLAP$ONDAAS];
+\end{verbatim}
+}
+
+\subsubsection*{Source de données}
+Nom \texttt{ONDA DW} ; fournisseur \texttt{MSOLEDBSQL19} ; base \texttt{ONDA\_DW} ; authentification Windows ; emprunt d'identité avec le compte de service. L'option \emph{Trust Server Certificate = True} a été ajoutée pour résoudre une erreur de certificat SSL.
+
+\subsubsection*{Vue de source de données (DSV)}
+La vue \texttt{ONDA-DSV} contient trois tables et six \emph{requêtes nommées}. Une requête nommée est une requête SQL stockée dans le projet SSAS : aucune table de la base n'est modifiée. Une clé primaire logique a été définie sur chacune.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3cm}|X|>{\raggedright\arraybackslash}p{3.4cm}|}
+\hline
+\textbf{Requête nommée} & \textbf{Contenu} & \textbf{Clé logique}\\
+\hline
+\texttt{DimAeroport} & code, nom, ville, région, type & \texttt{airport\_code}\\
+\texttt{DimTemps} & année, trimestre, saison, phase Covid, colonnes de tri & \texttt{date\_key}\\
+\texttt{DimStatut} & libellé de \texttt{is\_estimated} & \texttt{is\_estimated}\\
+\texttt{FaitTrafic} & faits mensuels + \texttt{passengers\_with\_split} & \texttt{airport\_code}, \texttt{date\_key}\\
+\texttt{FaitZoneReseau} & faits par zone, portée \texttt{RESEAU} & \texttt{zone\_fact\_id}\\
+\texttt{FaitZoneAeroport} & faits par zone, portée \texttt{AEROPORT} & \texttt{zone\_fact\_id}\\
+\hline
+\end{tabularx}
+\caption{Requêtes nommées de la vue de source de données.}
+\end{table}
+
+{\footnotesize
+\begin{verbatim}
+SELECT airport_code, date_key, is_estimated,
+       passengers_total, passengers_international,
+       passengers_national, movements, cargo_tonnes,
+       CASE WHEN passengers_international IS NOT NULL
+            THEN passengers_total END AS passengers_with_split
+FROM dbo.fact_trafic_mensuel
+\end{verbatim}
+}
+
+{\footnotesize
+\begin{verbatim}
+-- FaitZoneReseau
+SELECT zone_fact_id, date_key, zone_code,
+       passengers_international
+FROM dbo.fact_passagers_zone
+WHERE scope = 'RESEAU'
+
+-- FaitZoneAeroport
+SELECT zone_fact_id, date_key, zone_code, airport_code,
+       passengers_international
+FROM dbo.fact_passagers_zone
+WHERE scope = 'AEROPORT'
+\end{verbatim}
+}
+
+Onze relations relient les faits aux dimensions. Une relation manquante (\texttt{FaitTrafic} $\to$ \texttt{DimTemps}) a été détectée grâce à une cellule vide dans l'onglet Dimension Usage, puis corrigée.
+
+\bfig{b4_dsv.png}{1}{Vue de source de données \texttt{ONDA-DSV} : structures de faits, dimensions et relations.}{fig:b4_dsv}
+
+\bfig{b4_dim_relation.png}{1}{Relations entre les tables de faits et les tables de dimensions.}{fig:b4_dim_relation}
+
+\subsection{Dimensions et hiérarchies}
+Cinq dimensions ont été créées avec l'assistant de dimension. Pour chacune, la clé, la colonne du nom affiché (\emph{NameColumn}) et l'ordre de tri (\emph{OrderBy}) ont été définis : les membres s'affichent avec des noms lisibles et dans le bon ordre (les mois dans l'ordre du calendrier, pas dans l'ordre alphabétique).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|l|>{\raggedright\arraybackslash}p{4cm}|X|}
+\hline
+\textbf{Dimension} & \textbf{Hiérarchie} & \textbf{Attributs}\\
+\hline
+\texttt{Temps} (type Time) & Calendrier : Annee $>$ Trimestre $>$ Mois & Mois, Annee, Trimestre, Mois De L Annee, Saison, Phase Covid\\
+\texttt{Aeroport} & Geographie : Region $>$ Ville $>$ Aeroport & Aeroport, Ville, Region, Type Aeroport\\
+\texttt{Zone Origine} & Hierarchie : Groupe Zone $>$ Zone & Zone, Groupe Zone\\
+\texttt{Type Trafic} & aucune & Type (national / international)\\
+\texttt{Statut Donnee} & aucune & Statut (0 observé, 1 estimé)\\
+\hline
+\end{tabularx}
+\caption{Dimensions, hiérarchies et attributs du cube.}
+\end{table}
+
+\paragraph{Temps.} Dimension de type \emph{Time}, avec les types d'attribut Years, Quarters, Months et MonthOfYear, afin que les fonctions temporelles MDX (comme \texttt{ParallelPeriod}) fonctionnent. La clé de \texttt{Mois} est \texttt{date\_key} (format \texttt{AAAAMM}) et son nom est \texttt{month\_\allowbreak label}. \texttt{Trimestre} utilise une \emph{clé composite} (année + trimestre), sinon le « T1 » de toutes les années serait fusionné. \texttt{Saison} et \texttt{Phase Covid} utilisent une clé composite (colonne de tri + libellé) pour maîtriser leur ordre.
+
+\paragraph{Aeroport.} La clé est le code de l'aéroport et le nom affiché est son nom. La hiérarchie \texttt{Geographie} va de la région à la ville puis à l'aéroport.
+
+\paragraph{Zone Origine.} La clé est le code de la zone et le nom est son libellé (Europe, Maghreb, Moyen et Extrême-Orient, etc.). \texttt{Groupe Zone} regroupe les zones dans la hiérarchie.
+
+\paragraph{Statut Donnee.} Petite dimension issue de \texttt{DimStatut} pour filtrer les données observées. Aucun membre par défaut : sans filtre, les totaux incluent les lignes estimées.
+
+\paragraph{Relations entre attributs.} Elles indiquent qu'un attribut en détermine un autre ; elles valident les hiérarchies et accélèrent les requêtes :
+\begin{itemize}
+  \item \texttt{Temps} : Mois $\to$ Trimestre $\to$ Annee ; Mois $\to$ Mois De L Annee $\to$ Saison ; Mois $\to$ Phase Covid.
+  \item \texttt{Aeroport} : Aeroport $\to$ Ville $\to$ Region ; Aeroport $\to$ Type Aeroport.
+  \item \texttt{Zone Origine} : Zone $\to$ Groupe Zone.
+\end{itemize}
+
+\bfig{b4_dimensions.png}{1}{Les cinq dimensions du projet.}{fig:b4_dimensions}
+
+\bfig{b4_temps_dim.png}{0.9}{Dimension \texttt{Temps} : attributs et hiérarchie \texttt{Calendrier}.}{fig:b4_temps_dim}
+
+\bfig{b4_aeroport_dim.png}{0.9}{Dimension \texttt{Aeroport} : attributs et hiérarchie \texttt{Geographie}.}{fig:b4_aeroport_dim}
+
+\bfig{b4_zone_dim.png}{0.9}{Dimension \texttt{Zone Origine} : zones et groupe de zones.}{fig:b4_zone_dim}
+
+\subsection{Mesures}
+Le cube \texttt{ONDA\_CUBE} comporte quatre groupes de mesures, un par structure de faits, soit 13 mesures. Des mesures de comptage de lignes (\texttt{Nb Lignes ...}) ont été conservées pour vérifier le chargement.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|X|>{\raggedright\arraybackslash}p{3.2cm}|}
+\hline
+\textbf{Groupe de mesures} & \textbf{Mesures} & \textbf{Dimensions liées}\\
+\hline
+Trafic Mensuel & Passagers, Passagers Internationaux, Passagers Nationaux, Mouvements, Fret Tonnes, Passagers Avec Ventilation, Nb Lignes Mensuel & Temps, Aeroport, Statut Donnee\\
+Trafic Par Type & Passagers Par Type, Nb Lignes Type & Temps, Aeroport, Type Trafic\\
+Zone Reseau & Passagers Zone Reseau, Nb Lignes Zone Reseau & Temps, Zone Origine\\
+Zone Aeroport & Passagers Zone Aeroport, Nb Lignes Zone Aeroport & Temps, Aeroport, Zone Origine\\
+\hline
+\end{tabularx}
+\caption{Groupes de mesures et mesures du cube.}
+\end{table}
+
+L'onglet \emph{Dimension Usage} définit quelle dimension est liée à quel groupe, par une relation régulière sur la clé. Une dimension non liée à un groupe (par exemple \texttt{Type Trafic} pour les zones) reste vide volontairement.
+
+\paragraph{Paramètres importants.}
+\begin{itemize}
+  \item \texttt{NullProcessing = Preserve} sur les neuf mesures de somme : une cellule vide reste vide et n'est pas convertie en 0 ; un vrai zéro reste 0.
+  \item \texttt{IgnoreUnrelatedDimensions = False} sur les quatre groupes : découper selon une dimension non liée donne une valeur vide, et non le total général répété sous chaque membre.
+  \item \texttt{DataType = Double} sur les mesures de somme.
+\end{itemize}
+
+\bfig{b4_cube_1.png}{1}{Cube \texttt{ONDA\_CUBE} : groupes de mesures, mesures et dimensions (onglet Cube Structure).}{fig:b4_cube_1}
+
+\bfig{b4_cube_2.png}{1}{Cube \texttt{ONDA\_CUBE} : seconde vue de la conception du cube.}{fig:b4_cube_2}
+
+\bfig{b4_dim_usage.png}{1}{Onglet Dimension Usage : lien entre chaque dimension et chaque groupe de mesures.}{fig:b4_dim_usage}
+
+\subsection{Déploiement et vérification}
+\paragraph{Déploiement.} Dans les propriétés du projet (page \emph{Deployment}), le serveur cible est \texttt{DESKTOP-9P4APPP\textbackslash ONDAAS} et la base \texttt{ONDA\_SSAS}. La génération s'est terminée avec 0 erreur (7 avertissements de bonnes pratiques) et le déploiement avec \emph{Deployment Completed Successfully}.
+
+\paragraph{Vérification.} Six groupes de contrôles MDX ont été exécutés dans SSMS sur le cube déployé et comparés aux valeurs calculées directement dans les tables SQL.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|X|>{\raggedright\arraybackslash}p{4.6cm}|c|}
+\hline
+\textbf{Contrôle} & \textbf{Valeur obtenue} & \textbf{Statut}\\
+\hline
+Lignes (mensuel / type / zone réseau / zone aéroport) & 1\,804 / 2\,389 / 450 / 355 & OK\\
+Passagers, toutes lignes & 191\,634\,812 & OK\\
+Mouvements, toutes lignes & 1\,529\,547 & OK\\
+Fret Tonnes, toutes lignes & 590\,714,158 & OK\\
+Passagers Par Type & 171\,506\,713 & OK\\
+Passagers Zone Reseau & 152\,946\,768 & OK\\
+Passagers Zone Aeroport & 21\,790\,274 & OK\\
+Observés 2019 / 2021 & 25\,075\,677 / 4\,002\,984 & OK\\
+Observés 2022 / 2023 & 20\,599\,033 / 26\,956\,340 & OK\\
+Observés 2024 / 2025 / 2026 & 32\,652\,602 / 36\,353\,756 / 32\,909\,043 & OK\\
+Fret vide (ERH et BSM, 202501) & vide (null) & OK\\
+Vrai zéro de fret (BSM, 202505) & 0,000 & OK\\
+Croissance 2023 / 2024 / 2025 & 30,86\,\% / 21,13\,\% / 11,33\,\% & OK\\
+Part internationale 2019 / 2022 / 2023 & 88,23\,\% / 89,91\,\% / 90,38\,\% & OK\\
+Part internationale 2024 / 2025 / 2026 & 89,49\,\% / 89,23\,\% / 89,29\,\% & OK\\
+Zones 2025, réseau (7 zones) & Europe 26\,786\,371 (la plus grande) & OK\\
+\hline
+\end{tabularx}
+\caption{Résultats de validation du cube (requêtes MDX).}
+\end{table}
+
+L'année 2020 est vide pour les passagers observés, comme prévu (lignes estimées uniquement). Le fret vide de \texttt{ERH} reste vide alors que le vrai zéro de \texttt{BSM} reste 0, ce qui prouve que \texttt{NullProcessing = Preserve} fonctionne. Un membre \texttt{Unknown}, ajouté par SSAS, apparaît dans l'attribut année ; il est vide.
+
+{\footnotesize
+\begin{verbatim}
+WITH MEMBER [Measures].[Test Croissance] AS
+  IIF( IsEmpty( ( ParallelPeriod([Temps].[Calendrier].[Annee], 1,
+        [Temps].[Calendrier].CurrentMember), [Measures].[Passagers] ) ),
+       NULL,
+       [Measures].[Passagers] /
+       ( ParallelPeriod([Temps].[Calendrier].[Annee], 1,
+         [Temps].[Calendrier].CurrentMember),
+         [Measures].[Passagers] ) - 1 ),
+  FORMAT_STRING = "Percent"
+SELECT { [Measures].[Passagers],
+         [Measures].[Test Croissance] } ON COLUMNS,
+       { [Temps].[Calendrier].[Annee].&[2023],
+         [Temps].[Calendrier].[Annee].&[2024],
+         [Temps].[Calendrier].[Annee].&[2025] } ON ROWS
+FROM [ONDA_CUBE]
+WHERE ( [Statut Donnee].[Statut].&[0] );
+\end{verbatim}
+}
+
+\paragraph{Erreurs corrigées pendant la validation.} La mesure du total des passagers portait le nom des passagers internationaux ; une mesure avait \texttt{DataType = Date} au lieu de \texttt{Double} ; certains noms par défaut ont été remplacés par les noms convenus ; la relation \texttt{FaitTrafic} $\to$ \texttt{DimTemps} a été ajoutée. Sans ces contrôles, ces erreurs auraient produit des résultats faux sans message d'erreur.
+
+\paragraph{Livrables.} Projet \texttt{ssas/ONDA\_SSAS/} fusionné dans la branche \texttt{main} (pull request n°7) et documentation \texttt{docs/B4\_SSAS\_CUBE.md}. Pour la tâche A4, il suffit de se connecter au cube \texttt{ONDA\_CUBE} ; pour analyser les données observées, filtrer sur \texttt{[Statut Donnee].[Statut].\&[0]}.
+
+\section{Conclusion}
+\input{chapters/o_chap4_concl}

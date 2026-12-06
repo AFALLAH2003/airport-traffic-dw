@@ -1,0 +1,132 @@
+\section{Introduction}
+Ce chapitre situe le projet : le contexte du transport aérien au Maroc, la problématique, les objectifs, l'étude préalable des sources de données, l'architecture retenue et l'organisation du travail.
+
+\section{Contexte du projet}
+\subsection{Le transport aérien et l'ONDA}
+L'Office National Des Aéroports (ONDA) est l'organisme public qui gère les aéroports du Royaume. Il publie des statistiques mensuelles du trafic commercial : nombre de passagers, nombre de mouvements d'avions et tonnage de fret, pour chaque aéroport, avec leur cumul depuis le début de l'année et leur comparaison avec les années précédentes. Il publie également la répartition des passagers entre trafic national et international, la répartition du trafic international par zone géographique et le classement des principales lignes.
+
+Le trafic a connu un cycle très marqué sur la période étudiée : un niveau stable en 2019, un effondrement en 2020 lié à la crise sanitaire, une fermeture des frontières à la fin de l'année 2021, puis une reprise rapide et une croissance continue jusqu'en 2026.
+
+\subsection{Cadre académique}
+Le projet s'inscrit dans le module « Entrepôt de données et fouille de données ». Il consiste à construire un entrepôt de données sur SQL Server (ETL, cube OLAP, tableau de bord) et à y appliquer des méthodes de fouille de données en Python.
+
+\section{Problématique}
+Les statistiques de l'ONDA sont publiées pour être lues, non pour être analysées. Elles se présentent sous la forme d'environ quatre-vingt-dix fichiers Excel, où le même mois apparaît dans plusieurs rapports, parfois avec des valeurs différentes, et où la structure des feuilles change d'une année à l'autre. Il faut donc :
+\begin{itemize}[nosep]
+  \item rendre ces fichiers comparables, en un seul format et avec un seul nom par aéroport ;
+  \item choisir une valeur de référence quand plusieurs rapports donnent des chiffres différents ;
+  \item traiter les périodes manquantes sans fausser les analyses ;
+  \item charger le résultat dans un entrepôt dont le modèle reflète les données réellement disponibles.
+\end{itemize}
+
+\section{Objectifs}
+Les objectifs du projet suivent cinq étapes (figure~\ref{fig:architecture}) : la collecte des données, l'ETL (nettoyage, harmonisation des formats et des noms, chargement), l'analyse OLAP (comparaison des aéroports, des années et des saisons, taux de croissance), la fouille de données (classification des aéroports, prévision du trafic mensuel, détection des périodes anormales) et enfin un tableau de bord de synthèse.
+
+\section{Étude préalable}
+\subsection{Les sources de données}
+Le sujet proposait comme source le site \texttt{ourairports.com}. Une vérification dès le début du projet a montré que ce site fournit des données sur les aéroports (position, type, code) mais pas de comptages de passagers. Nous avons donc recherché une source alternative, comme le prévoyait le sujet, et retenu les statistiques officielles de l'ONDA. Les trois sources finalement utilisées sont décrites au chapitre~2.
+
+\subsection{Besoins fonctionnels}
+L'entrepôt doit permettre de répondre à des questions telles que :
+\begin{itemize}[nosep]
+  \item Quel aéroport accueille le plus de passagers, et comment cela évolue-t-il d'une année à l'autre ?
+  \item Quelle est la part du trafic international selon l'aéroport et selon la saison ?
+  \item Quels aéroports ont un profil de trafic comparable ?
+  \item Quels mois s'écartent fortement du comportement habituel ?
+\end{itemize}
+
+\subsection{Risques identifiés}
+\begin{itemize}[nosep]
+  \item \textbf{Hétérogénéité des fichiers} : mise en page variable, noms d'aéroports non homogènes.
+  \item \textbf{Lacunes} : aucun rapport mensuel pour 2020 ni pour les huit premiers mois de 2021.
+  \item \textbf{Valeurs contradictoires} : un même mois publié plusieurs fois avec des chiffres différents.
+  \item \textbf{Confusion entre valeur nulle et valeur absente}, qui fausserait les analyses statistiques.
+\end{itemize}
+
+\section{Architecture et outils}
+\subsection{Architecture globale}
+La figure~\ref{fig:architecture} présente la chaîne de traitement. Les fichiers sources sont nettoyés par un script Python, qui produit des fichiers CSV propres. Ces fichiers sont chargés dans SQL Server par une zone intermédiaire (staging), puis exploités par le cube SSAS et le tableau de bord SSRS. Les mêmes fichiers alimentent les analyses de fouille de données en Python, dont les résultats sont ensuite rechargés dans SQL Server.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm,
+  box/.style={draw,rounded corners,align=center,minimum height=1.1cm,text width=2.4cm,inner sep=3pt,fill=blue!6},
+  src/.style={draw,rounded corners,align=center,minimum height=0.9cm,text width=2.4cm,inner sep=3pt,fill=gray!15},
+  mine/.style={draw,rounded corners,align=center,minimum height=1.1cm,text width=2.4cm,inner sep=3pt,fill=orange!12},
+  arr/.style={-{Stealth},thick}]
+  \node[src] (onda) at (0,1.5) {ONDA\\ rapports Excel};
+  \node[src] (hcp) at (0,0) {HCP\\ totaux annuels};
+  \node[src] (oa) at (0,-1.5) {OurAirports\\ référentiel};
+  \node[box] (py) at (3.9,0) {Script Python\\ de nettoyage (ETL)};
+  \node[box] (csv) at (7.4,0) {Fichiers CSV\\ propres};
+  \node[box] (sql) at (10.9,0) {SQL Server\\ staging et entrepôt};
+  \node[box] (ssas) at (10.9,2.4) {Cube SSAS};
+  \node[box] (ssrs) at (10.9,-2.4) {Tableau de bord SSRS};
+  \node[mine] (mining) at (7.4,-2.4) {Fouille de données\\ (Python)};
+  \draw[arr] (onda) -- (py); \draw[arr] (hcp) -- (py); \draw[arr] (oa) -- (py);
+  \draw[arr] (py) -- (csv); \draw[arr] (csv) -- (sql);
+  \draw[arr] (sql) -- (ssas); \draw[arr] (sql) -- (ssrs);
+  \draw[arr] (csv) -- (mining);
+  \draw[arr] (mining.north east) -- node[above,sloped,font=\scriptsize]{résultats} (sql.south west);
+\end{tikzpicture}
+\caption{Architecture globale de la chaîne de traitement.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Outils utilisés}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\textbf{Outil} & \textbf{Rôle dans le projet} \\
+\midrule
+Python 3.11 (pandas, numpy, openpyxl) & Lecture des fichiers Excel, nettoyage, harmonisation, production des fichiers CSV \\
+scikit-learn, matplotlib & K-Means, Isolation Forest, silhouette, graphiques \\
+SQL Server 2025 et SSMS & Base de données de l'entrepôt, scripts T-SQL \\
+SSIS (Visual Studio) & Chargement des dimensions \\
+SSAS (multidimensionnel) & Cube OLAP \\
+SSRS & Rapports et tableau de bord \\
+PyCharm & Environnement de développement Python \\
+GitHub & Versionnement du code, branches, revues (pull requests) \\
+\bottomrule
+\end{tabularx}
+\caption{Outils utilisés.}
+\label{tab:outils}
+\end{table}
+
+\section{Organisation du travail}
+\subsection{Répartition des tâches}
+Le sujet divisait le travail en deux séries de tâches équilibrées, A et B, avec des tâches communes. La répartition est donnée dans le tableau~\ref{tab:taches}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l Y l@{}}
+\toprule
+\textbf{Tâche} & \textbf{Contenu} & \textbf{Étudiant} \\
+\midrule
+A1 & Conception du schéma en étoile & Oussama \\
+A2 & Création de la base et des tables & Oussama \\
+A3 & ETL des quatre dimensions & Oussama \\
+A4 & Analyse OLAP (MDX) & Oussama \\
+A5 & Prévision du trafic mensuel & Oussama \\
+A6 & Tableau de bord & Oussama \\
+B1 & Collecte des données & Bilal \\
+B2 & Nettoyage et harmonisation, table de référence des aéroports & Bilal \\
+B3 & ETL de la table de faits avec contrôles de qualité & Bilal \\
+B4 & Cube SSAS & Bilal \\
+B5 & Classification des aéroports (K-Means) & Bilal \\
+B6 & Détection des périodes anormales & Bilal \\
+C1--C3 & Mise en place, intégration, rapport et présentation & Les deux \\
+\bottomrule
+\end{tabularx}
+\caption{Répartition des tâches entre les deux étudiants.}
+\label{tab:taches}
+\end{table}
+
+Les tâches dépendent les unes des autres : l'ETL des dimensions (A3) a besoin de la table de référence des aéroports (B2), le cube (B4) a besoin des dimensions (A3) et de la table de faits (B3), et le tableau de bord (A6) a besoin de l'entrepôt chargé et des résultats de la fouille de données.
+
+\subsection{Gestion de version}
+Le code est hébergé sur GitHub. Chaque tâche est réalisée sur une branche dédiée (par exemple \code{bilal/b5-clustering}), puis fusionnée dans la branche principale par une demande de fusion (pull request) relue par l'autre étudiant. Chaque tâche est accompagnée d'un document dans le dossier \code{docs/}, qui explique la méthode, les choix et les limites. Cette organisation limite les conflits et laisse une trace de l'évolution du projet.
+
+\section{Conclusion}
+Ce chapitre a défini le contexte et les objectifs du projet, identifié les risques liés aux données et présenté l'architecture et l'organisation du travail. Le chapitre suivant décrit les données et le travail de nettoyage qui constitue le socle de tout le reste.

@@ -1,0 +1,6 @@
+\begin{itemize}[nosep]
+  \item \textbf{Conception.} Les sources n'ayant pas le même grain, le schéma retenu est une constellation de trois tables de faits qui partagent quatre dimensions. La base \code{ONDA_DW} et ses tables sont créées par deux scripts SQL, et les quatre dimensions sont chargées par un paquet SSIS.
+  \item \textbf{Analyse OLAP.} Six requêtes MDX sur le cube comparent les aéroports, les années et les saisons. Le trafic du réseau passe de 20,6 millions de passagers en 2022 à 36,4 millions en 2025, avec une croissance qui ralentit (de +30,9\,\% à +11,3\,\%).
+  \item \textbf{Prévision.} Un modèle SARIMA$(1,1,0)(0,1,0)_{12}$, entraîné sur 56 mois observés, prévoit le trafic jusqu'en décembre 2027 avec une erreur de 2,98\,\% sur les 12 derniers mois connus, contre 8,51\,\% pour une prévision naïve. L'intervalle de confiance s'élargit beaucoup avec l'horizon.
+  \item \textbf{Tableau de bord.} Quatre rapports SSRS, alimentés par des vues et par les résultats de la fouille de données chargés dans SQL Server (36 contrôles : 35 réussis, une information, aucun échec), synthétisent l'ensemble.
+\end{itemize}
